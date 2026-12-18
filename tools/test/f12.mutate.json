@@ -1,0 +1,205 @@
+{
+  "cwd": "tools",
+  "test": "pnpm exec vitest run portable-paths.test.ts source-archive.test.ts",
+  "mutations": [
+    [
+      "drive: after a backslash",
+      "portable-paths.ts",
+      "/(?<![\\w\\\\])[A-Za-z]:",
+      "/(?<![\\w])[A-Za-z]:"
+    ],
+    ["drive: no forward slash", "portable-paths.ts", ":(?:\\\\{1,2}|\\/)(?=", ":(?:\\\\{1,2})(?="],
+    [
+      "drive: no Git Bash or WSL form",
+      "portable-paths.ts",
+      "|(?<![\\w.~-])\\/(?:mnt\\/)?[A-Za-z]\\/(?:Users|Windows|Program Files)\\//g;",
+      "/g;"
+    ],
+    ["variable: no code form", "portable-paths.ts", "(?:\\$env:|\\benv\\.)", "(?:\\$env:)"],
+    ["variable: case matters", "portable-paths.ts", "  'gi',\n);", "  'g',\n);"],
+    ["variable: no PowerShell form", "portable-paths.ts", "(?:\\$env:|\\benv\\.)", "(?:\\benv\\.)"],
+    [
+      "code: ts read as text",
+      "portable-paths.ts",
+      "const CODE = /\\.(?:[cm]?[jt]sx?|json|jsonc)$/i;",
+      "const CODE = /\\.(?:[cm]?jsx?|json|jsonc)$/i;"
+    ],
+    [
+      "code: json read as text",
+      "portable-paths.ts",
+      "const CODE = /\\.(?:[cm]?[jt]sx?|json|jsonc)$/i;",
+      "const CODE = /\\.(?:[cm]?[jt]sx?)$/i;"
+    ],
+    [
+      "code: one backslash is a separator",
+      "portable-paths.ts",
+      "const CODE_BACKSLASH_PATH = backslashPath(String.raw`\\\\\\\\`);",
+      "const CODE_BACKSLASH_PATH = backslashPath(String.raw`\\\\{1,2}`);"
+    ],
+    [
+      "text: two backslashes are not one",
+      "portable-paths.ts",
+      "const TEXT_BACKSLASH_PATH = backslashPath(String.raw`\\\\{1,2}`);",
+      "const TEXT_BACKSLASH_PATH = backslashPath(String.raw`\\\\`);"
+    ],
+    ["path: two names suffice", "portable-paths.ts", "${NEXT}){2,}`,", "${NEXT}){1,}`,"],
+    [
+      "path: no extension rule",
+      "portable-paths.ts",
+      "      `${START}${FIRST}(?:${separator}${NEXT})*${separator}${NAME}${EXTENSION}`,\n",
+      ""
+    ],
+    [
+      "path: no folder rule",
+      "portable-paths.ts",
+      "      String.raw`${START}${FOLDER}${separator}\\.?${NAME}`,\n",
+      ""
+    ],
+    [
+      "path: folder and no dot",
+      "portable-paths.ts",
+      "${separator}\\.?${NAME}`",
+      "${separator}${NAME}`"
+    ],
+    [
+      "path: starts inside a name",
+      "portable-paths.ts",
+      "const START = String.raw`(?<![\\w.@~\\\\-])`;",
+      "const START = '';"
+    ],
+    [
+      "path: a name may start with a dot",
+      "portable-paths.ts",
+      "const NEXT = String.raw`(?:\\.\\.|[\\w@~-][\\w.@~-]*)`;",
+      "const NEXT = String.raw`(?:[\\w.@~-]+)`;"
+    ],
+    [
+      "script: cmd is not one",
+      "portable-paths.ts",
+      "const WINDOWS_SCRIPT = /\\.(?:bat|cmd|ps1)$/i;",
+      "const WINDOWS_SCRIPT = /\\.(?:bat|ps1)$/i;"
+    ],
+    [
+      "script: twin is itself",
+      "portable-paths.ts",
+      "file.path.replace(WINDOWS_SCRIPT, '.sh');",
+      "file.path;"
+    ],
+    [
+      "script: text scanned",
+      "portable-paths.ts",
+      "  if (WINDOWS_SCRIPT.test(file.path)) {",
+      "  if (WINDOWS_SCRIPT.test(file.path) && file.text === \"\") {"
+    ],
+    ["line: counted from 0", "portable-paths.ts", "line: index + 1 };", "line: index };"],
+    [
+      "exception: no folders",
+      "portable-paths.ts",
+      "exception.path.endsWith('/') ? path.startsWith(exception.path) : path === exception.path",
+      "path === exception.path"
+    ],
+    [
+      "exception: text ignored",
+      "portable-paths.ts",
+      "(each) => each.text === finding.text && covers(each, finding.path),",
+      "(each) => covers(each, finding.path),"
+    ],
+    [
+      "exception: text excepts the whole file",
+      "portable-paths.ts",
+      "(each) => each.text === undefined && covers(each, file.path)",
+      "(each) => covers(each, file.path)"
+    ],
+    ["exception: whole-file use forgotten", "portable-paths.ts", "      used.add(whole);\n", ""],
+    [
+      "exception: text use forgotten",
+      "portable-paths.ts",
+      "      else used.add(excepted);",
+      "      else void excepted;"
+    ],
+    [
+      "exception: stale never said",
+      "portable-paths.ts",
+      "    if (!used.has(exception)) {",
+      "    if (used.size < 0) {"
+    ],
+    [
+      "exception: http climb gone",
+      "portable-paths.ts",
+      "    text: String.raw`..\\\\secret.txt`,",
+      "    text: String.raw`..\\\\secret.json`,"
+    ],
+    [
+      "exception: the check itself gone",
+      "portable-paths.ts",
+      "  { path: 'tools/portable-paths.ts', reason: 'this check: its comments name what it finds' },\n",
+      ""
+    ],
+    [
+      "tracked: binary read",
+      "portable-paths.ts",
+      "  return bytes.subarray(0, 8000).includes(0);",
+      "  return false;"
+    ],
+    [
+      "tracked: deleted file fails",
+      "portable-paths.ts",
+      "      // Deleted in the working tree and not yet in the index.\n      continue;",
+      "      throw new Error('gone');"
+    ],
+    [
+      "archive: mode ignored",
+      "source-archive.ts",
+      "header.write(executable ? EXECUTABLE_MODE_OCTAL : FILE_MODE_OCTAL, 100, 'ascii');",
+      "header.write(FILE_MODE_OCTAL, 100, 'ascii');"
+    ],
+    [
+      "archive: 0775",
+      "source-archive.ts",
+      "const EXECUTABLE_MODE_OCTAL = '0000755\\0';",
+      "const EXECUTABLE_MODE_OCTAL = '0000775\\0';"
+    ],
+    [
+      "archive: isExecutable not asked",
+      "source-archive.ts",
+      "const executable = options.isExecutable?.(sourcePath, content) === true;",
+      "const executable = false;"
+    ],
+    [
+      "archive: git's record ignored",
+      "source-archive.ts",
+      "        executables.get(relPath) ??\n",
+      ""
+    ],
+    [
+      "archive: file's own bit ignored",
+      "source-archive.ts",
+      "    return (statSync(path).mode & 0o111) !== 0;",
+      "    return false;"
+    ],
+    [
+      "archive: git's mode misread",
+      "source-archive.ts",
+      "const GIT_EXECUTABLE = '100755';",
+      "const GIT_EXECUTABLE = '100644';"
+    ],
+    [
+      "archive: stage path with its tab",
+      "source-archive.ts",
+      "executables.set(entry.slice(tab + 1),",
+      "executables.set(entry.slice(tab),"
+    ],
+    [
+      "archive: any untracked file with the bit",
+      "source-archive.ts",
+      "(isScript(content) && hasExecuteBit(",
+      "(hasExecuteBit("
+    ],
+    [
+      "archive: a script is #",
+      "source-archive.ts",
+      "return content[0] === 0x23 && content[1] === 0x21;",
+      "return content[0] === 0x23;"
+    ]
+  ]
+}

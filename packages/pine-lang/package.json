@@ -1,0 +1,30 @@
+{
+  "name": "@md/pine-lang",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "CodeMirror 6 language support for Pine Script: tokens, completion, lint.",
+  "exports": {
+    "./*": "./src/*/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "check": "tsc -p tsconfig.json && biome check . && vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "catalog:",
+    "@codemirror/commands": "catalog:",
+    "@codemirror/language": "catalog:",
+    "@codemirror/lint": "catalog:",
+    "@codemirror/search": "catalog:",
+    "@codemirror/state": "catalog:",
+    "@codemirror/view": "catalog:",
+    "@lezer/highlight": "catalog:",
+    "@md/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@md/testkit": "workspace:*"
+  }
+}

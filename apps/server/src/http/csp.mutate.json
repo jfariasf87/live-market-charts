@@ -1,0 +1,33 @@
+{
+  "cwd": "apps/server",
+  "filters": ["src/http/csp.test.ts"],
+  "mutations": [
+    ["plugins are let in", "src/http/security.ts", " object-src 'none';", ""],
+    ["a base tag may move relative URLs", "src/http/security.ts", " base-uri 'none';", ""],
+    ["forms may post anywhere", "src/http/security.ts", " form-action 'self';", ""],
+    [
+      "blob workers are let in",
+      "src/http/security.ts",
+      "worker-src 'self';",
+      "worker-src 'self' blob:;"
+    ],
+    [
+      "inline scripts are let in",
+      "src/http/security.ts",
+      "script-src 'self';",
+      "script-src 'self' 'unsafe-inline';"
+    ],
+    [
+      "the page may be framed",
+      "src/http/security.ts",
+      " frame-ancestors 'none'\";",
+      " frame-ancestors *\";"
+    ],
+    [
+      "the Pine worker may connect",
+      "src/http/static.ts",
+      "connect-src 'none'\";",
+      "connect-src 'self'\";"
+    ]
+  ]
+}

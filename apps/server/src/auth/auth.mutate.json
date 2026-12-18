@@ -1,0 +1,142 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/auth",
+  "mutations": [
+    [
+      "attempt not counted at its start",
+      "src/auth/rate-limit.ts",
+      "    this.#failures.set(key, [...own, now]);\n",
+      ""
+    ],
+    ["no overall limit", "src/auth/rate-limit.ts", "Math.max(ownWait, overallWait)", "ownWait"],
+    [
+      "trusted network held to the overall limit",
+      "src/auth/rate-limit.ts",
+      "const overallWait = trusted\n      ? 0\n      :",
+      "const overallWait = key === ''\n      ? 0\n      :"
+    ],
+    [
+      "trusted network never limited",
+      "src/auth/rate-limit.ts",
+      "const ownWait = waitFor(",
+      "const ownWait = trusted ? 0 : waitFor("
+    ],
+    [
+      "success not forgetting",
+      "src/auth/rate-limit.ts",
+      "    this.#failures.delete(key);\n  }\n\n  #forget",
+      "  }\n\n  #forget"
+    ],
+    ["wait from the newest failure", "src/auth/rate-limit.ts", "b - a)[limit - 1]", "b - a)[0]"],
+    [
+      "login by address, not network",
+      "src/auth/routes.ts",
+      "limitKey(clientAddressOf(request) ?? 'unknown')",
+      "(clientAddressOf(request) ?? 'unknown')"
+    ],
+    [
+      "nobody trusted",
+      "src/auth/routes.ts",
+      "limiter.attempt(clientKey, isSignedInFrom(deps, clientKey))",
+      "limiter.attempt(clientKey)"
+    ],
+    [
+      "ended sessions trusted",
+      "src/auth/routes.ts",
+      "address !== undefined && expiresAt > now &&",
+      "address !== undefined && expiresAt > 0 &&"
+    ],
+    [
+      "password change unlimited",
+      "src/auth/routes.ts",
+      "const limit = changeLimiter.attempt(session.id);\n      if (!limit.allowed)",
+      "const limit = changeLimiter.attempt(session.id);\n      if (!limit.allowed && session.id === '')"
+    ],
+    [
+      "password change shares the sign-in limit",
+      "src/auth/routes.ts",
+      "const changeLimiter = new LoginRateLimiter(deps.clock);",
+      "const changeLimiter = limiter;"
+    ],
+    [
+      "setup without the code",
+      "src/auth/routes.ts",
+      "if (needsCode(request) && !setupCode.accepts(body.code))",
+      "if (needsCode(request) && body.code === 'x')"
+    ],
+    [
+      "status hides the code",
+      "src/auth/routes.ts",
+      "needsCode: needsCode(request) }",
+      "needsCode: false }"
+    ],
+    ["code outlives the setup", "src/auth/routes.ts", "      setupCode.end();\n", ""],
+    [
+      "code not made at the start",
+      "src/auth/routes.ts",
+      "  if (deps.auth.passwordHash() === undefined) setupCode.announce();\n",
+      ""
+    ],
+    [
+      "a trusted proxy is local",
+      "src/auth/setup-code.ts",
+      "    trustedHops(trustProxy) === 0 &&\n",
+      ""
+    ],
+    ["Forwarded ignored", "src/auth/setup-code.ts", "    headers.forwarded === undefined &&\n", ""],
+    [
+      "X-Forwarded-For ignored",
+      "src/auth/setup-code.ts",
+      "    headers['x-forwarded-for'] === undefined &&\n",
+      ""
+    ],
+    [
+      "X-Real-IP ignored",
+      "src/auth/setup-code.ts",
+      "    headers['x-real-ip'] === undefined &&\n",
+      ""
+    ],
+    [
+      "any address is local",
+      "src/auth/setup-code.ts",
+      "    isLoopbackAddress(request.raw.socket.remoteAddress ?? '') &&\n",
+      ""
+    ],
+    [
+      "any name is local",
+      "src/auth/setup-code.ts",
+      "    isLoopbackHost(headers.host)\n",
+      "    true\n"
+    ],
+    [
+      "a name that starts like localhost",
+      "src/auth/setup-code.ts",
+      "hostname.endsWith('.localhost')",
+      "hostname.startsWith('localhost.')"
+    ],
+    [
+      "any code taken",
+      "src/auth/setup-code.ts",
+      "given.byteLength === expected.byteLength && timingSafeEqual(given, expected)",
+      "given.byteLength === expected.byteLength"
+    ],
+    [
+      "code not logged",
+      "src/auth/setup-code.ts",
+      "      this.#logger.warn(",
+      "      this.#logger.debug("
+    ],
+    [
+      "hashes all at once",
+      "src/auth/password.ts",
+      "hashing >= MAX_CONCURRENT_HASHES",
+      "hashing < 0"
+    ],
+    [
+      "place not passed on",
+      "src/auth/password.ts",
+      "    else next();\n",
+      "    else hashing -= 1;\n"
+    ]
+  ]
+}

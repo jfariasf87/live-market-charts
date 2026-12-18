@@ -1,0 +1,27 @@
+//@version=6
+// A zigzag polyline through the last twelve pivots, redrawn when a pivot appears and on the last
+// bar, and a closed, curved, filled triangle over recent prices redrawn on every tick.
+indicator("Zigzag polyline", overlay = true, max_polylines_count = 10)
+
+length = 3
+pivotHigh = ta.pivothigh(high, length, length)
+pivotLow = ta.pivotlow(low, length, length)
+
+var turns = array.new<chart.point>()
+if not na(pivotHigh)
+    array.push(turns, chart.point.from_index(bar_index - length, pivotHigh))
+if not na(pivotLow)
+    array.push(turns, chart.point.from_index(bar_index - length, pivotLow))
+if array.size(turns) > 12
+    array.shift(turns)
+
+var polyline zigzag = na
+if barstate.islast or not na(pivotHigh) or not na(pivotLow)
+    polyline.delete(zigzag)
+    zigzag := polyline.new(turns, line_color = color.purple, line_width = 2)
+
+var polyline triangle = na
+if barstate.islast
+    polyline.delete(triangle)
+    corners = array.from(chart.point.from_index(bar_index - 10, close[10]), chart.point.from_index(bar_index - 5, high[5]), chart.point.from_index(bar_index, close))
+    triangle := polyline.new(corners, curved = true, closed = true, line_color = color.orange, fill_color = color.new(color.orange, 80), line_style = line.style_dashed)

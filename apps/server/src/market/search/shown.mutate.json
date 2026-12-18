@@ -1,0 +1,78 @@
+{
+  "cwd": "apps/server",
+  "filters": ["src/market/search/search.test.ts"],
+  "mutations": [
+    [
+      "hits go as the provider wrote them",
+      "src/market/search/service.ts",
+      "results.slice(0, MAX_RESULTS).map(shownListing)",
+      "results.slice(0, MAX_RESULTS)"
+    ],
+    [
+      "the shown symbol keeps its controls",
+      "src/market/search/service.ts",
+      "    symbol: shownText(hit.symbol, fallback),\n",
+      ""
+    ],
+    [
+      "the name keeps its controls",
+      "src/market/search/service.ts",
+      "{ name: shownText(hit.name, fallback) }",
+      "{ name: hit.name }"
+    ],
+    [
+      "the base keeps its controls",
+      "src/market/search/service.ts",
+      "base: shownText(hit.base, '?')",
+      "base: hit.base"
+    ],
+    [
+      "the quote keeps its controls",
+      "src/market/search/service.ts",
+      "quote: shownText(hit.quote, '?')",
+      "quote: hit.quote"
+    ],
+    [
+      "the currency keeps its controls",
+      "src/market/search/service.ts",
+      "{ currency: shownText(hit.currency, '?') }",
+      "{ currency: hit.currency }"
+    ],
+    [
+      "an emptied exchange is dropped",
+      "src/market/search/service.ts",
+      "{ exchange: shownText(hit.exchange, '?') }",
+      "{ exchange: shownText(hit.exchange, '') }"
+    ],
+    [
+      "the event title keeps its controls",
+      "src/market/search/service.ts",
+      "title: shownText(event.title, fallback),",
+      "title: event.title,"
+    ],
+    [
+      "the category keeps its controls",
+      "src/market/search/service.ts",
+      "{ category: shownText(event.stats.category, '?') }",
+      "{ category: event.stats.category }"
+    ],
+    [
+      "the rules keep their controls",
+      "src/market/search/service.ts",
+      "{ about: shownText(event.stats.about, '?', true) }",
+      "{ about: event.stats.about }"
+    ],
+    [
+      "the rules lose their lines",
+      "src/market/search/service.ts",
+      "{ about: shownText(event.stats.about, '?', true) }",
+      "{ about: shownText(event.stats.about, '?') }"
+    ],
+    [
+      "an emptied text stays empty",
+      "src/market/search/service.ts",
+      "  return shown === '' ? fallback : shown;",
+      "  return shown;"
+    ]
+  ]
+}

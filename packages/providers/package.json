@@ -1,0 +1,25 @@
+{
+  "name": "@md/providers",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "Exchange adapters (REST and WebSocket) behind MarketProvider; server-side only.",
+  "exports": {
+    "./*": "./src/*/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "check": "tsc -p tsconfig.json && biome check . && vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@md/core": "workspace:*",
+    "@md/protocol": "workspace:*",
+    "ws": "catalog:"
+  },
+  "devDependencies": {
+    "@md/testkit": "workspace:*",
+    "@types/ws": "catalog:"
+  }
+}

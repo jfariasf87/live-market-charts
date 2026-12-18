@@ -1,0 +1,18 @@
+//@version=6
+// Messages at each log level and alerts at each frequency, from history and from realtime ticks.
+indicator("Logs and alerts", overlay = true)
+
+mean = ta.sma(close, 10)
+alertcondition(ta.crossover(close, mean), "Cross up", "Close crossed above its 10-bar mean")
+
+if barstate.isconfirmed and bar_index % 50 == 0
+    log.warning("bar {0} closed at {1}", bar_index, close)
+if close > open * 1.015
+    log.error("a big move on bar {0}", bar_index)
+if barstate.isrealtime
+    log.info("tick at {0}", close)
+    alert("Close is " + str.tostring(close, "#.##"), alert.freq_all)
+    alert("A new bar", alert.freq_once_per_bar)
+    alert("The bar closed", alert.freq_once_per_bar_close)
+
+plot(mean, "Mean")

@@ -1,0 +1,21 @@
+//@version=6
+// One of each per-bar series the bundled indicators do not draw: background and bar colours,
+// arrows, characters, candles and OHLC bars, a gradient fill between two plots, and a histogram
+// whose base follows the forming bar while its values stay put.
+indicator("Series kinds", overlay = true)
+
+plot(open, "Open", color.gray, style = plot.style_histogram, histbase = close >= open ? 90 : 80)
+
+fast = ta.ema(close, 8)
+slow = ta.ema(close, 21)
+fastPlot = plot(fast, "Fast", color.orange)
+slowPlot = plot(slow, "Slow", color.blue, offset = 2)
+fill(fastPlot, slowPlot, math.max(fast, slow), math.min(fast, slow), color.new(color.green, 70), color.new(color.red, 70), "Gradient")
+
+bgcolor(close > slow ? color.new(color.green, 92) : na, title = "Trend")
+barcolor(close < open ? color.maroon : na, title = "Down bars")
+plotarrow(ta.change(close), "Change", colorup = color.teal, colordown = color.purple, minheight = 8, maxheight = 40)
+plotchar(ta.crossover(fast, slow), "Cross", "▲", location.belowbar, color.green, size = size.small, text = "x")
+plotcandle(open, high, low, close, "Candles", close >= open ? color.green : color.red, wickcolor = color.gray, bordercolor = color.black)
+plotbar(open * 1.01, high * 1.01, low * 1.01, close * 1.01, "Bars", color.silver)
+hline(100, "Hundred", color.gray, hline.style_dotted)

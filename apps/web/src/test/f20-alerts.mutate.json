@@ -1,0 +1,25 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/alerts/alerts.test.tsx",
+  "mutations": [
+    [
+      "dismiss-on-the-way-up",
+      "src/features/alerts/chart.tsx",
+      "    globalThis.addEventListener('pointerdown', close, true);",
+      "    globalThis.addEventListener('pointerdown', close);"
+    ],
+    [
+      "press-on-menu-closes-it",
+      "src/features/alerts/chart.tsx",
+      "      if (event.target instanceof Node && menuRef.current?.contains(event.target) === true) return;\n",
+      ""
+    ],
+    ["menu-not-referenced", "src/features/alerts/chart.tsx", "      ref={menuRef}\n", ""],
+    [
+      "outside-press-keeps-menu",
+      "src/features/alerts/chart.tsx",
+      "      setMenu(null);\n    };\n    const onKey",
+      "    };\n    const onKey"
+    ]
+  ]
+}

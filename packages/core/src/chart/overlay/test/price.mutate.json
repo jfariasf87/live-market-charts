@@ -1,0 +1,93 @@
+{
+  "cwd": "packages/core",
+  "test": "pnpm exec vitest run src/chart/overlay",
+  "mutations": [
+    ["usdt-not-a-dollar", "src/chart/overlay/model.ts", "  'USDT',\n", ""],
+    ["fdusd-not-a-dollar", "src/chart/overlay/model.ts", "  'FDUSD',\n", ""],
+    ["usd1-not-a-dollar", "src/chart/overlay/model.ts", "  'USD1',\n", ""],
+    [
+      "raw-symbol",
+      "src/chart/overlay/model.ts",
+      "const market = canonicalMarket(ref);",
+      "const market = ref;"
+    ],
+    [
+      "no-quote-still-pairs",
+      "src/chart/overlay/model.ts",
+      "if (quote === undefined) return null;",
+      "if (quote === undefined) return { base: market.symbol, quote: 'USD' };"
+    ],
+    [
+      "any-base",
+      "src/chart/overlay/model.ts",
+      "own.base === other.base && own.quote === other.quote",
+      "own.quote === other.quote"
+    ],
+    [
+      "any-quote",
+      "src/chart/overlay/model.ts",
+      "own.base === other.base && own.quote === other.quote",
+      "own.base === other.base"
+    ],
+    [
+      "always-price",
+      "src/chart/overlay/model.ts",
+      "    ? OVERLAY_PRICE_SCALE\n    : OVERLAY_MAIN_SCALE;",
+      "    ? OVERLAY_PRICE_SCALE\n    : OVERLAY_PRICE_SCALE;"
+    ],
+    [
+      "never-price",
+      "src/chart/overlay/model.ts",
+      "    ? OVERLAY_PRICE_SCALE\n    : OVERLAY_MAIN_SCALE;",
+      "    ? OVERLAY_MAIN_SCALE\n    : OVERLAY_MAIN_SCALE;"
+    ],
+    [
+      "add-ignores-scale",
+      "src/chart/overlay/model.ts",
+      "scale: options?.scale ?? OVERLAY_MAIN_SCALE,",
+      "scale: OVERLAY_MAIN_SCALE,"
+    ],
+    [
+      "set-price-is-main",
+      "src/chart/overlay/model.ts",
+      "    case 'price':\n      scale = OVERLAY_PRICE_SCALE;",
+      "    case 'price':\n      scale = OVERLAY_MAIN_SCALE;"
+    ],
+    [
+      "same-scale-old-rule",
+      "src/chart/overlay/model.ts",
+      "return a.kind !== 'own' || (b.kind === 'own' && a.group === b.group);",
+      "return a.kind === 'main' || (b.kind === 'own' && a.group === b.group);"
+    ],
+    [
+      "same-scale-any-group",
+      "src/chart/overlay/model.ts",
+      "return a.kind !== 'own' || (b.kind === 'own' && a.group === b.group);",
+      "return a.kind !== 'own' || b.kind === 'own';"
+    ],
+    [
+      "price-mapping-falls-through",
+      "src/chart/overlay/scale.ts",
+      "    if (item.scale.kind === 'price') return { kind: 'price' };\n",
+      ""
+    ],
+    [
+      "price-not-rebased-value",
+      "src/chart/overlay/scale.ts",
+      "  if (mapping.kind === 'price') return value;\n",
+      ""
+    ],
+    [
+      "coins-not-dollars",
+      "src/chart/overlay/model.ts",
+      "quote: DOLLAR_COINS.has(quote) ? 'USD' : quote,",
+      "quote,"
+    ],
+    [
+      "base-is-symbol",
+      "src/chart/overlay/model.ts",
+      "base: baseAsset(market.source, market.symbol),",
+      "base: market.symbol,"
+    ]
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "calls": [
+    {
+      "bars": null,
+      "op": "nope",
+      "request": {
+        "op": "nope"
+      },
+      "response": {
+        "kind": "bad_request",
+        "message": "the request could not be read: unknown variant `nope`, expected one of `version`, `catalog`, `stats`, `list_imports`, `compile`, `input_activity`, `feed_create`, `feed_splice`, `feed_prepend`, `feed_drop`, `instance_create`, `instance_run`, `security_provide`, `instance_snapshot`, `instance_style`, `instance_style_rows`, `instance_drop`, `run_once` at line 1 column 12"
+      },
+      "status": "fault"
+    },
+    {
+      "bars": 3,
+      "op": "version",
+      "request": {
+        "op": "version"
+      },
+      "response": {
+        "kind": "bad_request",
+        "message": "`version` takes no bars, but 168 bytes were sent"
+      },
+      "status": "fault"
+    },
+    {
+      "bars": 3,
+      "op": "feed_create",
+      "request": {
+        "barSeconds": 3600,
+        "feed": "f",
+        "op": "feed_create",
+        "symbol": {
+          "baseCurrency": "BTC",
+          "chart": "standard",
+          "currency": "USD",
+          "kind": "crypto",
+          "ticker": "BTCUSDT",
+          "tickerId": "BINANCE:BTCUSDT"
+        }
+      },
+      "response": {
+        "length": 3
+      },
+      "status": "ok"
+    },
+    {
+      "bars": 3,
+      "op": "feed_splice",
+      "request": {
+        "feed": "f",
+        "from": 9,
+        "op": "feed_splice"
+      },
+      "response": {
+        "kind": "bad_bars",
+        "message": "the bars are not valid: a splice from bar 9 starts past the feed's 3 bars"
+      },
+      "status": "fault"
+    },
+    {
+      "bars": 3,
+      "op": "feed_prepend",
+      "request": {
+        "feed": "f",
+        "op": "feed_prepend"
+      },
+      "response": {
+        "kind": "bad_bars",
+        "message": "the bars are not valid: older history must end before the feed's first bar, but its last bar opens at 1704074400000"
+      },
+      "status": "fault"
+    },
+    {
+      "bars": 0,
+      "op": "feed_splice",
+      "request": {
+        "feed": "g",
+        "from": 0,
+        "op": "feed_splice"
+      },
+      "response": {
+        "kind": "unknown_feed",
+        "message": "there is no feed `g`"
+      },
+      "status": "fault"
+    },
+    {
+      "bars": null,
+      "op": "instance_create",
+      "request": {
+        "alertMode": false,
+        "feed": "g",
+        "inputs": {},
+        "instance": "i",
+        "libraries": {},
+        "logs": false,
+        "op": "instance_create",
+        "source": "//@version=6\nindicator(\"T\")\nplot(close)",
+        "styleOverrides": {},
+        "theme": {
+          "background": 320283391,
+          "foreground": 3520388351
+        },
+        "visibleRange": null
+      },
+      "response": {
+        "kind": "unknown_feed",
+        "message": "there is no feed `g`"
+      },
+      "status": "fault"
+    },
+    {
+      "bars": null,
+      "op": "instance_create",
+      "request": {
+        "alertMode": false,
+        "feed": "f",
+        "inputs": {},
+        "instance": "i",
+        "libraries": {},
+        "logs": false,
+        "op": "instance_create",
+        "source": "//@version=6\nindicator(\"T\")\nplot(close",
+        "styleOverrides": {},
+        "theme": {
+          "background": 320283391,
+          "foreground": 3520388351
+        },
+        "visibleRange": null
+      },
+      "response": {
+        "diagnostic": {
+          "category": "syntax",
+          "code": "PINE2008",
+          "message": "Expected ')'.",
+          "range": {
+            "end": {
+              "column": 11,
+              "line": 3,
+              "offset": 38
+            },
+            "start": {
+              "column": 11,
+              "line": 3,
+              "offset": 38
+            }
+          },
+          "severity": "error"
+        },
+        "kind": "invalid"
+      },
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "instance_run",
+      "request": {
+        "instance": "i",
+        "nowMs": 1704150600000,
+        "op": "instance_run",
+        "visibleRange": null
+      },
+      "response": {
+        "kind": "unknown_instance",
+        "message": "there is no instance `i`"
+      },
+      "status": "fault"
+    },
+    {
+      "bars": null,
+      "op": "feed_drop",
+      "request": {
+        "feed": "f",
+        "op": "feed_drop"
+      },
+      "response": {},
+      "status": "ok"
+    }
+  ]
+}

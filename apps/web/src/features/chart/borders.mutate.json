@@ -1,0 +1,72 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/chart/borders.test.tsx src/features/chart/wicks.test.tsx",
+  "mutations": [
+    [
+      "control: a comment reworded changes nothing",
+      "src/app/theme.ts",
+      "/** A candle group's up and down body colours in `theme`: its own, else the chart's, else the theme's. */",
+      "/** (control) A candle group's body colours in `theme`: its own, the chart's or the theme's. */"
+    ],
+    [
+      "the border rows show with borders off",
+      "src/features/chart/ChartSettings.tsx",
+      "const borderShown = outlined || (settings?.border ?? defaults.border);",
+      "const borderShown = true;"
+    ],
+    [
+      "hollow candles hide the rows with borders off",
+      "src/features/chart/ChartSettings.tsx",
+      "const borderShown = outlined || (settings?.border ?? defaults.border);",
+      "const borderShown = settings?.border ?? defaults.border;"
+    ],
+    [
+      "hollow candles are not outlined",
+      "src/features/chart/ChartSettings.tsx",
+      "outlined={candleKey === 'hollow'}",
+      "outlined={false}"
+    ],
+    [
+      "the up row sets the down border",
+      "src/features/chart/ChartSettings.tsx",
+      "onChange={(upBorder) => onChange(patched(settings, { upBorder }))}",
+      "onChange={(upBorder) => onChange(patched(settings, { downBorder: upBorder }))}"
+    ],
+    [
+      "the down row sets the up border",
+      "src/features/chart/ChartSettings.tsx",
+      "onChange={(downBorder) => onChange(patched(settings, { downBorder }))}",
+      "onChange={(downBorder) => onChange(patched(settings, { upBorder: downBorder }))}"
+    ],
+    [
+      "the up row shows the down default",
+      "src/features/chart/ChartSettings.tsx",
+      "fallback={borders.up}",
+      "fallback={borders.down}"
+    ],
+    [
+      "the down row shows the up default",
+      "src/features/chart/ChartSettings.tsx",
+      "fallback={borders.down}",
+      "fallback={borders.up}"
+    ],
+    [
+      "the up row shows the saved down colour",
+      "src/features/chart/ChartSettings.tsx",
+      "color={settings?.upBorder}",
+      "color={settings?.downBorder}"
+    ],
+    [
+      "the default border is the wick’s shade",
+      "src/app/theme.ts",
+      "return bodyColors(style, candle, theme);",
+      "return defaultWicks(style, candle, theme);"
+    ],
+    [
+      "the default border ignores the theme",
+      "src/app/theme.ts",
+      "const series = seriesColors(theme);\n  return {",
+      "const series = seriesColors('dark');\n  return {"
+    ]
+  ]
+}

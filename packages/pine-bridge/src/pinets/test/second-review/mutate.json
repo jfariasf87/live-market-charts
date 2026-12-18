@@ -1,0 +1,164 @@
+{
+  "cwd": "packages/pine-bridge",
+  "test": "pnpm exec vitest run src/pinets/engine.test.ts src/pinets/security.test.ts src/pinets/provider.test.ts src/data",
+  "mutations": [
+    [
+      "control-no-op",
+      "src/pinets/security.ts",
+      "export type SecondaryRecheck = 'same' | 'tail' | 'changed';",
+      "export type SecondaryRecheck = 'same' | 'tail' | 'changed' ;"
+    ],
+    [
+      "r15-lookahead-read-at-the-tail",
+      "src/pinets/security.ts",
+      "  return /\\b(?:lookahead_on|gaps_on|calc_bars_count)\\b/.test(source);",
+      "  return /\\b(?:gaps_on|calc_bars_count)\\b/.test(source);"
+    ],
+    [
+      "r15-shorter-answer-at-the-tail",
+      "src/pinets/security.ts",
+      "  if (kept < 0 || next.length < held.length) return false;",
+      "  if (kept < 0) return false;"
+    ],
+    [
+      "r15-older-bars-changed-at-the-tail",
+      "src/pinets/security.ts",
+      "    if (!Object.is(held[i], next[i])) return false;",
+      ""
+    ],
+    [
+      "r15-whole-reader-at-the-tail",
+      "src/pinets/security.ts",
+      "    if (whole || !changedAtTail(held, next)) return false;",
+      "    if (!changedAtTail(held, next)) return false;"
+    ],
+    ["r15-tail-change-is-the-same", "src/pinets/security.ts", "    outcome = 'tail';", ""],
+    [
+      "r15-recheck-forgets-what-it-took",
+      "src/pinets/security.ts",
+      "    answered.block = next === null ? null : next.slice();",
+      ""
+    ],
+    [
+      "r15-own-market-change-unchecked",
+      "src/pinets/security.ts",
+      "    if (next === null || !take(folded.bars, next)) return 'changed';",
+      "    if (next === null) return 'changed';"
+    ],
+    [
+      "r15-own-market-of-built-bars",
+      "src/pinets/security.ts",
+      "  if (feed.symbol.chart !== 'standard') return null;",
+      ""
+    ],
+    [
+      "r15-another-market-folded",
+      "src/pinets/security.ts",
+      "    qualifySecondarySymbol(tickerId, exchangePrefixOf(feed.symbol.tickerId)) !==",
+      "    qualifySecondarySymbol(tickerId, exchangePrefixOf(feed.symbol.tickerId)) === '' &&"
+    ],
+    [
+      "r15-timeframe-that-does-not-nest",
+      "src/pinets/security.ts",
+      "  if (foldBase(target, [own]) !== timeframeLabel(own)) return null;",
+      ""
+    ],
+    [
+      "r15-partial-first-bucket-kept",
+      "src/pinets/security.ts",
+      "  const folded = foldCandles(feed.bars, target, true);",
+      "  const folded = foldCandles(feed.bars, target, false);"
+    ],
+    [
+      "r15-own-market-from-the-source",
+      "src/pinets/provider.ts",
+      "      if (own !== null) return ownMarket(tickerId, timeframe, own, limit, sDate, eDate);",
+      ""
+    ],
+    [
+      "r15-own-market-fold-not-recorded",
+      "src/pinets/provider.ts",
+      "      options.watch.folds.set(`${tickerId}\\u0000${timeframe}`, { tickerId, timeframe, bars: own });",
+      ""
+    ],
+    [
+      "r15-source-bars-over-the-fold",
+      "src/pinets/provider.ts",
+      "            (bar) => first === undefined || bar.closeTime < first,",
+      "            (bar) => first === undefined || bar.openTime < first,"
+    ],
+    [
+      "r15-tail-change-keeps-contexts",
+      "src/pinets/engine.ts",
+      "      else if (recheck === 'tail') dropSecondaryContexts(instance.ctx);",
+      ""
+    ],
+    ["r15-contexts-not-dropped", "src/pinets/engine.ts", "      delete held.cache[key];", ""],
+    [
+      "r15-dropped-contexts-still-counted",
+      "src/pinets/engine.ts",
+      "    held.secondaryContextCount = Math.max(0, held.secondaryContextCount - dropped);",
+      ""
+    ],
+    [
+      "r15-every-script-at-the-tail",
+      "src/pinets/engine.ts",
+      "        secondaryWhole: readsSecondaryWhole(spec.source),",
+      "        secondaryWhole: false,"
+    ],
+    [
+      "r15-followed-series-goes-stale",
+      "src/data/security.ts",
+      "        if ((age >= 0 && age < ttlMs) || followed !== undefined) {",
+      "        if (age >= 0 && age < ttlMs) {"
+    ],
+    [
+      "r15-latest-bars-not-followed",
+      "src/data/security.ts",
+      "            if (outcome.latest && outcome.block !== null) follow(key, resolved, target);",
+      ""
+    ],
+    [
+      "r15-intrabar-range-followed",
+      "src/data/security.ts",
+      "        return { ok: true, block: intrabars.block, complete: intrabars.complete, latest: false };",
+      "        return { ok: true, block: intrabars.block, complete: intrabars.complete, latest: true };"
+    ],
+    [
+      "r15-old-live-bar-taken",
+      "src/data/security.ts",
+      "  if (candle.openTime < newest) return block;",
+      ""
+    ],
+    [
+      "r15-live-bar-always-appended",
+      "src/data/security.ts",
+      "  const at = candle.openTime === newest ? count - 1 : count;",
+      "  const at = count;"
+    ],
+    [
+      "r15-idle-series-kept",
+      "src/data/security.ts",
+      "      if (at - follow.readAt < LIVE_SECURITY_IDLE_MS) continue;",
+      "      continue;"
+    ],
+    [
+      "r15-read-series-swept",
+      "src/data/security.ts",
+      "      if (followed !== undefined) followed.readAt = readAt;",
+      ""
+    ],
+    [
+      "r15-missed-bars-kept",
+      "src/data/security.ts",
+      "        cache.delete(key);\n        unfollow();",
+      "        unfollow();"
+    ],
+    [
+      "r15-clear-keeps-following",
+      "src/data/security.ts",
+      "      for (const follow of following.values()) follow.stop();",
+      ""
+    ]
+  ]
+}

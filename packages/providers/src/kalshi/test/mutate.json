@@ -1,0 +1,30 @@
+{
+  "cwd": "packages/providers",
+  "test": "pnpm exec vitest run src/kalshi",
+  "mutations": [
+    [
+      "kalshi signs the query",
+      "src/kalshi/auth.ts",
+      "const cleanPath = path.split('?')[0] ?? path;",
+      "const cleanPath = path;"
+    ],
+    [
+      "kalshi method case",
+      "src/kalshi/auth.ts",
+      "`${ts}${method.toUpperCase()}${cleanPath}`",
+      "`${ts}${method}${cleanPath}`"
+    ],
+    [
+      "kalshi salt length",
+      "src/kalshi/auth.ts",
+      "saltLength: constants.RSA_PSS_SALTLEN_DIGEST,",
+      "saltLength: constants.RSA_PSS_SALTLEN_MAX_SIGN,"
+    ],
+    [
+      "kalshi key id header",
+      "src/kalshi/auth.ts",
+      "'KALSHI-ACCESS-KEY': credentials.keyId,",
+      "'KALSHI-ACCESS-KEY': ts,"
+    ]
+  ]
+}

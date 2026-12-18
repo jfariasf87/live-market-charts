@@ -1,0 +1,58 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+target/
+# test output
+test-results/
+playwright-report/
+blob-report/
+# local runtime data and secrets
+/data/
+# A development server (`pnpm --filter @md/server dev`, apps/server/dev.env) keeps its data in
+# apps/server/data: the master key, password hashes and user data never belong in git.
+/apps/server/data/
+# Copies of the database, which hold everything a user has (README.md, "Backups").
+/backups/
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+!.env.example
+# A coding agent's local files. The source archive (tools/source-archive.ts) takes untracked files
+# that are not ignored, so anything local and private must be ignored here.
+.claude/
+
+# The DegenView submodule this repo had until 2026-11-23 can linger, untracked, in checkouts made
+# before the separation.
+/vendor/
+
+# Not part of this repository. A copy of any of these kept here is never committed.
+/docs/
+/AGENTS.md
+/tools/agy/
+/tools/worktree.sh
+/tools/worktree.ps1
+/tools/worktree-done.sh
+/tools/worktree-done.ps1
+/tools/board.ts
+/tools/board.test.ts
+/tools/pine-corpus/report.md
+/apps/online/
+/packages/protocol/src/online/
+/e2e/online/
+/compose.online.yaml
+/docker/online.Caddyfile
+/docker/online.Dockerfile
+/docker/online.env.example
+/tools/chat-words/
+/tools/chat-words.ts
+/tools/chat-words.test.ts
+/tools/tlds.ts
+/tools/tlds.test.ts
+/tools/coins-by-market-cap.ts
+/tools/coins-by-market-cap.test.ts
+/tools/publish/
+/tools/private-files.json

@@ -1,0 +1,247 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/paper src/portfolio",
+  "mutations": [
+    [
+      "paper-older-quote-taken",
+      "src/paper/service.ts",
+      "if (held !== undefined && mark.timestamp < held.timestamp) return undefined;",
+      "if (held === undefined && mark.timestamp < 0) return undefined;"
+    ],
+    [
+      "paper-step-never-committed",
+      "src/paper/service.ts",
+      "if (!changesAnything(book, commit)) return ok(book);",
+      "if (commit !== undefined) return ok(book);"
+    ],
+    [
+      "paper-integrity-unchecked",
+      "src/paper/service.ts",
+      "if (issues.length > 0) {",
+      "if (issues.length > 99) {"
+    ],
+    [
+      "paper-bracket-parent-checked-against-the-book",
+      "src/paper/service.ts",
+      "if (order.parentOrderId === undefined || ids.has(order.parentOrderId)) return order;",
+      "return order;"
+    ],
+    [
+      "paper-published-before-the-commit",
+      "src/paper/service.ts",
+      "    const committed = paper.commit(commit, book.account.revision);\n    if (!committed.ok) return refusal(committed.error);\n    publish(committed.value);\n    return ok(committed.value);",
+      "    publish(trackedBook(book, after));\n    const committed = paper.commit(commit, book.account.revision);\n    if (!committed.ok) return refusal(committed.error);\n    return ok(committed.value);\n    function trackedBook(held, state) { return { ...held, openOrders: state.orders.filter((each) => ['pending_submission', 'working', 'partially_filled', 'pending_cancel'].includes(each.status)).toReversed(), positions: state.positions }; }"
+    ],
+    [
+      "paper-rejection-not-kept",
+      "src/paper/service.ts",
+      "if (!result.ok && result.state === undefined) return engineFailure(result.error);",
+      "if (!result.ok) return engineFailure(result.error);"
+    ],
+    [
+      "paper-quote-fills-no-working-order",
+      "src/paper/service.ts",
+      "if (account.working.has(mark.instrumentKey)) fillFrom(accountId, mark);",
+      "if (!account.working.has(mark.instrumentKey)) fillFrom(accountId, mark);"
+    ],
+    [
+      "paper-no-price-asked-before-placing",
+      "src/paper/service.ts",
+      "      await refreshMark(request.market);\n      // Read again after the wait",
+      "      // Read again after the wait"
+    ],
+    [
+      "paper-lease-never-released",
+      "src/paper/service.ts",
+      "      marks.delete(key);\n      for (const lease of watch.leases) lease.release();",
+      "      marks.delete(key);"
+    ],
+    [
+      "paper-restart-watches-nothing",
+      "src/paper/service.ts",
+      "if (read.ok) tracked.set(account.id, trackedOf(read.value));",
+      "if (!read.ok) tracked.set(account.id, trackedOf(read.value));"
+    ],
+    [
+      "paper-storage-refusal-mislabelled",
+      "src/paper/service.ts",
+      "        code: 'storage_unavailable',",
+      "        code: 'internal_error',"
+    ],
+    [
+      "paper-finished-order-reads-as-missing",
+      "src/paper/service.ts",
+      "? fail({ code: 'paper_order_not_modifiable', detail: 'The order has already finished.' })",
+      "? fail({ code: 'not_found', detail: 'The order has already finished.' })"
+    ],
+    [
+      "paper-no-account-selected-after-delete",
+      "src/paper/service.ts",
+      "if (paper.selectedAccountId() === undefined && first !== undefined) {",
+      "if (paper.selectedAccountId() !== undefined && first !== undefined) {"
+    ],
+    [
+      "paper-index-takes-any-market",
+      "src/paper/instrument.ts",
+      "  if (market.source === 'coin_market_cap') return undefined;",
+      ""
+    ],
+    [
+      "paper-quote-currency-ignored",
+      "src/paper/instrument.ts",
+      "return currency === undefined ? undefined : { ...instrument, quoteCurrency: currency };",
+      "return instrument;"
+    ],
+    [
+      "portfolio-throttle-off",
+      "src/portfolio/service.ts",
+      "if (previous !== undefined && at - previous.at < REFRESH_INTERVAL_MS) return ok(previous);",
+      "if (previous !== undefined && at - previous.at < 0) return ok(previous);"
+    ],
+    ["portfolio-throttle-outlives-an-edit", "src/portfolio/service.ts", "    kept.clear();", ""],
+    [
+      "portfolio-throttle-a-moment-longer",
+      "src/portfolio/service.ts",
+      "export const REFRESH_INTERVAL_MS = 2_000;",
+      "export const REFRESH_INTERVAL_MS = 2_001;"
+    ],
+    [
+      "portfolio-insufficient-holdings-mislabelled",
+      "src/portfolio/service.ts",
+      "return fail({ code: 'portfolio_insufficient_holdings', detail });",
+      "return fail({ code: 'invalid_request', detail });"
+    ],
+    [
+      "portfolio-duplicate-external-mislabelled",
+      "src/portfolio/service.ts",
+      "return fail({ code: 'portfolio_duplicate_external_transaction', detail });",
+      "return fail({ code: 'invalid_request', detail });"
+    ],
+    [
+      "portfolio-duplicate-name-allowed",
+      "src/portfolio/service.ts",
+      "      if (isDuplicateName(body.name, names)) {",
+      "      if (isDuplicateName(body.name, [])) {"
+    ],
+    [
+      "portfolio-partial-order-allowed",
+      "src/portfolio/service.ts",
+      "if (ids.length !== all.size) {",
+      "if (ids.length > all.size) {"
+    ],
+    [
+      "portfolio-import-skips-only-repeats-in-the-file",
+      "src/portfolio/service.ts",
+      "if (held(existing, row.transaction) || held(earlier, row.transaction)) {",
+      "if (held(earlier, row.transaction)) {"
+    ],
+    [
+      "portfolio-import-ignores-errors",
+      "src/portfolio/service.ts",
+      "      if (first !== undefined) {",
+      "      if (first === null) {"
+    ],
+    [
+      "portfolio-no-daily-check",
+      "src/portfolio/service.ts",
+      "timer = clock.every(HISTORY_CHECK_MS, refreshHistories);",
+      "timer = clock.every(HISTORY_CHECK_MS, () => undefined);"
+    ],
+    [
+      "portfolio-rebuilding-never-said",
+      "src/portfolio/service.ts",
+      "if (keeper.refresh(each, zone)) rebuilding = true;",
+      "keeper.refresh(each, zone);"
+    ],
+    [
+      "history-kept-after-the-ledger-moved",
+      "src/portfolio/history.ts",
+      "if (!current.ok || transactionsFingerprint(current.value) !== basis) return;",
+      "if (!current.ok) return;"
+    ],
+    [
+      "history-zeros-stored-without-candles",
+      "src/portfolio/history.ts",
+      "    if (bars.size === 0) {",
+      "    if (bars.size < 0) {"
+    ],
+    [
+      "history-partial-never-retried",
+      "src/portfolio/history.ts",
+      "      incomplete ? from : undefined,",
+      "      undefined,"
+    ],
+    [
+      "history-another-zone-kept",
+      "src/portfolio/history.ts",
+      "const misaligned = points.some((point) => startOfDay(point.time, zone) !== point.time);",
+      "const misaligned = points.some((point) => point.time < 0);"
+    ],
+    [
+      "valuation-unpriced-reads-live",
+      "src/portfolio/valuation.ts",
+      "  if (holdings.some((holding) => holding.price === undefined)) return 'partial';",
+      ""
+    ],
+    [
+      "valuation-stale-reads-live",
+      "src/portfolio/valuation.ts",
+      "  if (holdings.some((holding) => holding.priceStale)) return 'cached';",
+      ""
+    ],
+    [
+      "valuation-price-not-converted",
+      "src/portfolio/valuation.ts",
+      "      price *= rate;",
+      "      price *= 1;"
+    ],
+    [
+      "valuation-sold-out-asset-priced",
+      "src/portfolio/valuation.ts",
+      "return held.ok ? held.value.holdings.map((holding) => holding.asset) : uniqueAssets(own);",
+      "return uniqueAssets(own);"
+    ],
+    [
+      "valuation-no-day-change",
+      "src/portfolio/valuation.ts",
+      "      previousDayPrice:",
+      "      previousDayPrice: undefined, ignored:"
+    ],
+    [
+      "valuation-largest-value-last",
+      "src/portfolio/valuation.ts",
+      "return holdings.toSorted(descending((holding) => holding.value));",
+      "return holdings.toSorted(descending((holding) => -(holding.value ?? 0)));"
+    ],
+    [
+      "csv-fee-currency-unchecked",
+      "src/portfolio/csv.ts",
+      "if (fee !== undefined && fee !== 0 && feeCurrency !== currency) {",
+      "if (fee !== undefined && fee !== 0 && feeCurrency === undefined) {"
+    ],
+    [
+      "csv-buy-without-price-read",
+      "src/portfolio/csv.ts",
+      "if ((type === 'buy' || type === 'sell') && price === undefined) {",
+      "if (type === 'sell' && price === undefined) {"
+    ],
+    [
+      "paper-stop-keeps-listening",
+      "src/paper/service.ts",
+      "        for (const lease of watch.leases) lease.release();\n      }\n      watches.clear();",
+      "      }\n      watches.clear();"
+    ],
+    [
+      "paper-commit-at-a-later-revision",
+      "src/paper/service.ts",
+      "const committed = paper.commit(commit, book.account.revision);",
+      "const committed = paper.commit(commit, book.account.revision + 1);"
+    ],
+    [
+      "paper-integrity-issues-ignored",
+      "src/paper/service.ts",
+      "    if (issues.length > 0) {\n      log.error(",
+      "    if (false) {\n      log.error("
+    ]
+  ]
+}

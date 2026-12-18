@@ -1,0 +1,66 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/layout/session.test.ts src/features/layout/layout.test.tsx",
+  "mutations": [
+    [
+      "flush-always-saved",
+      "src/features/layout/session.ts",
+      "    return this.#dirty ? 'failed' : 'saved';",
+      "    return 'saved';"
+    ],
+    [
+      "flush-always-failed",
+      "src/features/layout/session.ts",
+      "    return this.#dirty ? 'failed' : 'saved';",
+      "    return 'failed';"
+    ],
+    [
+      "switch-ignores-failed-save",
+      "src/features/layout/session.ts",
+      "      if (!(await this.#saveBeforeLeaving('switchBlocked'))) return false;",
+      "      await this.flush();"
+    ],
+    [
+      "create-ignores-failed-save",
+      "src/features/layout/session.ts",
+      "      if (!(await this.#saveBeforeLeaving('createBlocked'))) return false;",
+      "      await this.flush();"
+    ],
+    [
+      "duplicate-ignores-failed-save",
+      "src/features/layout/session.ts",
+      "      if (!(await this.#saveBeforeLeaving('duplicateBlocked'))) return false;",
+      "      await this.flush();"
+    ],
+    [
+      "duplicate-saves-only-its-source",
+      "src/features/layout/session.ts",
+      "      if (!(await this.#saveBeforeLeaving('duplicateBlocked'))) return false;",
+      "      if (this.#active?.id === id && !(await this.#saveBeforeLeaving('duplicateBlocked'))) return false;"
+    ],
+    [
+      "blocked-says-nothing",
+      "src/features/layout/session.ts",
+      "    this.#actionError = this.#messages().layout.session[action](this.#active?.name ?? '');\n",
+      ""
+    ],
+    [
+      "blocked-says-switch-for-all",
+      "src/features/layout/session.ts",
+      "this.#messages().layout.session[action](",
+      "this.#messages().layout.session.switchBlocked("
+    ],
+    [
+      "dialog-hides-why",
+      "src/features/layout/LayoutMenu.tsx",
+      "        {prompt.error == null ? null : <StatusMessage tone=\"error\">{prompt.error}</StatusMessage>}\n",
+      ""
+    ],
+    [
+      "dialog-keeps-no-error",
+      "src/features/layout/LayoutMenu.tsx",
+      "    setPrompt(ok ? null : { ...current, error: session.getState().actionError });",
+      "    if (ok) setPrompt(null);"
+    ]
+  ]
+}

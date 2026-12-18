@@ -1,0 +1,20 @@
+{
+  "name": "@md/tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "Repository tooling: layering test, the mutation runner, the Pine parity harness.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "check": "tsc -p tsconfig.json && biome check . && vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@md/core": "workspace:*",
+    "@md/pine-bridge": "workspace:*",
+    "@md/protocol": "workspace:*",
+    "@md/testkit": "workspace:*",
+    "esbuild": "catalog:"
+  }
+}

@@ -1,0 +1,5637 @@
+{
+  "script": "moving-average-ribbon",
+  "pinets": "0.13.1",
+  "bars": { "count": 152, "spacingMs": 3600000, "walk": "syntheticBars" },
+  "declarationType": "indicator",
+  "inputsMeta": [
+    {
+      "id": "in_0",
+      "name": "Type",
+      "type": "string",
+      "defval": "EMA",
+      "varId": "kind",
+      "title": "Type",
+      "display": "all",
+      "options": ["SMA", "EMA", "WMA", "HMA"]
+    },
+    {
+      "id": "in_1",
+      "name": "Source",
+      "type": "source",
+      "defval": "close",
+      "varId": "source",
+      "title": "Source",
+      "display": "all",
+      "options": ["open", "high", "low", "close", "hl2", "hlc3", "hlcc4", "ohlc4"]
+    },
+    {
+      "id": "in_2",
+      "name": "First length",
+      "type": "int",
+      "defval": 20,
+      "varId": "first",
+      "title": "First length",
+      "display": "all",
+      "minval": 2
+    },
+    {
+      "id": "in_3",
+      "name": "Step",
+      "type": "int",
+      "defval": 10,
+      "varId": "step",
+      "title": "Step",
+      "display": "all",
+      "minval": 1
+    }
+  ],
+  "steps": [
+    { "label": "history", "bars": 150, "nowMs": 1700540000000, "error": null, "alerts": [] },
+    { "label": "tick 1", "bars": 151, "nowMs": 1700540060000, "error": null, "alerts": [] },
+    { "label": "tick 2", "bars": 151, "nowMs": 1700540120000, "error": null, "alerts": [] },
+    { "label": "tick 2 again", "bars": 151, "nowMs": 1700540120001, "error": null, "alerts": [] },
+    { "label": "tick 3", "bars": 151, "nowMs": 1700540180000, "error": null, "alerts": [] },
+    { "label": "close", "bars": 151, "nowMs": 1700543600000, "error": null, "alerts": [] },
+    { "label": "next bar", "bars": 152, "nowMs": 1700547200000, "error": null, "alerts": [] }
+  ],
+  "final": {
+    "pineVersion": 6,
+    "length": 152,
+    "indicator": {
+      "title": "Moving Average Ribbon",
+      "shorttitle": "",
+      "overlay": true,
+      "format": "inherit",
+      "precision": 10,
+      "scale": "points",
+      "max_bars_back": 0,
+      "timeframe": "",
+      "timeframe_gaps": true,
+      "explicit_plot_zorder": false,
+      "max_lines_count": 50,
+      "max_labels_count": 50,
+      "max_boxes_count": 50,
+      "calc_bars_count": 0,
+      "max_polylines_count": 50,
+      "dynamic_requests": false,
+      "behind_chart": true
+    },
+    "plots": {
+      "Average 1": {
+        "data": [
+          {
+            "title": "Average 1",
+            "time": 1700000000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700003600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700007200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700010800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700014400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700018000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700021600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700025200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700028800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700032400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700036000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700039600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700043200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700046800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700050400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700054000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700057600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700061200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700064800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700068400000,
+            "value": 104.5003469626,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700072000000,
+            "value": 104.4135122149,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700075600000,
+            "value": 104.5121196344,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700079200000,
+            "value": 104.4879391358,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700082800000,
+            "value": 104.2924928814,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700086400000,
+            "value": 104.2493197762,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700090000000,
+            "value": 104.0752835967,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700093600000,
+            "value": 104.0612553751,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700097200000,
+            "value": 103.9250274698,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700100800000,
+            "value": 103.858374584,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700104400000,
+            "value": 103.7160924715,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700108000000,
+            "value": 103.6398444992,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700111600000,
+            "value": 103.4888265925,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700115200000,
+            "value": 103.1826821745,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700118800000,
+            "value": 102.8982480945,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700122400000,
+            "value": 102.4699146686,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700126000000,
+            "value": 101.9343823539,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700129600000,
+            "value": 101.6094379894,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700133200000,
+            "value": 101.2084891623,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700136800000,
+            "value": 100.6967301471,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700140400000,
+            "value": 100.2767564598,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700144000000,
+            "value": 99.7640225068,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700147600000,
+            "value": 99.2111609901,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700151200000,
+            "value": 98.7488983416,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700154800000,
+            "value": 98.4149297842,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700158400000,
+            "value": 98.28711127,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700162000000,
+            "value": 98.3549626855,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700165600000,
+            "value": 98.4771011135,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700169200000,
+            "value": 98.6787373284,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700172800000,
+            "value": 98.9942381423,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700176400000,
+            "value": 99.2615927518,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700180000000,
+            "value": 99.4088528694,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700183600000,
+            "value": 99.4995319859,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700187200000,
+            "value": 99.5322790427,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700190800000,
+            "value": 99.5687498497,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700194400000,
+            "value": 99.6080890146,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700198000000,
+            "value": 99.5844603309,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700201600000,
+            "value": 99.6424083026,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700205200000,
+            "value": 99.7896311287,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700208800000,
+            "value": 100.0484552065,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700212400000,
+            "value": 100.3907433587,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700216000000,
+            "value": 100.8347548654,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700219600000,
+            "value": 101.073604272,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700223200000,
+            "value": 101.1093726735,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700226800000,
+            "value": 101.1132570457,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700230400000,
+            "value": 101.0231730628,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700234000000,
+            "value": 100.9638777671,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700237600000,
+            "value": 100.9978394326,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700241200000,
+            "value": 101.0384806865,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700244800000,
+            "value": 101.1278552601,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700248400000,
+            "value": 101.2045464833,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700252000000,
+            "value": 101.3995339003,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700255600000,
+            "value": 101.7310880247,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700259200000,
+            "value": 101.9738565353,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700262800000,
+            "value": 102.228412602,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700266400000,
+            "value": 102.4223999435,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700270000000,
+            "value": 102.5712510084,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700273600000,
+            "value": 102.7798099477,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700277200000,
+            "value": 103.0596824293,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700280800000,
+            "value": 103.2014404484,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700284400000,
+            "value": 103.2835897389,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700288000000,
+            "value": 103.3176789455,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700291600000,
+            "value": 103.4556412873,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700295200000,
+            "value": 103.4263863196,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700298800000,
+            "value": 103.3163213929,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700302400000,
+            "value": 103.0456569646,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700306000000,
+            "value": 102.8388921706,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700309600000,
+            "value": 102.7900354623,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700313200000,
+            "value": 102.8326897897,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700316800000,
+            "value": 102.9322030133,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700320400000,
+            "value": 102.9178580919,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700324000000,
+            "value": 102.9171777247,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700327600000,
+            "value": 103.0971103836,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700331200000,
+            "value": 103.0640006388,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700334800000,
+            "value": 103.1620403643,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700338400000,
+            "value": 103.3816375731,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700342000000,
+            "value": 103.6386663909,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700345600000,
+            "value": 103.7605972538,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700349200000,
+            "value": 103.755974919,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700352800000,
+            "value": 103.7773942503,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700356400000,
+            "value": 103.9659687462,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700360000000,
+            "value": 104.0465914588,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700363600000,
+            "value": 104.1013949983,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700367200000,
+            "value": 104.1818641944,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700370800000,
+            "value": 104.1105160189,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700374400000,
+            "value": 104.1298192099,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700378000000,
+            "value": 104.2428931523,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700381600000,
+            "value": 104.5178250613,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700385200000,
+            "value": 104.7516340378,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700388800000,
+            "value": 104.9369427727,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700392400000,
+            "value": 105.0049399661,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700396000000,
+            "value": 104.8665574878,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700399600000,
+            "value": 104.6232022427,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700403200000,
+            "value": 104.2529376062,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700406800000,
+            "value": 103.9556287297,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700410400000,
+            "value": 103.5933990251,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700414000000,
+            "value": 103.2628805207,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700417600000,
+            "value": 103.0219505048,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700421200000,
+            "value": 102.9357196572,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700424800000,
+            "value": 102.956418441,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700428400000,
+            "value": 103.0940051795,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700432000000,
+            "value": 103.1956120651,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700435600000,
+            "value": 103.1064519938,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700439200000,
+            "value": 102.8399910287,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700442800000,
+            "value": 102.5545513582,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700446400000,
+            "value": 102.3302625668,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700450000000,
+            "value": 102.1947681475,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700453600000,
+            "value": 102.0941833022,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700457200000,
+            "value": 102.0227156078,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700460800000,
+            "value": 101.8118065243,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700464400000,
+            "value": 101.7308382069,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700468000000,
+            "value": 101.8087379524,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700471600000,
+            "value": 102.0653835464,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700475200000,
+            "value": 102.1273137441,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700478800000,
+            "value": 102.0788862895,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700482400000,
+            "value": 101.8670051516,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700486000000,
+            "value": 101.7721942693,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700489600000,
+            "value": 101.6922007865,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700493200000,
+            "value": 101.445651219,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700496800000,
+            "value": 101.3987261114,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700500400000,
+            "value": 101.4317434122,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700504000000,
+            "value": 101.5353664464,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700507600000,
+            "value": 101.5992023699,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700511200000,
+            "value": 101.7946748793,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700514800000,
+            "value": 101.9974195176,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700518400000,
+            "value": 102.2761915781,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700522000000,
+            "value": 102.5514383094,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700525600000,
+            "value": 102.9572797646,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700529200000,
+            "value": 103.4633126281,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700532800000,
+            "value": 103.989747354,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700536400000,
+            "value": 104.5288084174,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700540000000,
+            "value": 104.8287303588,
+            "options": { "color": "#2962FFFF" }
+          },
+          {
+            "title": "Average 1",
+            "time": 1700543600000,
+            "value": 105.038582348,
+            "options": { "color": "#2962FFFF" }
+          }
+        ],
+        "options": { "color": "#2962FFFF", "overlay": true },
+        "title": "Average 1",
+        "_plotKey": "Average 1",
+        "_callsiteId": "#0"
+      },
+      "Average 2": {
+        "data": [
+          {
+            "title": "Average 2",
+            "time": 1700000000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700003600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700007200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700010800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700014400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700018000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700021600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700025200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700028800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700032400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700036000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700039600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700043200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700046800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700050400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700054000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700057600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700061200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700064800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700068400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700072000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700075600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700079200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700082800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700086400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700090000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700093600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700097200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700100800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700104400000,
+            "value": 104.1382646242,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700108000000,
+            "value": 104.0593758589,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700111600000,
+            "value": 103.9300068667,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700115200000,
+            "value": 103.6941554691,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700118800000,
+            "value": 103.4684760411,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700122400000,
+            "value": 103.1415257882,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700126000000,
+            "value": 102.7354160834,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700129600000,
+            "value": 102.4636128862,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700133200000,
+            "value": 102.1368943326,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700136800000,
+            "value": 101.7303217629,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700140400000,
+            "value": 101.3791401286,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700144000000,
+            "value": 100.9606826979,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700147600000,
+            "value": 100.5089597227,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700151200000,
+            "value": 100.1120851071,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700154800000,
+            "value": 99.7979008091,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700158400000,
+            "value": 99.6220901366,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700162000000,
+            "value": 99.5819263299,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700165600000,
+            "value": 99.5855063202,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700169200000,
+            "value": 99.6505885815,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700172800000,
+            "value": 99.8016148584,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700176400000,
+            "value": 99.9306372251,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700180000000,
+            "value": 99.9872299194,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700183600000,
+            "value": 100.0113430596,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700187200000,
+            "value": 100.0005064805,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700190800000,
+            "value": 99.9950042892,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700194400000,
+            "value": 99.9941531145,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700198000000,
+            "value": 99.9532392255,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700201600000,
+            "value": 99.9687021164,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700205200000,
+            "value": 100.0473824945,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700208800000,
+            "value": 100.2060858139,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700212400000,
+            "value": 100.4277887166,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700216000000,
+            "value": 100.7261806819,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700219600000,
+            "value": 100.8949866788,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700223200000,
+            "value": 100.930740602,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700226800000,
+            "value": 100.9448966007,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700230400000,
+            "value": 100.8947339313,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700234000000,
+            "value": 100.8628525459,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700237600000,
+            "value": 100.8923765917,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700241200000,
+            "value": 100.9267118179,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700244800000,
+            "value": 100.9944667786,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700248400000,
+            "value": 101.0550246061,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700252000000,
+            "value": 101.196759429,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700255600000,
+            "value": 101.434442834,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700259200000,
+            "value": 101.6180373212,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700262800000,
+            "value": 101.8134346061,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700266400000,
+            "value": 101.9716181597,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700270000000,
+            "value": 102.1015354478,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700273600000,
+            "value": 102.2731215396,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700277200000,
+            "value": 102.4954021503,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700280800000,
+            "value": 102.6278369553,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700284400000,
+            "value": 102.7204931517,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700288000000,
+            "value": 102.7799146521,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700291600000,
+            "value": 102.9080674833,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700295200000,
+            "value": 102.9235769441,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700298800000,
+            "value": 102.881456147,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700302400000,
+            "value": 102.7261586469,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700306000000,
+            "value": 102.6067049682,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700309600000,
+            "value": 102.588588308,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700313200000,
+            "value": 102.6304797655,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700316800000,
+            "value": 102.7109377572,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700320400000,
+            "value": 102.7154954077,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700324000000,
+            "value": 102.7280901708,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700327600000,
+            "value": 102.8621792336,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700331200000,
+            "value": 102.8549068999,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700334800000,
+            "value": 102.9348108262,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700338400000,
+            "value": 103.0982301959,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700342000000,
+            "value": 103.2906308387,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700345600000,
+            "value": 103.3956830718,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700349200000,
+            "value": 103.4160946632,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700352800000,
+            "value": 103.4525322912,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700356400000,
+            "value": 103.6012351406,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700360000000,
+            "value": 103.679381727,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700363600000,
+            "value": 103.7401976558,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700367200000,
+            "value": 103.8180121011,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700370800000,
+            "value": 103.7931537946,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700374400000,
+            "value": 103.826705132,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700378000000,
+            "value": 103.9228593561,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700381600000,
+            "value": 104.1297508942,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700385200000,
+            "value": 104.3131746632,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700388800000,
+            "value": 104.4669940885,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700392400000,
+            "value": 104.5433759733,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700396000000,
+            "value": 104.4794113263,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700399600000,
+            "value": 104.3395349448,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700403200000,
+            "value": 104.1070116296,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700406800000,
+            "value": 103.9150234215,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700410400000,
+            "value": 103.672261706,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700414000000,
+            "value": 103.4432741591,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700417600000,
+            "value": 103.2684252039,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700421200000,
+            "value": 103.1941091653,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700424800000,
+            "value": 103.1914606312,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700428400000,
+            "value": 103.2695005385,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700432000000,
+            "value": 103.3270087282,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700435600000,
+            "value": 103.2581327662,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700439200000,
+            "value": 103.0678410948,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700442800000,
+            "value": 102.8597787331,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700446400000,
+            "value": 102.688149076,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700450000000,
+            "value": 102.5732730817,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700453600000,
+            "value": 102.4807152876,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700457200000,
+            "value": 102.4073641407,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700460800000,
+            "value": 102.239674211,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700464400000,
+            "value": 102.1572203388,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700468000000,
+            "value": 102.1824826095,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700471600000,
+            "value": 102.3322267437,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700475200000,
+            "value": 102.3569637681,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700478800000,
+            "value": 102.3093419425,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700482400000,
+            "value": 102.1509414521,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700486000000,
+            "value": 102.0683962543,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700489600000,
+            "value": 101.9950973154,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700493200000,
+            "value": 101.8085381549,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700496800000,
+            "value": 101.7533381184,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700500400000,
+            "value": 101.752826483,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700504000000,
+            "value": 101.8023076951,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700507600000,
+            "value": 101.8283293692,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700511200000,
+            "value": 101.9459638433,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700514800000,
+            "value": 102.0735464071,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700518400000,
+            "value": 102.2574805842,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700522000000,
+            "value": 102.4451452083,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700525600000,
+            "value": 102.7269276845,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700529200000,
+            "value": 103.0845855649,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700532800000,
+            "value": 103.4656366413,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700536400000,
+            "value": 103.8646206335,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700540000000,
+            "value": 104.1106443863,
+            "options": { "color": "#089981FF" }
+          },
+          {
+            "title": "Average 2",
+            "time": 1700543600000,
+            "value": 104.2991303127,
+            "options": { "color": "#089981FF" }
+          }
+        ],
+        "options": { "color": "#089981FF", "overlay": true },
+        "title": "Average 2",
+        "_plotKey": "Average 2",
+        "_callsiteId": "#1"
+      },
+      "Average 3": {
+        "data": [
+          {
+            "title": "Average 3",
+            "time": 1700000000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700003600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700007200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700010800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700014400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700018000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700021600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700025200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700028800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700032400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700036000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700039600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700043200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700046800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700050400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700054000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700057600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700061200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700064800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700068400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700072000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700075600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700079200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700082800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700086400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700090000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700093600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700097200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700100800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700104400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700108000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700111600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700115200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700118800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700122400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700126000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700129600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700133200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700136800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700140400000,
+            "value": 102.8219889689,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700144000000,
+            "value": 102.435211456,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700147600000,
+            "value": 102.021736584,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700151200000,
+            "value": 101.647866662,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700154800000,
+            "value": 101.3353965072,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700158400000,
+            "value": 101.1274666963,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700162000000,
+            "value": 101.0236659371,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700165600000,
+            "value": 100.9560439977,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700169200000,
+            "value": 100.9383970403,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700172800000,
+            "value": 100.9897677151,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700176400000,
+            "value": 101.029362536,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700180000000,
+            "value": 101.0185557774,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700183600000,
+            "value": 100.9864790855,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700187200000,
+            "value": 100.9307179634,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700190800000,
+            "value": 100.8811816001,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700194400000,
+            "value": 100.8373098675,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700198000000,
+            "value": 100.7652453781,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700201600000,
+            "value": 100.737326776,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700205200000,
+            "value": 100.7593229321,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700208800000,
+            "value": 100.844589323,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700212400000,
+            "value": 100.9810718343,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700216000000,
+            "value": 101.1796958511,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700219600000,
+            "value": 101.2852069625,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700223200000,
+            "value": 101.2932052808,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700226800000,
+            "value": 101.2862273931,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700230400000,
+            "value": 101.2316492385,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700234000000,
+            "value": 101.1911089077,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700237600000,
+            "value": 101.1974194613,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700241200000,
+            "value": 101.2085001021,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700244800000,
+            "value": 101.2459836927,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700248400000,
+            "value": 101.2795022006,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700252000000,
+            "value": 101.375717428,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700255600000,
+            "value": 101.5466996123,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700259200000,
+            "value": 101.6800390158,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700262800000,
+            "value": 101.8247539534,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700266400000,
+            "value": 101.9438039892,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700270000000,
+            "value": 102.0433909227,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700273600000,
+            "value": 102.1759630665,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700277200000,
+            "value": 102.3487683318,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700280800000,
+            "value": 102.4560548341,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700284400000,
+            "value": 102.5344915739,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700288000000,
+            "value": 102.5884932731,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700291600000,
+            "value": 102.6947269444,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700295200000,
+            "value": 102.7168604655,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700298800000,
+            "value": 102.6950967642,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700302400000,
+            "value": 102.5867674047,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700306000000,
+            "value": 102.5032483424,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700309600000,
+            "value": 102.4945970444,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700313200000,
+            "value": 102.530856013,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700316800000,
+            "value": 102.5965497995,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700320400000,
+            "value": 102.6055757283,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700324000000,
+            "value": 102.6204605335,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700327600000,
+            "value": 102.7270951731,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700331200000,
+            "value": 102.7281860457,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700334800000,
+            "value": 102.7947827146,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700338400000,
+            "value": 102.925174341,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700342000000,
+            "value": 103.0790897468,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700345600000,
+            "value": 103.1688385617,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700349200000,
+            "value": 103.195337302,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700352800000,
+            "value": 103.2336563554,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700356400000,
+            "value": 103.3567670921,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700360000000,
+            "value": 103.4277788061,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700363600000,
+            "value": 103.4860348948,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700367200000,
+            "value": 103.5572683905,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700370800000,
+            "value": 103.551192291,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700374400000,
+            "value": 103.5883633756,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700378000000,
+            "value": 103.672691777,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700381600000,
+            "value": 103.8413252609,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700385200000,
+            "value": 103.9940810684,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700388800000,
+            "value": 104.1259491018,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700392400000,
+            "value": 104.2003375995,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700396000000,
+            "value": 104.1687076651,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700399600000,
+            "value": 104.0781037504,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700403200000,
+            "value": 103.9150461801,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700406800000,
+            "value": 103.7792485325,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700410400000,
+            "value": 103.6023201568,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700414000000,
+            "value": 103.4325950139,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700417600000,
+            "value": 103.3009130793,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700421200000,
+            "value": 103.2431381293,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700424800000,
+            "value": 103.2387439224,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700428400000,
+            "value": 103.295443204,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700432000000,
+            "value": 103.3376595101,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700435600000,
+            "value": 103.2850630128,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700439200000,
+            "value": 103.1398702737,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700442800000,
+            "value": 102.979041211,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700446400000,
+            "value": 102.843454764,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700450000000,
+            "value": 102.7490214177,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700453600000,
+            "value": 102.6704656057,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700457200000,
+            "value": 102.6057488694,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700460800000,
+            "value": 102.4692816187,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700464400000,
+            "value": 102.3957380857,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700468000000,
+            "value": 102.4032038149,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700471600000,
+            "value": 102.5056581015,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700475200000,
+            "value": 102.515901639,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700478800000,
+            "value": 102.472141826,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700482400000,
+            "value": 102.3444341438,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700486000000,
+            "value": 102.2725832532,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700489600000,
+            "value": 102.2072017629,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700493200000,
+            "value": 102.0557982782,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700496800000,
+            "value": 102.0020001958,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700500400000,
+            "value": 101.9894834921,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700504000000,
+            "value": 102.0153518716,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700507600000,
+            "value": 102.0246343971,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700511200000,
+            "value": 102.104001681,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700514800000,
+            "value": 102.1927573834,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700518400000,
+            "value": 102.3260143966,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700522000000,
+            "value": 102.4645640483,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700525600000,
+            "value": 102.6766718308,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700529200000,
+            "value": 102.9495475869,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700532800000,
+            "value": 103.2442465949,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700536400000,
+            "value": 103.5567169327,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700540000000,
+            "value": 103.7577545848,
+            "options": { "color": "#4CAF50FF" }
+          },
+          {
+            "title": "Average 3",
+            "time": 1700543600000,
+            "value": 103.9174824707,
+            "options": { "color": "#4CAF50FF" }
+          }
+        ],
+        "options": { "color": "#4CAF50FF", "overlay": true },
+        "title": "Average 3",
+        "_plotKey": "Average 3",
+        "_callsiteId": "#2"
+      },
+      "Average 4": {
+        "data": [
+          {
+            "title": "Average 4",
+            "time": 1700000000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700003600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700007200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700010800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700014400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700018000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700021600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700025200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700028800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700032400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700036000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700039600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700043200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700046800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700050400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700054000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700057600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700061200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700064800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700068400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700072000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700075600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700079200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700082800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700086400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700090000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700093600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700097200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700100800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700104400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700108000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700111600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700115200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700118800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700122400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700126000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700129600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700133200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700136800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700140400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700144000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700147600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700151200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700154800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700158400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700162000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700165600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700169200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700172800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700176400000,
+            "value": 101.8285651689,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700180000000,
+            "value": 101.7885361029,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700183600000,
+            "value": 101.7325536516,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700187200000,
+            "value": 101.6584682567,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700190800000,
+            "value": 101.5901056786,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700194400000,
+            "value": 101.5270353023,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700198000000,
+            "value": 101.4420530487,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700201600000,
+            "value": 101.3930672049,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700205200000,
+            "value": 101.3850350784,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700208800000,
+            "value": 101.4290448379,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700212400000,
+            "value": 101.5158462483,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700216000000,
+            "value": 101.6545528338,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700219600000,
+            "value": 101.7207536496,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700223200000,
+            "value": 101.7101034079,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700226800000,
+            "value": 101.6881447873,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700230400000,
+            "value": 101.6285067652,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700234000000,
+            "value": 101.5803524787,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700237600000,
+            "value": 101.570161215,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700241200000,
+            "value": 101.5644518575,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700244800000,
+            "value": 101.5806268321,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700248400000,
+            "value": 101.5944498231,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700252000000,
+            "value": 101.6594484325,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700255600000,
+            "value": 101.7857779922,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700259200000,
+            "value": 101.883596792,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700262800000,
+            "value": 101.9919535937,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700266400000,
+            "value": 102.0811036366,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700270000000,
+            "value": 102.1557794205,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700273600000,
+            "value": 102.2579496342,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700277200000,
+            "value": 102.3936563546,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700280800000,
+            "value": 102.4781459732,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700284400000,
+            "value": 102.5403366409,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700288000000,
+            "value": 102.5835205533,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700291600000,
+            "value": 102.6691191016,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700295200000,
+            "value": 102.6879169458,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700298800000,
+            "value": 102.6715556768,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700302400000,
+            "value": 102.5853905482,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700306000000,
+            "value": 102.518301767,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700309600000,
+            "value": 102.5107564716,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700313200000,
+            "value": 102.5392721354,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700316800000,
+            "value": 102.5917547433,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700320400000,
+            "value": 102.5991989236,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700324000000,
+            "value": 102.6114152103,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700327600000,
+            "value": 102.6974958156,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700331200000,
+            "value": 102.6995335507,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700334800000,
+            "value": 102.7541956764,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700338400000,
+            "value": 102.8606119659,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700342000000,
+            "value": 102.9868797382,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700345600000,
+            "value": 103.062646825,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700349200000,
+            "value": 103.0881141157,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700352800000,
+            "value": 103.1231244601,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700356400000,
+            "value": 103.2264304208,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700360000000,
+            "value": 103.2886295113,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700363600000,
+            "value": 103.3409196725,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700367200000,
+            "value": 103.4038766092,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700370800000,
+            "value": 103.4050072658,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700374400000,
+            "value": 103.4406226484,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700378000000,
+            "value": 103.5142098232,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700381600000,
+            "value": 103.6559928967,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700385200000,
+            "value": 103.7860645209,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700388800000,
+            "value": 103.9002335889,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700392400000,
+            "value": 103.9688876954,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700396000000,
+            "value": 103.9525361757,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700399600000,
+            "value": 103.8881750478,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700403200000,
+            "value": 103.7645377345,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700406800000,
+            "value": 103.6612693686,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700410400000,
+            "value": 103.5236594652,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700414000000,
+            "value": 103.3902984951,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700417600000,
+            "value": 103.2860952346,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700421200000,
+            "value": 103.2402297982,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700424800000,
+            "value": 103.2368112527,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700428400000,
+            "value": 103.282468819,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700432000000,
+            "value": 103.3169162175,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700435600000,
+            "value": 103.2754462213,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700439200000,
+            "value": 103.1590997758,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700442800000,
+            "value": 103.0290517253,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700446400000,
+            "value": 102.9180896595,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700450000000,
+            "value": 102.839245797,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700453600000,
+            "value": 102.7725548744,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700457200000,
+            "value": 102.7165241935,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700460800000,
+            "value": 102.602471097,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700464400000,
+            "value": 102.5381247477,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700468000000,
+            "value": 102.5385428178,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700471600000,
+            "value": 102.6156006167,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700475200000,
+            "value": 102.6195241463,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700478800000,
+            "value": 102.580281061,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700482400000,
+            "value": 102.4733733465,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700486000000,
+            "value": 102.4105544265,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700489600000,
+            "value": 102.352582202,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700493200000,
+            "value": 102.2251644814,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700496800000,
+            "value": 102.1752732307,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700500400000,
+            "value": 102.1584157617,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700504000000,
+            "value": 102.172587115,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700507600000,
+            "value": 102.1738834495,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700511200000,
+            "value": 102.2318356168,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700514800000,
+            "value": 102.2981751449,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700518400000,
+            "value": 102.401169302,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700522000000,
+            "value": 102.5096051042,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700525600000,
+            "value": 102.6783568095,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700529200000,
+            "value": 102.8976614378,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700532800000,
+            "value": 103.1366110775,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700536400000,
+            "value": 103.3920337223,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700540000000,
+            "value": 103.5601103921,
+            "options": { "color": "#FDD835FF" }
+          },
+          {
+            "title": "Average 4",
+            "time": 1700543600000,
+            "value": 103.6962698373,
+            "options": { "color": "#FDD835FF" }
+          }
+        ],
+        "options": { "color": "#FDD835FF", "overlay": true },
+        "title": "Average 4",
+        "_plotKey": "Average 4",
+        "_callsiteId": "#3"
+      },
+      "Average 5": {
+        "data": [
+          {
+            "title": "Average 5",
+            "time": 1700000000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700003600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700007200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700010800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700014400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700018000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700021600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700025200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700028800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700032400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700036000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700039600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700043200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700046800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700050400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700054000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700057600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700061200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700064800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700068400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700072000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700075600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700079200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700082800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700086400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700090000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700093600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700097200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700100800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700104400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700108000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700111600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700115200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700118800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700122400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700126000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700129600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700133200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700136800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700140400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700144000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700147600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700151200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700154800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700158400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700162000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700165600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700169200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700172800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700176400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700180000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700183600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700187200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700190800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700194400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700198000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700201600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700205200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700208800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700212400000,
+            "value": 101.653806505,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700216000000,
+            "value": 101.7652510189,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700219600000,
+            "value": 101.8169697932,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700223200000,
+            "value": 101.8049108652,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700226800000,
+            "value": 101.7834435772,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700230400000,
+            "value": 101.7304577296,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700234000000,
+            "value": 101.6868549338,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700237600000,
+            "value": 101.6748424853,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700241200000,
+            "value": 101.6666369152,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700244800000,
+            "value": 101.6768099249,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700248400000,
+            "value": 101.6852133078,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700252000000,
+            "value": 101.7365805555,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700255600000,
+            "value": 101.8396714293,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700259200000,
+            "value": 101.9196873623,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700262800000,
+            "value": 102.0090974565,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700266400000,
+            "value": 102.0830706444,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700270000000,
+            "value": 102.1454400044,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700273600000,
+            "value": 102.2312,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700277200000,
+            "value": 102.3455367543,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700280800000,
+            "value": 102.4177533076,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700284400000,
+            "value": 102.4717288712,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700288000000,
+            "value": 102.5100828888,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700291600000,
+            "value": 102.5840566805,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700295200000,
+            "value": 102.6025618427,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700298800000,
+            "value": 102.591681277,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700302400000,
+            "value": 102.522260412,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700306000000,
+            "value": 102.4682396322,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700309600000,
+            "value": 102.4635726519,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700313200000,
+            "value": 102.4889606273,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700316800000,
+            "value": 102.5344890866,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700320400000,
+            "value": 102.5425904719,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700324000000,
+            "value": 102.5546601035,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700327600000,
+            "value": 102.6284899573,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700331200000,
+            "value": 102.6324561247,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700334800000,
+            "value": 102.6803565061,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700338400000,
+            "value": 102.7717484586,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700342000000,
+            "value": 102.8802301537,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700345600000,
+            "value": 102.9470731142,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700349200000,
+            "value": 102.9721547413,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700352800000,
+            "value": 103.0052276316,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700356400000,
+            "value": 103.0954636587,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700360000000,
+            "value": 103.1517601692,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700363600000,
+            "value": 103.1999656923,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700367200000,
+            "value": 103.2572232616,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700370800000,
+            "value": 103.2629768712,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700374400000,
+            "value": 103.2974104008,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700378000000,
+            "value": 103.3636295878,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700381600000,
+            "value": 103.4871065914,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700385200000,
+            "value": 103.6013922544,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700388800000,
+            "value": 103.7028999101,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700392400000,
+            "value": 103.7667692017,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700396000000,
+            "value": 103.7597250949,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700399600000,
+            "value": 103.7122366464,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700403200000,
+            "value": 103.6146362173,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700406800000,
+            "value": 103.5332118955,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700410400000,
+            "value": 103.4223595983,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700414000000,
+            "value": 103.3141823895,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700417600000,
+            "value": 103.2295572408,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700421200000,
+            "value": 103.193064433,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700424800000,
+            "value": 103.1917527102,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700428400000,
+            "value": 103.2314027589,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700432000000,
+            "value": 103.2618773399,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700435600000,
+            "value": 103.2290102571,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700439200000,
+            "value": 103.13325949,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700442800000,
+            "value": 103.0253780146,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700446400000,
+            "value": 102.9327269009,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700450000000,
+            "value": 102.8663283522,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700453600000,
+            "value": 102.8096824151,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700457200000,
+            "value": 102.7616197953,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700460800000,
+            "value": 102.6647853834,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700464400000,
+            "value": 102.6089445246,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700468000000,
+            "value": 102.6069720987,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700471600000,
+            "value": 102.6691538886,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700475200000,
+            "value": 102.6706783716,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700478800000,
+            "value": 102.6361913913,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700482400000,
+            "value": 102.5449764061,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700486000000,
+            "value": 102.4901080284,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700489600000,
+            "value": 102.4390311324,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700493200000,
+            "value": 102.3296671716,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700496800000,
+            "value": 102.2845284967,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700500400000,
+            "value": 102.2668524074,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700504000000,
+            "value": 102.2751452881,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700507600000,
+            "value": 102.2728665457,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700511200000,
+            "value": 102.3180730103,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700514800000,
+            "value": 102.3707097504,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700518400000,
+            "value": 102.4544414357,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700522000000,
+            "value": 102.5433542495,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700525600000,
+            "value": 102.6833352115,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700529200000,
+            "value": 102.8665250351,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700532800000,
+            "value": 103.0673234683,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700536400000,
+            "value": 103.2831452733,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700540000000,
+            "value": 103.4272385038,
+            "options": { "color": "#FF9800FF" }
+          },
+          {
+            "title": "Average 5",
+            "time": 1700543600000,
+            "value": 103.5454331838,
+            "options": { "color": "#FF9800FF" }
+          }
+        ],
+        "options": { "color": "#FF9800FF", "overlay": true },
+        "title": "Average 5",
+        "_plotKey": "Average 5",
+        "_callsiteId": "#4"
+      },
+      "Average 6": {
+        "data": [
+          {
+            "title": "Average 6",
+            "time": 1700000000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700003600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700007200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700010800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700014400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700018000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700021600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700025200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700028800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700032400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700036000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700039600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700043200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700046800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700050400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700054000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700057600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700061200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700064800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700068400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700072000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700075600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700079200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700082800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700086400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700090000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700093600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700097200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700100800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700104400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700108000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700111600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700115200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700118800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700122400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700126000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700129600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700133200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700136800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700140400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700144000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700147600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700151200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700154800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700158400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700162000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700165600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700169200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700172800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700176400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700180000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700183600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700187200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700190800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700194400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700198000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700201600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700205200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700208800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700212400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700216000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700219600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700223200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700226800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700230400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700234000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700237600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700241200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700244800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700248400000,
+            "value": 101.6778040219,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700252000000,
+            "value": 101.7221451583,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700255600000,
+            "value": 101.8111228216,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700259200000,
+            "value": 101.880673091,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700262800000,
+            "value": 101.9585892078,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700266400000,
+            "value": 102.0235664044,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700270000000,
+            "value": 102.0788275233,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700273600000,
+            "value": 102.1543850542,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700277200000,
+            "value": 102.2547818415,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700280800000,
+            "value": 102.3193835257,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700284400000,
+            "value": 102.368527877,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700288000000,
+            "value": 102.4043869906,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700291600000,
+            "value": 102.4709192876,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700295200000,
+            "value": 102.4900050577,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700298800000,
+            "value": 102.4838275797,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700302400000,
+            "value": 102.4272224337,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700306000000,
+            "value": 102.3834873406,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700309600000,
+            "value": 102.38186507,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700313200000,
+            "value": 102.4059788962,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700316800000,
+            "value": 102.44743241,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700320400000,
+            "value": 102.4568450559,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700324000000,
+            "value": 102.4696301032,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700327600000,
+            "value": 102.5354565973,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700331200000,
+            "value": 102.5414848076,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700334800000,
+            "value": 102.5852012287,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700338400000,
+            "value": 102.6664015055,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700342000000,
+            "value": 102.7625716085,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700345600000,
+            "value": 102.8233143928,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700349200000,
+            "value": 102.8483495574,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700352800000,
+            "value": 102.8802517642,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700356400000,
+            "value": 102.9612989387,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700360000000,
+            "value": 103.0134456511,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700363600000,
+            "value": 103.0587578475,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700367200000,
+            "value": 103.1119286562,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700370800000,
+            "value": 103.120964704,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700374400000,
+            "value": 103.1545487834,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700378000000,
+            "value": 103.2154655953,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700381600000,
+            "value": 103.3257251052,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700385200000,
+            "value": 103.4284601533,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700388800000,
+            "value": 103.5205422829,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700392400000,
+            "value": 103.5805527342,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700396000000,
+            "value": 103.5797462894,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700399600000,
+            "value": 103.5440161803,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700403200000,
+            "value": 103.4649008952,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700406800000,
+            "value": 103.3991626841,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700410400000,
+            "value": 103.3076994207,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700414000000,
+            "value": 103.2179883026,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700417600000,
+            "value": 103.1479918815,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700421200000,
+            "value": 103.1189365216,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700424800000,
+            "value": 103.1198976586,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700428400000,
+            "value": 103.1559872794,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700432000000,
+            "value": 103.1842940456,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700435600000,
+            "value": 103.1582415743,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700439200000,
+            "value": 103.0779703148,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700442800000,
+            "value": 102.9868408549,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700446400000,
+            "value": 102.9083247476,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700450000000,
+            "value": 102.8519654918,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700453600000,
+            "value": 102.8037024433,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700457200000,
+            "value": 102.7625776565,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700460800000,
+            "value": 102.6793549121,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700464400000,
+            "value": 102.6309685538,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700468000000,
+            "value": 102.6286535392,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700471600000,
+            "value": 102.6814665856,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700475200000,
+            "value": 102.6824295163,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700478800000,
+            "value": 102.6524688389,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700482400000,
+            "value": 102.5736425151,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700486000000,
+            "value": 102.5256945819,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700489600000,
+            "value": 102.4808091768,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700493200000,
+            "value": 102.3856717444,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700496800000,
+            "value": 102.3453130358,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700500400000,
+            "value": 102.3284142959,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700504000000,
+            "value": 102.3338050276,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700507600000,
+            "value": 102.3301948478,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700511200000,
+            "value": 102.367419323,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700514800000,
+            "value": 102.4112524007,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700518400000,
+            "value": 102.4820488444,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700522000000,
+            "value": 102.5576610532,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700525600000,
+            "value": 102.6775233782,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700529200000,
+            "value": 102.8350755318,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700532800000,
+            "value": 103.0084783971,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700536400000,
+            "value": 103.1955603724,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700540000000,
+            "value": 103.3218259619,
+            "options": { "color": "#F23645FF" }
+          },
+          {
+            "title": "Average 6",
+            "time": 1700543600000,
+            "value": 103.4263428713,
+            "options": { "color": "#F23645FF" }
+          }
+        ],
+        "options": { "color": "#F23645FF", "overlay": true },
+        "title": "Average 6",
+        "_plotKey": "Average 6",
+        "_callsiteId": "#5"
+      },
+      "__labels__": {
+        "title": "__labels__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "label" } }],
+        "options": { "style": "label", "overlay": true }
+      },
+      "__lines__": {
+        "title": "__lines__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_line" } }],
+        "options": { "style": "drawing_line", "overlay": true }
+      },
+      "__boxes__": {
+        "title": "__boxes__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_box" } }],
+        "options": { "style": "drawing_box", "overlay": true }
+      },
+      "__linefills__": {
+        "title": "__linefills__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "linefill" } }],
+        "options": { "style": "linefill", "overlay": true }
+      },
+      "__polylines__": {
+        "title": "__polylines__",
+        "data": [
+          { "time": 1700000000000, "value": [], "options": { "style": "drawing_polyline" } }
+        ],
+        "options": { "style": "drawing_polyline", "overlay": true }
+      },
+      "__tables__": {
+        "title": "__tables__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "table" } }],
+        "options": { "style": "table", "overlay": true }
+      }
+    },
+    "strategy": null,
+    "alerts": [],
+    "warnings": []
+  }
+}

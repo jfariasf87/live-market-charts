@@ -1,0 +1,48 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/layout/layout.test.tsx",
+  "mutations": [
+    [
+      "add-ignores-default-scale",
+      "src/features/layout/overlays.ts",
+      "scale: options?.scale ?? defaultOverlayScale(target.market, market),",
+      "scale: options?.scale,"
+    ],
+    [
+      "edit-keeps-axis",
+      "src/features/layout/overlays.ts",
+      "  const nextScale = modeAfterChange(target.overlays, result.overlays, target.scaleMode);\n  const charts = content.charts.map((chart) =>\n    chart.id === chartId ? { ...chart, overlays: result.overlays, scaleMode: nextScale } : chart,\n  );\n  return { content: { ...content, charts }, changed: true };",
+      "  const nextScale = target.scaleMode;\n  const charts = content.charts.map((chart) =>\n    chart.id === chartId ? { ...chart, overlays: result.overlays, scaleMode: nextScale } : chart,\n  );\n  return { content: { ...content, charts }, changed: true };"
+    ],
+    [
+      "strip-without-exchange",
+      "src/features/layout/ComparePopover.tsx",
+      "              {SOURCE_DISPLAY_NAMES[overlay.market.source]}\n            </span>",
+      "            </span>"
+    ],
+    [
+      "strip-without-price",
+      "src/features/layout/ComparePopover.tsx",
+      "(note === null || note.stale) && overlay.visible ? last : null",
+      "(note === null || note.stale) && !overlay.visible ? last : null"
+    ],
+    [
+      "scale-select-ignored",
+      "src/features/layout/ComparePopover.tsx",
+      "                          choice: { kind },",
+      "                          choice: { kind: 'main' },"
+    ],
+    [
+      "header-without-exchange",
+      "src/features/layout/LayoutGrid.tsx",
+      "            <span className=\"min-w-0 truncate text-text-secondary\">{exchange}</span>\n",
+      ""
+    ],
+    [
+      "phone-tab-label-without-exchange",
+      "src/features/layout/LayoutGrid.tsx",
+      "            aria-label={m.layout.cell.ariaLabel(index + 1, name, exchange, chart.timeframe)}",
+      "            aria-label={m.layout.cell.ariaLabel(index + 1, name, '', chart.timeframe)}"
+    ]
+  ]
+}

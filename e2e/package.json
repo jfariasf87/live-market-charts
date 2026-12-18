@@ -1,0 +1,23 @@
+{
+  "name": "@md/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "Playwright flows, visual and performance tests.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:visual": "node visual/run-docker.ts",
+    "test:visual:update": "node visual/run-docker.ts --update",
+    "test:perf": "playwright test --project=chromium perf/",
+    "screenshot": "node readme/screenshot.ts",
+    "check": "tsc -p tsconfig.json && biome check ."
+  },
+  "devDependencies": {
+    "@md/protocol": "workspace:*",
+    "@md/testkit": "workspace:*",
+    "@playwright/test": "catalog:"
+  }
+}

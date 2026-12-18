@@ -1,0 +1,25 @@
+{
+  "name": "@md/indicators",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "Built-in indicators as original Pine scripts and their catalog.",
+  "exports": {
+    "./*": "./src/*/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "generate": "node scripts/generate-sources.mjs",
+    "check": "tsc -p tsconfig.json && biome check . && vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@md/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@md/pine-bridge": "workspace:*",
+    "@md/testkit": "workspace:*",
+    "pinets": "catalog:"
+  }
+}

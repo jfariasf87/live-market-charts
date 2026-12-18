@@ -1,0 +1,206 @@
+{
+  "cwd": "packages/core",
+  "test": "pnpm exec vitest run src/format src/chart/format src/watchlist src/paper src/portfolio/format",
+  "mutations": [
+    [
+      "tie-not-to-even",
+      "src/format/decimal.ts",
+      "return whole % 2n === 0n ? whole : whole + 1n;",
+      "return whole + 1n;"
+    ],
+    [
+      "nearest-away-cuts-a-tie",
+      "src/format/decimal.ts",
+      "return rest * 2n >= step ? whole + 1n : whole;",
+      "return rest * 2n > step ? whole + 1n : whole;"
+    ],
+    [
+      "toward-zero-covers",
+      "src/format/decimal.ts",
+      "case 'toward_zero':\n      return whole;",
+      "case 'toward_zero':\n      return whole + 1n;"
+    ],
+    [
+      "away-from-zero-cuts",
+      "src/format/decimal.ts",
+      "case 'away_from_zero':\n      return whole + 1n;",
+      "case 'away_from_zero':\n      return whole;"
+    ],
+    [
+      "exact-value-moved",
+      "src/format/decimal.ts",
+      "if (rest === 0n) {",
+      "if (rest === 0n && mode === 'toward_zero') {"
+    ],
+    [
+      "grid-zero-keeps-its-side",
+      "src/format/decimal.ts",
+      "return value < 0 && result !== 0 ? -result : result;",
+      "return value < 0 ? -result : result;"
+    ],
+    [
+      "exponent-one-zero-too-many",
+      "src/format/decimal.ts",
+      "'0'.repeat(-exponent - 1)",
+      "'0'.repeat(-exponent)"
+    ],
+    [
+      "places-of-no-increment",
+      "src/format/decimal.ts",
+      "if (!Number.isFinite(increment) || increment <= 0) {",
+      "if (!Number.isFinite(increment)) {"
+    ],
+    ["compact-reaches-a-thousand", "src/format/numbers.ts", ">= 1_000) {", ">= 1_000_000) {"],
+    ["compact-grouping-not-read", "src/format/numbers.ts", ".replaceAll(',', '')", ""],
+    [
+      "zero-keeps-its-minus",
+      "src/format/numbers.ts",
+      "return text.startsWith('-') && !printsNonZero(text) ? text.slice(1) : text;",
+      "return text;"
+    ],
+    [
+      "decimal-text-takes-anything",
+      "src/format/numbers.ts",
+      "if (!DECIMAL_TEXT.test(trimmed)) {",
+      "if (trimmed === '') {"
+    ],
+    [
+      "decimal-text-not-finite",
+      "src/format/numbers.ts",
+      "return Number.isFinite(value) ? value : undefined;",
+      "return value;"
+    ],
+    [
+      "cents-dropped-from-a-thousand",
+      "src/chart/format/index.ts",
+      "  if (magnitude >= 1) {\n    return 2;",
+      "  if (magnitude >= 1) {\n    return magnitude >= 1_000 ? 0 : 2;"
+    ],
+    [
+      "axis-level-takes-cents",
+      "src/chart/format/index.ts",
+      "return magnitude >= GROUPED_FROM ? 0 : autoPlaces(magnitude);",
+      "return autoPlaces(magnitude);"
+    ],
+    [
+      "three-digits-after-the-zeros",
+      "src/chart/format/index.ts",
+      "const SMALL_DIGITS = 4;",
+      "const SMALL_DIGITS = 3;"
+    ],
+    [
+      "study-value-not-finite",
+      "src/chart/format/index.ts",
+      "export function formatStudyValue(value: number): string {\n  if (!Number.isFinite(value)) {",
+      "export function formatStudyValue(value: number): string {\n  if (Number.isNaN(value)) {"
+    ],
+    [
+      "change-at-its-own-places",
+      "src/watchlist/quote.ts",
+      "Number.isFinite(beside) && beside >= SMALL_BELOW",
+      "false"
+    ],
+    [
+      "change-beside-a-tiny-price-pinned",
+      "src/watchlist/quote.ts",
+      "Number.isFinite(beside) && beside >= SMALL_BELOW",
+      "Number.isFinite(beside)"
+    ],
+    [
+      "watchlist-zero-signed",
+      "src/watchlist/quote.ts",
+      "if (!printsNonZero(text)) {",
+      "if (text === '') {"
+    ],
+    [
+      "sizes-off-the-grid",
+      "src/paper/engine/step.ts",
+      "return roundToIncrement(value, increment, 'nearest_even');",
+      "return value;"
+    ],
+    [
+      "close-leaves-a-sliver",
+      "src/paper/engine/engine.ts",
+      "const newSigned = onGrid(existing.signedQuantity + delta, step);",
+      "const newSigned = existing.signedQuantity + delta;"
+    ],
+    [
+      "added-size-keeps-float-error",
+      "src/paper/engine/engine.ts",
+      "signedQuantity: onGrid(existing.signedQuantity + delta, step),",
+      "signedQuantity: existing.signedQuantity + delta,"
+    ],
+    [
+      "sliver-survives-its-price",
+      "src/paper/engine/engine.ts",
+      "onGrid(position.signedQuantity, position.instrument.quantityIncrement) === 0",
+      "false"
+    ],
+    [
+      "sliver-taken-from-a-skipped-account",
+      "src/paper/engine/engine.ts",
+      "!(skip?.has(position.accountId) ?? false) &&",
+      "true &&"
+    ],
+    [
+      "sliver-taken-by-another-market",
+      "src/paper/engine/engine.ts",
+      "position !== undefined &&\n      instrumentKey(position.instrument.market) === key &&",
+      "position !== undefined &&"
+    ],
+    [
+      "fill-closes-a-sliver",
+      "src/paper/engine/engine.ts",
+      "if (held !== undefined && onGrid(held.signedQuantity, step) === 0) {",
+      "if (held !== undefined && held.signedQuantity === 0) {"
+    ],
+    [
+      "money-tie-on-the-binary-value",
+      "src/paper/format/format.ts",
+      "groupThousands(roundedText(Math.abs(value), digits, 'nearest_even'))",
+      "groupThousands(fixed(Math.abs(value), digits))"
+    ],
+    [
+      "percent-negative-zero",
+      "src/paper/format/format.ts",
+      "return `${unsignedZero(fixed(ratio * 100, 2))}%`;",
+      "return `${fixed(ratio * 100, 2)}%`;"
+    ],
+    [
+      "signed-percent-plus-zero",
+      "src/paper/format/format.ts",
+      "if (ratio > 0 && printsNonZero(text)) {",
+      "if (ratio > 0) {"
+    ],
+    [
+      "portfolio-tie-on-the-binary-value",
+      "src/portfolio/format/index.ts",
+      "let text = roundedText(magnitude, max, 'nearest_even');",
+      "let text = fixed(magnitude, max);"
+    ],
+    [
+      "portfolio-percent-negative-zero",
+      "src/portfolio/format/index.ts",
+      "return `${unsignedZero(fixed(fraction * 100, digits))}%`;",
+      "return `${fixed(fraction * 100, digits)}%`;"
+    ],
+    [
+      "portfolio-quantity-negative-zero",
+      "src/portfolio/format/index.ts",
+      "const text = `${signFor(value, body)}${body}`;",
+      "const text = `${value < 0 ? '-' : ''}${body}`;"
+    ],
+    [
+      "rounded-down-rounds-up",
+      "src/paper/ticket/index.ts",
+      "return roundToIncrement(value, increment, 'toward_zero');",
+      "return roundToIncrement(value, increment, 'nearest_even');"
+    ],
+    [
+      "tick-tie-to-even",
+      "src/paper/ticket/index.ts",
+      "return roundToIncrement(value, tick, 'nearest_away');",
+      "return roundToIncrement(value, tick, 'nearest_even');"
+    ]
+  ]
+}

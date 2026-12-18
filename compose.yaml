@@ -1,0 +1,106 @@
+# Market Dashboard in containers. Run every command from this folder (the repository root).
+#
+# Start it, building the image from this checkout, then open http://127.0.0.1:8080:
+#   docker compose up -d --build
+# Stop it (your data stays in the md-data volume):
+#   docker compose down
+#
+# Settings: copy .env.example to .env and change what you need there.
+#
+# HTTPS for phones and other devices (README.md, "Phones and tablets"):
+#   with Tailscale Serve (set MD_TRUST_PROXY=true and TS_AUTHKEY):
+#     docker compose --profile tailscale up -d
+#   with Caddy (set MD_TRUST_PROXY=true and MD_DOMAIN):
+#     docker compose --profile caddy up -d
+#
+# docker/ holds the image's Dockerfile and the Caddy and Tailscale configs these services mount.
+
+# A fixed project name, so the sidecars' volumes are the same whatever this folder is called.
+name: market-dashboard
+
+services:
+  app:
+    image: ${MD_IMAGE:-market-dashboard:local}
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      # Defaults to loopback so plain HTTP is not exposed on the LAN unless explicitly configured
+      # (e.g. MD_BIND=0.0.0.0:8080). When using the tailscale or caddy profile, keep loopback only.
+      - "${MD_BIND:-127.0.0.1:8080}:8080"
+    environment:
+      MD_DATA_DIR: /data
+      MD_HOST: 0.0.0.0
+      MD_PORT: "8080"
+      MD_TRUST_PROXY: ${MD_TRUST_PROXY:-false}
+      MD_LOG_LEVEL: ${MD_LOG_LEVEL:-info}
+      MD_DISABLED_PROVIDERS: ${MD_DISABLED_PROVIDERS:-}
+      MD_WEBHOOK_PRIVATE_ADDRESSES: ${MD_WEBHOOK_PRIVATE_ADDRESSES:-}
+      # Never pass an empty MD_MASTER_KEY; omit it to use /data/keys/master.key (0600).
+      # To supply the master key via environment instead, add an override file with MD_MASTER_KEY.
+    volumes:
+      - md-data:/data
+
+  tailscale:
+    profiles: ["tailscale"]
+    image: tailscale/tailscale:stable
+    hostname: ${TS_HOSTNAME:-market-dashboard}
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /config/tailscale-serve.json
+      TS_USERSPACE: "true"
+    volumes:
+      - md-tailscale:/var/lib/tailscale
+      - ./docker/tailscale-serve.json:/config/tailscale-serve.json:ro
+    depends_on:
+      app:
+        condition: service_healthy
+
+  caddy:
+    profiles: ["caddy"]
+    image: ${CADDY_IMAGE:-caddy:2-alpine}
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      MD_DOMAIN: ${MD_DOMAIN:-localhost}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - md-caddy-data:/data
+      - md-caddy-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  # Named as it is, without the project's prefix: a `docker run -v md-data:/data` for a
+  # backup or a restore and a single `docker run` container reach the same data.
+  md-data:
+    name: md-data
+  md-tailscale:
+  md-caddy-data:
+  md-caddy-config:

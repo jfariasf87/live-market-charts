@@ -1,0 +1,212 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/webhooks/delivery.test.ts src/push/push.test.ts",
+  "mutations": [
+    [
+      "success-status-allows-3xx",
+      "src/webhooks/delivery.ts",
+      "return statusCode >= 200 && statusCode < 300;",
+      "return statusCode >= 200 && statusCode < 400;"
+    ],
+    [
+      "network-failure-not-retried",
+      "src/webhooks/delivery.ts",
+      "if (outcome.kind === 'network_failure') return true;",
+      "if (outcome.kind === 'network_failure') return false;"
+    ],
+    [
+      "4xx-wrongly-retried",
+      "src/webhooks/delivery.ts",
+      "return outcome.kind === 'response' && outcome.statusCode >= 500 && outcome.statusCode <= 599;",
+      "return outcome.kind === 'response' && outcome.statusCode >= 400 && outcome.statusCode <= 599;"
+    ],
+    [
+      "500-not-retried",
+      "src/webhooks/delivery.ts",
+      "return outcome.kind === 'response' && outcome.statusCode >= 500 && outcome.statusCode <= 599;",
+      "return outcome.kind === 'response' && outcome.statusCode >= 501 && outcome.statusCode <= 599;"
+    ],
+    [
+      "disabled-endpoint-not-skipped-in-prod",
+      "src/webhooks/delivery.ts",
+      "if (mode === 'production' && !endpoint.enabled) {",
+      "if (false && !endpoint.enabled) {"
+    ],
+    [
+      "disabled-endpoint-blocked-in-test",
+      "src/webhooks/delivery.ts",
+      "if (mode === 'production' && !endpoint.enabled) {",
+      "if (!endpoint.enabled) {"
+    ],
+    [
+      "secret-opened-when-unreferenced",
+      "src/webhooks/delivery.ts",
+      "if (referencesSecret(endpoint.url, nonBlankHeaders)) {",
+      "if (true) {"
+    ],
+    [
+      "retries-disabled",
+      "src/webhooks/delivery.ts",
+      "const retries = mode === 'production' ? Math.max(0, options.maxRetries) : 0;",
+      "const retries = 0;"
+    ],
+    [
+      "retry-count-off-by-one",
+      "src/webhooks/delivery.ts",
+      "if (attempt < retries && isRetryableOutcome(lastResponse)) {",
+      "if (attempt < retries - 1 && isRetryableOutcome(lastResponse)) {"
+    ],
+    [
+      "duplicate-claim-not-skipped",
+      "src/webhooks/delivery.ts",
+      "if (claimed.value === undefined) {",
+      "if (false && claimed.value === undefined) {"
+    ],
+    [
+      "catchup-event-not-skipped",
+      "src/webhooks/delivery.ts",
+      "if (event.origin === 'catch_up') return;",
+      "if (false) return;"
+    ],
+    [
+      "stale-price-event-not-skipped",
+      "src/webhooks/delivery.ts",
+      "if (event.kind === 'price' && !priceEventIsSendable(event, true, options.clock.now())) {",
+      "if (false) {"
+    ],
+    [
+      "log-url-not-redacted",
+      "src/webhooks/delivery.ts",
+      "const safeUrl = endpoint === undefined ? undefined : redact(redactUrl(endpoint.url), secret);",
+      "const safeUrl = endpoint === undefined ? undefined : endpoint.url;"
+    ],
+    [
+      "log-summary-leaks-secret",
+      "src/webhooks/delivery.ts",
+      "summary: redact(logLine, secret),",
+      "summary: `${logLine} ${secret ?? ''}`,"
+    ],
+    [
+      "template-ticker-missing",
+      "src/webhooks/delivery.ts",
+      "const ticker = apiSymbol(event.market);",
+      "const ticker = '';"
+    ],
+    [
+      "template-exchange-missing",
+      "src/webhooks/delivery.ts",
+      "const exchange = SOURCE_DISPLAY_NAMES[event.market.source];",
+      "const exchange = '';"
+    ],
+    [
+      "pine-interval-not-converted",
+      "src/webhooks/delivery.ts",
+      "interval: tradingViewInterval(event.timeframe),",
+      "interval: event.timeframe,"
+    ],
+    [
+      "timeout-duration-wrong",
+      "src/webhooks/transport.ts",
+      "export const WEBHOOK_TIMEOUT_MS = 10_000;",
+      "export const WEBHOOK_TIMEOUT_MS = 1_000;"
+    ],
+    [
+      "redirects-followed",
+      "src/webhooks/transport.ts",
+      "redirect: 'manual',",
+      "redirect: 'follow',"
+    ],
+    [
+      "content-type-forced-text",
+      "src/webhooks/transport.ts",
+      "headers.set('Content-Type', request.contentType);",
+      "headers.set('Content-Type', 'text/plain; charset=utf-8');"
+    ],
+    [
+      "timeout-misclassified-as-network",
+      "src/webhooks/transport.ts",
+      "return timedOut ? { kind: 'timeout' } : { kind: 'network_failure' };",
+      "return { kind: 'network_failure' };"
+    ],
+    [
+      "push-404-not-expired",
+      "src/push/transport.ts",
+      "if (statusCode === 404 || statusCode === 410) {",
+      "if (statusCode === 410) {"
+    ],
+    [
+      "push-410-not-expired",
+      "src/push/transport.ts",
+      "if (statusCode === 404 || statusCode === 410) {",
+      "if (statusCode === 404) {"
+    ],
+    ["vapid-keys-not-reused", "src/push/service.ts", "if (stored !== undefined) {", "if (false) {"],
+    [
+      "expired-push-not-pruned",
+      "src/push/service.ts",
+      "const pruned = options.push.removeByEndpoint(endpoint);",
+      "const pruned = { ok: true as const, value: false };"
+    ],
+    [
+      "push-settings-not-checked",
+      "src/push/service.ts",
+      "if (!pushNotificationsEnabled(notificationSettings)) {",
+      "if (false) {"
+    ],
+    [
+      "retry backoff skipped",
+      "src/webhooks/delivery.ts",
+      "      await clock.sleep(delayMs);\n      continue;",
+      "      continue;"
+    ],
+    [
+      "backoff not stepped",
+      "src/webhooks/delivery.ts",
+      "const delayMs = options.retryDelaysMs[attempt] ?? fallbackDelay;",
+      "const delayMs = options.retryDelaysMs[0] ?? fallbackDelay;"
+    ],
+    [
+      "result not recorded",
+      "src/webhooks/delivery.ts",
+      "\n\n    const finished = options.webhooks.finishDelivery(claimed.value.id, result);",
+      "\n\n    const finished = { ok: true };"
+    ],
+    [
+      "test send retries",
+      "src/webhooks/delivery.ts",
+      "        maxRetries: 0,\n",
+      "        maxRetries,\n"
+    ],
+    [
+      "content-type overridable",
+      "src/webhooks/transport.ts",
+      "headers.set('Content-Type', request.contentType);",
+      "if (!headers.has('Content-Type')) headers.set('Content-Type', request.contentType);"
+    ],
+    [
+      "vapid key stored plain",
+      "src/push/service.ts",
+      "      privateKey: sealed,",
+      "      privateKey: generated.privateKey,"
+    ],
+    [
+      "pruned on any failure",
+      "src/push/service.ts",
+      "          if (result.kind === 'expired') {\n            expiredCount += 1;",
+      "          if (true) {\n            expiredCount += 1;"
+    ],
+    ["push flag ignored", "src/push/service.ts", "      if (!delivery.push) return;\n", ""],
+    [
+      "test send not pruning",
+      "src/push/service.ts",
+      "        pruneDevice(device.subscription.endpoint, device.id, result.statusCode);\n        return { outcome: 'expired' };",
+      "        return { outcome: 'expired' };"
+    ],
+    [
+      "no devices recorded",
+      "src/push/service.ts",
+      "            options.push.recordDelivered(device.id, now);\n            return;",
+      "            return;"
+    ]
+  ]
+}

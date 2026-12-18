@@ -1,0 +1,30 @@
+{
+  "cwd": "packages/providers",
+  "test": "pnpm exec vitest run src/frankfurter",
+  "mutations": [
+    [
+      "older page asks back to 1970",
+      "src/frankfurter/provider.ts",
+      "      request.endMs - calendarDaysFor(requested) * DAY_MS,\n",
+      ""
+    ],
+    [
+      "older page asks before 1999",
+      "src/frankfurter/provider.ts",
+      "      FRANKFURTER_FIRST_DAY_MS,\n    );",
+      "    );"
+    ],
+    [
+      "a range before 1999 is asked anyway",
+      "src/frankfurter/provider.ts",
+      "    if (request.endMs <= startMs) return { ok: true, value: [] };\n",
+      ""
+    ],
+    [
+      "a shorter window",
+      "src/frankfurter/provider.ts",
+      "Math.ceil(count * 1.6) + 14",
+      "Math.ceil(count * 1.4) + 14"
+    ]
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/paper src/features/portfolio",
+  "mutations": [
+    ["polls-once", "src/features/paper/chart.tsx", "      cancel = wait(POLL_MS, poll);\n", ""],
+    [
+      "polls-only-while-open",
+      "src/features/paper/chart.tsx",
+      "const polling = open || selectedId !== undefined;",
+      "const polling = open;"
+    ],
+    [
+      "lines-on-every-market",
+      "src/features/paper/lines.ts",
+      "if (line.market === shown) paintLine(ctx, frame, line);",
+      "paintLine(ctx, frame, line);"
+    ],
+    [
+      "stop-limit-line-at-its-limit",
+      "src/features/paper/lines.ts",
+      "return order.stopTriggered ? order.limitPrice : order.stopPrice;",
+      "return order.limitPrice;"
+    ],
+    [
+      "positions-always-drawn",
+      "src/features/paper/lines.ts",
+      "if (settings.showPositionsOnChart) {",
+      "if (true) {"
+    ],
+    [
+      "import-with-errors",
+      "src/features/portfolio/ImportDialog.tsx",
+      "const blocked = shown === undefined || shown.errors.length > 0 || shown.transactions.length === 0;",
+      "const blocked = shown === undefined || shown.transactions.length === 0;"
+    ],
+    [
+      "import-with-nothing-new",
+      "src/features/portfolio/ImportDialog.tsx",
+      "const blocked = shown === undefined || shown.errors.length > 0 || shown.transactions.length === 0;",
+      "const blocked = shown === undefined || shown.errors.length > 0;"
+    ],
+    [
+      "empty-file-previewed",
+      "src/features/portfolio/ImportDialog.tsx",
+      "    if (text.trim() === '') {",
+      "    if (false) {"
+    ],
+    [
+      "export-not-downloaded",
+      "src/features/portfolio/PortfolioPage.tsx",
+      "      download(file);\n",
+      ""
+    ],
+    [
+      "delete-runs-without-asking",
+      "src/features/paper/AccountMenu.tsx",
+      "        open={sheet === 'delete'}",
+      "        open={sheet === 'delete' || remove.isIdle}"
+    ]
+  ]
+}

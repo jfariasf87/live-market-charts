@@ -1,0 +1,241 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/settings src/features/paper/paper.test.tsx src/features/portfolio/portfolio.test.tsx",
+  "mutations": [
+    [
+      "patch-sends-the-whole-document",
+      "src/features/settings/saving.ts",
+      "const patch = { [key]: value } as SettingsPatch;",
+      "const patch = { ...this.#options.cached()?.settings, [key]: value } as SettingsPatch;"
+    ],
+    ["answer-not-cached", "src/features/settings/saving.ts", "        this.#keep(document);\n", ""],
+    [
+      "older-document-cached",
+      "src/features/settings/saving.ts",
+      "if (cached === undefined || document.revision >= cached.revision) this.#options.store(document);",
+      "this.#options.store(document);"
+    ],
+    [
+      "older-answer-sets-the-field",
+      "src/features/settings/saving.ts",
+      "        if (this.#latest.get(key) !== number) return;\n        this.#update(key, { chosen: undefined, status: { kind: 'saved' } });",
+      "        this.#update(key, { chosen: undefined, status: { kind: 'saved' } });"
+    ],
+    [
+      "older-failure-sets-the-field",
+      "src/features/settings/saving.ts",
+      "        if (this.#latest.get(key) !== number) return;\n        this.#update(key, {\n          chosen,",
+      "        this.#update(key, {\n          chosen,"
+    ],
+    [
+      "failure-drops-the-choice",
+      "src/features/settings/saving.ts",
+      "          chosen,\n          status: { kind: 'failed'",
+      "          chosen: undefined,\n          status: { kind: 'failed'"
+    ],
+    [
+      "failure-said-as-nothing",
+      "src/features/settings/saving.ts",
+      "status: { kind: 'failed', message: this.#options.describe(error) },",
+      "status: { kind: 'idle' },"
+    ],
+    [
+      "retry-sends-nothing",
+      "src/features/settings/saving.ts",
+      "if (field?.status.kind === 'failed' && field.chosen !== undefined) {",
+      "if (field?.status.kind === 'saved' && field.chosen !== undefined) {"
+    ],
+    [
+      "reset-writes-the-default-value",
+      "src/features/settings/saving.ts",
+      "this.#send(key, null);",
+      "this.#send(key, SETTINGS_DEFAULTS[key]);"
+    ],
+    [
+      "absent-field-has-no-default",
+      "src/features/settings/saving.ts",
+      "return (value ?? SETTINGS_DEFAULTS[key]) as SettingValue<K>;",
+      "return value as SettingValue<K>;"
+    ],
+    [
+      "choice-hidden-until-answered",
+      "src/features/settings/saving.ts",
+      "const value = chosen === undefined ? saved[key] : chosen.value;",
+      "const value = saved[key];"
+    ],
+    [
+      "pause-shorter",
+      "src/features/settings/saving.ts",
+      "const cancel = this.#options.timer(TEXT_PAUSE_MS, () => {",
+      "const cancel = this.#options.timer(TEXT_PAUSE_MS - 1, () => {"
+    ],
+    [
+      "typing-does-not-restart-the-pause",
+      "src/features/settings/saving.ts",
+      "    this.#waiting.get(key)?.cancel();\n    const cancel = this.#options.timer(",
+      "    const cancel = this.#options.timer("
+    ],
+    [
+      "leaving-the-page-writes-nothing",
+      "src/features/settings/fields.tsx",
+      "useEffect(() => () => writer.flush(), [writer]);",
+      "useEffect(() => undefined, [writer]);"
+    ],
+    [
+      "leaving-the-field-waits",
+      "src/features/settings/fields.tsx",
+      "            onBlur={() => {\n              setting.now();",
+      "            onBlur={() => {"
+    ],
+    [
+      "saved-value-written-again",
+      "src/features/settings/fields.tsx",
+      "if (next.ok && next.value !== setting.value) setting.later(next.value);",
+      "if (next.ok) setting.later(next.value);"
+    ],
+    [
+      "invalid-text-keeps-the-wait",
+      "src/features/settings/fields.tsx",
+      "    else setting.cancel();\n",
+      ""
+    ],
+    [
+      "theme-waits-for-the-answer",
+      "src/features/settings/preferences.tsx",
+      "        onChosen={setTheme}\n",
+      ""
+    ],
+    [
+      "theme-reset-waits-for-the-answer",
+      "src/features/settings/fields.tsx",
+      "      onChosen?.(SETTINGS_DEFAULTS[field]);\n",
+      ""
+    ],
+    [
+      "this-device-stays-signed-in",
+      "src/features/settings/Account.tsx",
+      "        await navigate('/login', { replace: true });\n",
+      ""
+    ],
+    [
+      "this-device-signed-out-unasked",
+      "src/features/settings/Account.tsx",
+      "              if (session.current) setAsking(true);\n              else revoke.mutate(session);",
+      "              revoke.mutate(session);"
+    ],
+    [
+      "revoked-list-not-read-again",
+      "src/features/settings/Account.tsx",
+      "        return;\n      }\n      await queryClient.invalidateQueries({ queryKey: SESSIONS_KEY });",
+      "        return;\n      }"
+    ],
+    [
+      "other-device-marked",
+      "src/features/settings/Account.tsx",
+      "{session.current ? (",
+      "{!session.current ? ("
+    ],
+    [
+      "wrong-password-unsaid",
+      "src/features/settings/Account.tsx",
+      "setErrors({ currentPassword: 'That’s not your current password.' });",
+      "setErrors({});"
+    ],
+    [
+      "password-sent-unchecked",
+      "src/features/settings/Account.tsx",
+      "if (Object.keys(found).length === 0) change.mutate(fields);",
+      "change.mutate(fields);"
+    ],
+    [
+      "password-left-in-the-fields",
+      "src/features/settings/Account.tsx",
+      "      setFields(EMPTY);\n",
+      ""
+    ],
+    [
+      "paper-write-at-revision-zero",
+      "src/features/paper/settings.ts",
+      "this.#options.write(id, { revision, settings: this.#settings })",
+      "this.#options.write(id, { revision: 0, settings: this.#settings })"
+    ],
+    [
+      "paper-answer-revision-dropped",
+      "src/features/paper/settings.ts",
+      "        this.#account = account;\n        this.#options.changed();\n        if (this.#again)",
+      "        this.#options.changed();\n        if (this.#again)"
+    ],
+    [
+      "paper-conflict-not-reloaded",
+      "src/features/paper/settings.ts",
+      "if (this.#options.isConflict(error)) this.#reload(id);",
+      "if (false) this.#reload(id);"
+    ],
+    [
+      "paper-reload-keeps-the-edits",
+      "src/features/paper/settings.ts",
+      "        this.#settings = account.settings;\n",
+      ""
+    ],
+    [
+      "paper-pause-shorter",
+      "src/features/paper/settings.ts",
+      "this.#waiting = this.#options.timer(SETTINGS_PAUSE_MS, () => {",
+      "this.#waiting = this.#options.timer(SETTINGS_PAUSE_MS - 1, () => {"
+    ],
+    [
+      "paper-writes-overlap",
+      "src/features/paper/settings.ts",
+      "    if (this.#writing) {\n      this.#again = true;\n      return;\n    }\n",
+      ""
+    ],
+    [
+      "privacy-not-written",
+      "src/features/portfolio/privacy.ts",
+      ".call(API_ROUTES.settings.update, { body: { portfolioPrivacy: on } })",
+      ".call(API_ROUTES.settings.get, {})"
+    ],
+    [
+      "privacy-ignores-the-setting",
+      "src/features/portfolio/privacy.ts",
+      "const privacy = chosen ?? saved ?? SETTINGS_DEFAULTS.portfolioPrivacy;",
+      "const privacy = chosen ?? SETTINGS_DEFAULTS.portfolioPrivacy;"
+    ],
+    [
+      "legacy-privacy-not-carried",
+      "src/features/portfolio/privacy.ts",
+      "if (loaded && takeLegacyPrivacy() && saved === undefined) write(true);",
+      "if (loaded && takeLegacyPrivacy() && saved === undefined) write(false);"
+    ],
+    [
+      "legacy-privacy-overrides-the-setting",
+      "src/features/portfolio/privacy.ts",
+      "if (loaded && takeLegacyPrivacy() && saved === undefined) write(true);",
+      "if (loaded && takeLegacyPrivacy()) write(true);"
+    ],
+    [
+      "legacy-privacy-kept",
+      "src/features/portfolio/privacy.ts",
+      "    storage?.removeItem(LEGACY_PRIVACY_KEY);\n",
+      ""
+    ],
+    [
+      "fill-sound-ignores-the-setting",
+      "src/features/paper/sound.ts",
+      "const enabled = on && settings.isSuccess && accountId !== undefined;",
+      "const enabled = settings.isSuccess && accountId !== undefined;"
+    ],
+    [
+      "fill-sound-for-old-fills",
+      "src/features/paper/sound.ts",
+      "if (held !== null && held.accountId === accountId && fillId !== null) player.current();",
+      "if (held === null || held.accountId === accountId) player.current();"
+    ],
+    [
+      "fill-sound-never",
+      "src/features/paper/sound.ts",
+      "fillId !== null) player.current();",
+      "fillId !== null) undefined;"
+    ]
+  ]
+}

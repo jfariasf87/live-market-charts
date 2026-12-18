@@ -1,0 +1,30 @@
+{
+  "cwd": "packages/providers",
+  "test": "pnpm exec vitest run src/binance-futures",
+  "mutations": [
+    [
+      "binance tradfi dropped",
+      "src/binance-futures/parse.ts",
+      "new Set(['PERPETUAL', 'TRADIFI_PERPETUAL'])",
+      "new Set(['PERPETUAL'])"
+    ],
+    [
+      "binance US shares HK",
+      "src/binance-futures/parse.ts",
+      "  EQUITY: { country: 'US' },",
+      "  EQUITY: { country: 'HK' },"
+    ],
+    [
+      "binance premarket always crypto",
+      "src/binance-futures/parse.ts",
+      "return hasTag(['TRADFI']) ? { assetClass: 'stock' } : { assetClass: 'crypto' };",
+      "return { assetClass: 'crypto' };"
+    ],
+    [
+      "binance old socket path (kline)",
+      "src/binance-futures/stream.ts",
+      "  return `${trimTrailingSlash(baseUrl)}/market/stream?streams=${streams}`;\n}\n\n/** Builds the combined miniTicker",
+      "  return `${trimTrailingSlash(baseUrl)}/stream?streams=${streams}`;\n}\n\n/** Builds the combined miniTicker"
+    ]
+  ]
+}

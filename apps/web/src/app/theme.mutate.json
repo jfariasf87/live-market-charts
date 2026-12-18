@@ -1,0 +1,279 @@
+{
+  "cwd": "apps/web",
+  "filters": [
+    "src/app/shell.test.ts",
+    "src/app/tape.test.tsx",
+    "src/app/ThemePicker.test.tsx",
+    "src/styles/themes.test.ts",
+    "src/features/chart/theme.test.tsx",
+    "src/features/settings/settings.test.tsx"
+  ],
+  "mutations": [
+    [
+      "control: a comment reworded changes nothing",
+      "src/app/tape.ts",
+      "/** The least time between two passes. */",
+      "/** The shortest time between two passes. */"
+    ],
+    [
+      "VHS is not remembered",
+      "src/app/theme.ts",
+      "export const THEME_CHOICES: readonly ThemeChoice[] = THEMES;",
+      "export const THEME_CHOICES: readonly ThemeChoice[] = THEMES.slice(0, 3);"
+    ],
+    [
+      "System resolves the wrong way",
+      "src/app/theme.ts",
+      "if (choice === 'system') return prefersDark ? 'dark' : 'light';",
+      "if (choice === 'system') return prefersDark ? 'light' : 'dark';"
+    ],
+    [
+      "the tape's gradient leans to the blue accent",
+      "src/app/theme.ts",
+      "gradientBottom: leaned([22, 19, 11], LAMPLIGHT, 0.16),",
+      "gradientBottom: leaned([22, 19, 11], ACCENT, 0.16),"
+    ],
+    ["the tags lose their dark print", "src/app/theme.ts", "    tagInk: 'rgb(22, 19, 11)',\n", ""],
+    [
+      "Light takes the tape's series colours",
+      "src/app/theme.ts",
+      "if (theme === 'vhs') return TAPE_SERIES;",
+      "if (theme !== 'dark') return TAPE_SERIES;"
+    ],
+    [
+      "Light's style takes the tape's colours",
+      "src/app/theme.ts",
+      "if (theme !== 'vhs') return { ...style, ...wicks };",
+      "if (theme === 'dark') return { ...style, ...wicks };"
+    ],
+    [
+      "a chosen up colour is lost in VHS",
+      "src/app/theme.ts",
+      "bullish: style.bullish ?? up,",
+      "bullish: up,"
+    ],
+    [
+      "down falls back to up in VHS",
+      "src/app/theme.ts",
+      "bearish: style.bearish ?? down,",
+      "bearish: style.bearish ?? up,"
+    ],
+    [
+      "a line on its defaults stays blue in VHS",
+      "src/app/theme.ts",
+      "line: { ...style.line, color: style.line?.color ?? line },",
+      "line: { ...style.line },"
+    ],
+    [
+      "a chosen line colour is lost in VHS",
+      "src/app/theme.ts",
+      "line: { ...style.line, color: style.line?.color ?? line },",
+      "line: { ...style.line, color: line },"
+    ],
+    [
+      "markers on their defaults stay blue in VHS",
+      "src/app/theme.ts",
+      "lineMarkers: { ...style.lineMarkers, color: style.lineMarkers?.color ?? line },",
+      "lineMarkers: { ...style.lineMarkers },"
+    ],
+    [
+      "a step line on its defaults stays blue in VHS",
+      "src/app/theme.ts",
+      "stepLine: { ...style.stepLine, color: style.stepLine?.color ?? line },",
+      "stepLine: { ...style.stepLine },"
+    ],
+    [
+      "an area on its defaults stays blue in VHS",
+      "src/app/theme.ts",
+      "area: { ...style.area, line: style.area?.line ?? line },",
+      "area: { ...style.area },"
+    ],
+    [
+      "the chart is drawn without the theme's colours",
+      "src/features/chart/ChartView.tsx",
+      "const drawnStyle = useMemo(() => themedStyle(style, theme), [style, theme]);",
+      "const drawnStyle = useMemo(() => style, [style]);"
+    ],
+    [
+      "the chart settings offer DegenView's up in VHS",
+      "src/features/chart/ChartSettings.tsx",
+      "fallback={theme.up}",
+      "fallback={CHART_STYLE_DEFAULTS.bullish}"
+    ],
+    [
+      "the chart settings offer DegenView's down in VHS",
+      "src/features/chart/ChartSettings.tsx",
+      "fallback={theme.down}",
+      "fallback={CHART_STYLE_DEFAULTS.bearish}"
+    ],
+    [
+      "the band waits no still while",
+      "src/app/tape.ts",
+      "if (still < BAND_STILL_MS) {",
+      "if (still < 0) {"
+    ],
+    [
+      "the band waits only half a still while",
+      "src/app/tape.ts",
+      "if (still < BAND_STILL_MS) {",
+      "if (still < BAND_STILL_MS / 2) {"
+    ],
+    [
+      "the band waits a whole still while again",
+      "src/app/tape.ts",
+      "this.#wait(BAND_STILL_MS - still);",
+      "this.#wait(BAND_STILL_MS);"
+    ],
+    [
+      "a touch does not stop a pass",
+      "src/app/tape.ts",
+      "if (this.#passing) this.#end();",
+      "void this.#passing;"
+    ],
+    [
+      "a pass ends late",
+      "src/app/tape.ts",
+      "this.#cancel = this.#options.timer(BAND_PASS_MS, () => this.#end());",
+      "this.#cancel = this.#options.timer(BAND_PASS_MS * 2, () => this.#end());"
+    ],
+    [
+      "passes come a still while apart",
+      "src/app/tape.ts",
+      "    this.#options.onPass(false);\n    this.#wait(BAND_EVERY_MS);",
+      "    this.#options.onPass(false);\n    this.#wait(BAND_STILL_MS);"
+    ],
+    [
+      "stopping leaves a pass shown",
+      "src/app/tape.ts",
+      "    this.#cancel();\n    if (this.#passing) {",
+      "    this.#cancel();\n    if (this.#passing && this.#touched < 0) {"
+    ],
+    [
+      "stopping leaves the band running",
+      "src/app/tape.ts",
+      "    this.#cancel();\n    if (this.#passing) {",
+      "    if (this.#passing) {"
+    ],
+    [
+      "the tape lies over Dark too",
+      "src/app/TapeLayers.tsx",
+      "if (theme !== 'vhs') return null;",
+      "if (theme === 'light') return null;"
+    ],
+    [
+      "the band runs under reduced motion",
+      "src/app/TapeLayers.tsx",
+      "{still ? null : <Band />}",
+      "<Band />"
+    ],
+    [
+      "a hovering pointer stops the band",
+      "src/app/TapeLayers.tsx",
+      "if (event.buttons !== 0) band.touched();",
+      "band.touched();"
+    ],
+    [
+      "a wheel does not stop the band",
+      "src/app/TapeLayers.tsx",
+      "const TOUCHES = ['pointerdown', 'wheel', 'keydown'] as const;",
+      "const TOUCHES = ['pointerdown', 'keydown'] as const;"
+    ],
+    [
+      "a press does not stop the band",
+      "src/app/TapeLayers.tsx",
+      "const TOUCHES = ['pointerdown', 'wheel', 'keydown'] as const;",
+      "const TOUCHES = ['wheel', 'keydown'] as const;"
+    ],
+    [
+      "the System choice cannot be made explicit",
+      "src/app/ThemePicker.tsx",
+      "if (!current || followsDevice) choose(theme);",
+      "if (!current) choose(theme);"
+    ],
+    [
+      "the shown theme is written again",
+      "src/app/ThemePicker.tsx",
+      "if (!current || followsDevice) choose(theme);",
+      "choose(theme);"
+    ],
+    [
+      "an earlier answer is kept",
+      "src/app/ThemePicker.tsx",
+      "if (latest.current !== number) return;",
+      "void number;"
+    ],
+    [
+      "an older document replaces a later one",
+      "src/app/ThemePicker.tsx",
+      "if (cached === undefined || document.revision >= cached.revision) {",
+      "if (cached !== null) {"
+    ],
+    [
+      "an earlier failure is shown",
+      "src/app/ThemePicker.tsx",
+      "if (latest.current === number) setFailed({ theme, message: describeError(error, m) });",
+      "setFailed({ theme, message: describeError(error, m) });"
+    ],
+    [
+      "a failure stays after a new choice",
+      "src/app/ThemePicker.tsx",
+      "      setTheme(theme);\n      setFailed(null);",
+      "      setTheme(theme);"
+    ],
+    [
+      "the device's sign is on every marked theme",
+      "src/app/ThemePicker.tsx",
+      "aria-describedby={current && followsDevice ? `${id}-device` : undefined}",
+      "aria-describedby={current ? `${id}-device` : undefined}"
+    ],
+    [
+      "the rail's row opens over the rail in right to left",
+      "src/app/ThemePicker.tsx",
+      "side={direction === 'rtl' ? 'left' : 'right'}",
+      "side=\"right\""
+    ],
+    [
+      "Settings leave VHS out",
+      "src/features/settings/preferences.tsx",
+      "const themeOptions = THEME_CHOICES.map((theme) => ({",
+      "const themeOptions = THEME_CHOICES.slice(0, 3).map((theme) => ({"
+    ],
+    [
+      "the moon and the sun swapped",
+      "src/app/ThemePicker.tsx",
+      "  dark: Moon,\n  light: Sun,",
+      "  dark: Sun,\n  light: Moon,"
+    ],
+    [
+      "the rail shows Dark whatever is shown",
+      "src/app/ThemePicker.tsx",
+      "const Icon = THEME_ICONS[shown];",
+      "const Icon = THEME_ICONS.dark;"
+    ],
+    [
+      "the icons have no tooltip",
+      "src/app/ThemePicker.tsx",
+      "              title={names[theme]}\n",
+      ""
+    ],
+    [
+      "the icons have no names",
+      "src/app/ThemePicker.tsx",
+      "              aria-label={names[theme]}\n",
+      ""
+    ],
+    ["Dark prints its price tag white", "src/app/theme.ts", "    tagInk: 'rgb(20, 26, 28)',\n", ""],
+    [
+      "Light prints its price tag white",
+      "src/app/theme.ts",
+      "    tagInk: 'rgb(29, 29, 31)',\n",
+      ""
+    ],
+    [
+      "Dark's tag ink is a grey that reads on neither fill",
+      "src/app/theme.ts",
+      "    tagInk: 'rgb(20, 26, 28)',",
+      "    tagInk: 'rgb(120, 126, 128)',"
+    ]
+  ]
+}

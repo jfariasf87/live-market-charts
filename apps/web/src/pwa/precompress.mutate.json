@@ -1,0 +1,30 @@
+{
+  "cwd": "apps/web",
+  "filters": ["src/pwa/precompress.test.ts"],
+  "mutations": [
+    [
+      "precompress-short-files",
+      "scripts/precompress.ts",
+      "statSync(path).size >= MIN_BYTES",
+      "statSync(path).size >= MIN_BYTES - 1"
+    ],
+    [
+      "precompress-maps",
+      "scripts/precompress.ts",
+      "PAGE_EXTENSIONS.has(extname(entry.name))",
+      "(PAGE_EXTENSIONS.has(extname(entry.name)) || extname(entry.name) === '.map')"
+    ],
+    [
+      "precompress-source-archive",
+      "scripts/precompress.ts",
+      "PAGE_EXTENSIONS.has(extname(entry.name))",
+      "(PAGE_EXTENSIONS.has(extname(entry.name)) || entry.name === 'source.tgz')"
+    ],
+    [
+      "precompress-existing-sidecars",
+      "scripts/precompress.ts",
+      "PAGE_EXTENSIONS.has(extname(entry.name))",
+      "(PAGE_EXTENSIONS.has(extname(entry.name)) || /\\.(br|gz)$/.test(entry.name))"
+    ]
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "cwd": "packages/drawings",
+  "test": "pnpm exec vitest run src/framework/tags-clear.test.ts src/framework/layer.test.ts",
+  "mutations": [
+    [
+      "control: a comment reworded",
+      "src/framework/paint.ts",
+      "/** A time tag's width at the time axis' text size (`116 * time_size / 9`). */",
+      "/** The width of a time tag at the time axis' text size (`116 * time_size / 9`). */"
+    ],
+    [
+      "a tag touching above moves",
+      "src/framework/paint.ts",
+      "y + half < band.top",
+      "y + half <= band.top"
+    ],
+    [
+      "a tag touching below moves",
+      "src/framework/paint.ts",
+      "y - half > band.bottom",
+      "y - half >= band.bottom"
+    ],
+    [
+      "no pixel between the tags",
+      "src/framework/paint.ts",
+      "const above = band.top - 1 - half;",
+      "const above = band.top - half;"
+    ],
+    [
+      "no pixel under the countdown",
+      "src/framework/paint.ts",
+      "const below = band.bottom + 1 + half;",
+      "const below = band.bottom + half;"
+    ],
+    [
+      "a line at the price goes above",
+      "src/framework/paint.ts",
+      "if (y < band.y) return",
+      "if (y <= band.y) return"
+    ],
+    [
+      "never the other side above",
+      "src/framework/paint.ts",
+      "return aboveFits || !belowFits ? above : below;",
+      "return above;"
+    ],
+    [
+      "never the other side below",
+      "src/framework/paint.ts",
+      "return belowFits || !aboveFits ? below : above;",
+      "return below;"
+    ],
+    [
+      "the top of the plot ignored",
+      "src/framework/paint.ts",
+      "const aboveFits = above - half >= plot.y;",
+      "const aboveFits = true;"
+    ],
+    [
+      "the foot of the plot ignored",
+      "src/framework/paint.ts",
+      "const belowFits = below + half <= plot.y + plot.height;",
+      "const belowFits = true;"
+    ],
+    [
+      "no room either side swaps sides",
+      "src/framework/paint.ts",
+      "return aboveFits || !belowFits ? above : below;",
+      "return aboveFits ? above : below;"
+    ],
+    [
+      "the tag painted at its price",
+      "src/framework/paint.ts",
+      "const y = clearOfBand(at, half, lastPriceBand(frame), frame.plot);",
+      "const y = at;"
+    ]
+  ]
+}

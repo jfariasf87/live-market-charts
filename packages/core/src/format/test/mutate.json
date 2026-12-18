@@ -1,0 +1,42 @@
+{
+  "cwd": "packages/core",
+  "test": "pnpm exec vitest run src/format",
+  "mutations": [
+    [
+      "zone-local-read-as-a-name",
+      "src/format/zone.ts",
+      "return zone === LOCAL_ZONE ? undefined : zone;",
+      "return zone;"
+    ],
+    [
+      "zone-offset-kept-a-day",
+      "src/format/zone.ts",
+      "const span = divEuclid(epochMs, OFFSET_SPAN_MS);",
+      "const span = divEuclid(epochMs, DAY_MS);"
+    ],
+    [
+      "zone-old-names-listed",
+      "src/format/zone.ts",
+      "names.add(renamed !== undefined && isKnownTimeZone(renamed) ? renamed : zone);",
+      "names.add(zone);"
+    ],
+    [
+      "zone-unknown-read-on-the-device",
+      "src/format/zone.ts",
+      "const timeZone = known ? intlZone(zone) : 'UTC';",
+      "const timeZone = known ? intlZone(zone) : undefined;"
+    ],
+    [
+      "zone-seconds-dropped",
+      "src/format/zone.ts",
+      "      second: seconds % 60,",
+      "      second: 0,"
+    ],
+    [
+      "zone-offset-sign-turned",
+      "src/format/zone.ts",
+      "    return Math.round((wall - divEuclid(epochMs, 1_000) * 1_000) / MINUTE_MS);",
+      "    return Math.round((divEuclid(epochMs, 1_000) * 1_000 - wall) / MINUTE_MS);"
+    ]
+  ]
+}

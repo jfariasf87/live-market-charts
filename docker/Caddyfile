@@ -1,0 +1,9 @@
+# Default Caddy configuration for the `caddy` Compose profile (`tls internal`).
+# Set MD_TRUST_PROXY=true on the `app` service and MD_DOMAIN=markets.home.arpa (or your LAN name).
+# For public Let's Encrypt certificates via DNS-01, set CADDY_IMAGE to a Caddy built with your DNS
+# provider's module (github.com/caddy-dns) and replace the `tls internal` line with `tls` for it.
+
+{$MD_DOMAIN:localhost} {
+	tls internal
+	reverse_proxy app:8080
+}

@@ -1,0 +1,115 @@
+{
+  "cwd": "packages/pine-bridge",
+  "test": "pnpm exec vitest run src/pinets/engine.test.ts src/pinets/hook.test.ts src/pinets/deadline.test.ts src/pinets/ids.test.ts src/pinets/catalog.test.ts src/pinets/ticks.test.ts",
+  "mutations": [
+    ["hook: no lastMain", "src/pinets/hook.ts", "      state.lastMain = ctx;\n", ""],
+    [
+      "hook: params kept on every bar",
+      "src/pinets/hook.ts",
+      "      if (ctx.idx === ctx.length - 1) keepParams(ctx);",
+      "      keepParams(ctx);"
+    ],
+    ["hook: no beginBar", "src/pinets/hook.ts", "      beginBar(state.ids, ctx.idx);\n", ""],
+    [
+      "hook: installs on every bar",
+      "src/pinets/hook.ts",
+      "      if (!INSTALLED.has(ctx)) {",
+      "      if (ctx !== null) {"
+    ],
+    [
+      "ids: stores not read",
+      "src/pinets/ids.ts",
+      "  const read = values.call(list);",
+      "  const read: unknown = [];"
+    ],
+    [
+      "ids: store values taken as a list",
+      "src/pinets/ids.ts",
+      "  return Array.isArray(read) ? read : null;",
+      "  return read as readonly unknown[];"
+    ],
+    [
+      "deadline: clock never moves on",
+      "src/pinets/deadline.ts",
+      "    Date.now = () => (performance.now() < stopAt ? nowMs : late);",
+      "    Date.now = () => nowMs;"
+    ],
+    [
+      "deadline: clock short of the deadline",
+      "src/pinets/deadline.ts",
+      "    const late = nowMs + deadlineMs;",
+      "    const late = nowMs + deadlineMs - 1;"
+    ],
+    [
+      "deadline: deadline as an error",
+      "src/pinets/deadline.ts",
+      "    if (error.code === 'DEADLINE_EXCEEDED') return { kind: 'deadline' };\n",
+      ""
+    ],
+    [
+      "deadline: spent budget on another code",
+      "src/pinets/deadline.ts",
+      "=== 'RESOURCE_LIMIT'",
+      "=== 'RUNTIME_ERROR'"
+    ],
+    [
+      "deadline: loops at PineTS's default",
+      "src/pinets/deadline.ts",
+      "export const MAX_LOOPS = 100_000_000;",
+      "export const MAX_LOOPS = 500_000;"
+    ],
+    [
+      "deadline: provider calls at the default",
+      "src/pinets/deadline.ts",
+      "  maxProviderCalls: 100_000,\n",
+      ""
+    ],
+    ["deadline: bars at the default", "src/pinets/deadline.ts", "  maxBars: 500_000,\n", ""],
+    [
+      "deadline: raw bars at the default",
+      "src/pinets/deadline.ts",
+      "  maxProviderRawBars: 2_500_000,\n",
+      ""
+    ],
+    [
+      "engine: no deadline for a tick",
+      "src/pinets/engine.ts",
+      "    restoreParams(ctx);\n    pine.setExecutionTimeout(deadlineMs);\n",
+      "    restoreParams(ctx);\n"
+    ],
+    [
+      "engine: no deadline for a run",
+      "src/pinets/engine.ts",
+      "    pine.setExecutionTimeout(deadlineMs);\n    pine.setBarHook(instance.barHook);",
+      "    pine.setBarHook(instance.barHook);"
+    ],
+    ["engine: no bar hook", "src/pinets/engine.ts", "    pine.setBarHook(instance.barHook);\n", ""],
+    ["engine: no loop limit", "src/pinets/engine.ts", "    pine.setMaxLoops(MAX_LOOPS);\n", ""],
+    ["engine: no run limits", "src/pinets/engine.ts", "    pine.setExecutionLimits(limits);\n", ""],
+    [
+      "engine: limits option ignored",
+      "src/pinets/engine.ts",
+      "const limits: RunLimits = { ...RUN_LIMITS, ...options.limits };",
+      "const limits: RunLimits = RUN_LIMITS;"
+    ],
+    [
+      "engine: no update taken as a tick",
+      "src/pinets/engine.ts",
+      "return updated ? { kind: 'ran', ctx, barCount: ctx.length } : null;",
+      "return { kind: 'ran', ctx, barCount: ctx.length };"
+    ],
+    [
+      "engine: spent tick reported",
+      "src/pinets/engine.ts",
+      "return budgetSpent(thrown) ? null : { kind: 'threw', thrown };",
+      "return { kind: 'threw', thrown };"
+    ],
+    [
+      "engine: deadline option unchecked",
+      "src/pinets/engine.ts",
+      "  if (!Number.isSafeInteger(deadlineMs) || deadlineMs < 1) {",
+      "  if (deadlineMs === -42) {"
+    ],
+    ["catalog: str helpers listed", "src/pinets/catalog.ts", "  'finished',\n", ""]
+  ]
+}

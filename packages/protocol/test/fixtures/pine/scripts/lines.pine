@@ -1,0 +1,30 @@
+//@version=6
+// Lines between consecutive pivot highs and lows, coloured by direction, and a guide line from
+// twenty bars back to the close that moves on every tick and thickens while the bar forms.
+indicator("Pivot lines", overlay = true, max_lines_count = 25)
+
+length = 4
+pivotHigh = ta.pivothigh(high, length, length)
+pivotLow = ta.pivotlow(low, length, length)
+
+var float lastHigh = na
+var int lastHighBar = na
+var float lastLow = na
+var int lastLowBar = na
+
+if not na(pivotHigh)
+    if not na(lastHigh)
+        line.new(lastHighBar, lastHigh, bar_index - length, pivotHigh, color = pivotHigh > lastHigh ? color.green : color.red, width = 2, style = line.style_dashed)
+    lastHigh := pivotHigh
+    lastHighBar := bar_index - length
+
+if not na(pivotLow)
+    if not na(lastLow)
+        line.new(lastLowBar, lastLow, bar_index - length, pivotLow, color = pivotLow > lastLow ? color.green : color.red, style = line.style_arrow_right)
+    lastLow := pivotLow
+    lastLowBar := bar_index - length
+
+var guide = line.new(na, na, na, na, extend = extend.right, style = line.style_dotted, color = color.gray)
+line.set_xy1(guide, bar_index - 20, close[20])
+line.set_xy2(guide, bar_index, close)
+line.set_width(guide, barstate.isconfirmed ? 1 : 3)

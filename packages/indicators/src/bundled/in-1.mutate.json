@@ -1,0 +1,342 @@
+{
+  "cwd": "packages/indicators",
+  "test": "pnpm exec vitest run src/bundled/test/volume-profile.test.ts src/bundled/test/moving-average.test.ts src/bundled/test/pivot-points.test.ts src/bundled/test/vwap-anchors.test.ts src/bundled/test/volatility-squeeze.test.ts src/bundled/test/chandelier-exit.test.ts src/bundled/test/accumulation-distribution.test.ts src/bundled/test/rate-of-change.test.ts src/bundled/test/true-strength-index.test.ts src/bundled/test/williams-alligator.test.ts src/bundled/test/relative-volume.test.ts src/bundled/test/divergence.test.ts src/bundled/test/market-structure.test.ts src/bundled/orderflow.test.ts src/bundled/test/relative-strength.test.ts",
+  "mutations": [
+    [
+      "volume profile: a row's share reaches a row too far",
+      "src/bundled/sources/volume-profile.ts",
+      "share = hi > lo ? (math.min(hi, lowest + (r + 1) * rowHeight)",
+      "share = hi > lo ? (math.min(hi, lowest + (r + 2) * rowHeight)"
+    ],
+    [
+      "volume profile: a doji counts as selling",
+      "src/bundled/sources/volume-profile.ts",
+      "up = close[k] >= open[k]",
+      "up = close[k] > open[k]"
+    ],
+    [
+      "volume profile: the value area holds a larger share",
+      "src/bundled/sources/volume-profile.ts",
+      "target = total * valueAreaPercent / 100.0",
+      "target = total * valueAreaPercent / 90.0"
+    ],
+    [
+      "volume profile: a value-area tie takes the row below",
+      "src/bundled/sources/volume-profile.ts",
+      "if upper >= lower",
+      "if upper > lower"
+    ],
+    [
+      "volume profile: a tie for the busiest row takes the upper",
+      "src/bundled/sources/volume-profile.ts",
+      "if t > array.get(totals, poc)",
+      "if t >= array.get(totals, poc)"
+    ],
+    [
+      "volume profile: weeks start on Sunday",
+      "src/bundled/sources/volume-profile.ts",
+      "math.floor((day + 3) / 7)",
+      "math.floor((day + 4) / 7)"
+    ],
+    [
+      "volume profile: the point of control at its row's top",
+      "src/bundled/sources/volume-profile.ts",
+      "pocPrice = lowest + (poc + 0.5) * rowHeight",
+      "pocPrice = lowest + (poc + 1.0) * rowHeight"
+    ],
+    [
+      "volume profile: the widest row one bar wider",
+      "src/bundled/sources/volume-profile.ts",
+      "widest = math.max(1, int(math.round((right - left) * widthPercent / 100.0)))",
+      "widest = math.max(1, int(math.round((right - left + 1) * widthPercent / 100.0)))"
+    ],
+    [
+      "moving average: Hull's half length is a third",
+      "src/bundled/sources/moving-average.ts",
+      "half = math.max(1, int(math.floor(len / 2.0)))",
+      "half = math.max(1, int(math.floor(len / 3.0)))"
+    ],
+    [
+      "moving average: DEMA doubles too much",
+      "src/bundled/sources/moving-average.ts",
+      "2.0 * single - ta.ema(single, len)",
+      "2.5 * single - ta.ema(single, len)"
+    ],
+    [
+      "moving average: KAMA's fast end slower",
+      "src/bundled/sources/moving-average.ts",
+      "fastest = 2.0 / (kamaFast + 1)",
+      "fastest = 2.0 / (kamaFast + 2)"
+    ],
+    [
+      "moving average: VWMA's weight off by one",
+      "src/bundled/sources/moving-average.ts",
+      "weight > 0.0 ? weighted / weight : na",
+      "weight > 0.0 ? weighted / (weight + 1.0) : na"
+    ],
+    [
+      "moving average: TEMA's middle term",
+      "src/bundled/sources/moving-average.ts",
+      "3.0 * single - 3.0 * double",
+      "3.0 * single - 2.0 * double"
+    ],
+    [
+      "pivot points: Traditional R3 from the high",
+      "src/bundled/sources/pivot-points.ts",
+      "array.set(row, 3, h + 2.0 * (p - l))",
+      "array.set(row, 3, h + 2.0 * (p - h))"
+    ],
+    [
+      "pivot points: Woodie's pivot a third",
+      "src/bundled/sources/pivot-points.ts",
+      "w = (h + l + 2.0 * c) / 4.0",
+      "w = (h + l + 2.0 * c) / 3.0"
+    ],
+    [
+      "pivot points: Camarilla's 1.2",
+      "src/bundled/sources/pivot-points.ts",
+      "step = spread * 1.1",
+      "step = spread * 1.2"
+    ],
+    [
+      "pivot points: Fibonacci's 0.6",
+      "src/bundled/sources/pivot-points.ts",
+      "p + 0.618 * spread",
+      "p + 0.6 * spread"
+    ],
+    [
+      "pivot points: the first period counts as whole",
+      "src/bundled/sources/pivot-points.ts",
+      "whole := bar_index > 0",
+      "whole := true"
+    ],
+    [
+      "pivot points: weeks start on Sunday",
+      "src/bundled/sources/pivot-points.ts",
+      "unit == 1 ? math.floor((day + 3) / 7)",
+      "unit == 1 ? math.floor((day + 4) / 7)"
+    ],
+    [
+      "vwap: weeks start on Sunday",
+      "src/bundled/sources/vwap.ts",
+      "math.floor((dayIndex + 3) / 7)",
+      "math.floor((dayIndex + 4) / 7)"
+    ],
+    [
+      "vwap: a date anchor skips its own bar",
+      "src/bundled/sources/vwap.ts",
+      "started = anchor != \"Date\" or time >= anchorTime",
+      "started = anchor != \"Date\" or time > anchorTime"
+    ],
+    [
+      "vwap: quarters of four months",
+      "src/bundled/sources/vwap.ts",
+      "year(time, \"UTC\") * 4 + math.floor((month(time, \"UTC\") - 1) / 3)",
+      "year(time, \"UTC\") * 4 + math.floor((month(time, \"UTC\") - 1) / 4)"
+    ],
+    [
+      "vwap: drawn before its date",
+      "src/bundled/sources/vwap.ts",
+      "vwapVal = started and sumVol > 0.0",
+      "vwapVal = sumVol > 0.0"
+    ],
+    [
+      "squeeze: the bands only touch the channel",
+      "src/bundled/sources/volatility-squeeze.ts",
+      "upperBand < upperChannel and lowerBand > lowerChannel",
+      "upperBand <= upperChannel and lowerBand >= lowerChannel"
+    ],
+    [
+      "squeeze: momentum from the open",
+      "src/bundled/sources/volatility-squeeze.ts",
+      "momentum = close - basis",
+      "momentum = open - basis"
+    ],
+    [
+      "squeeze: a BandWidth low before a whole window",
+      "src/bundled/sources/volatility-squeeze.ts",
+      "narrowest = na(width[lookback - 1]) ? na : lowestWidth",
+      "narrowest = lowestWidth"
+    ],
+    [
+      "chandelier: the stop two ATRs off",
+      "src/bundled/sources/chandelier-exit.ts",
+      "longStop = ta.highest(fromCloses ? close : high, length) - multiple * volatility",
+      "longStop = ta.highest(fromCloses ? close : high, length) - (multiple - 1.0) * volatility"
+    ],
+    [
+      "chandelier: a flip on the bar's own stop",
+      "src/bundled/sources/chandelier-exit.ts",
+      "if direction == 1 and close < longStop[1]",
+      "if direction == 1 and close < longStop"
+    ],
+    [
+      "a/d: the multiplier's sign",
+      "src/bundled/sources/accumulation-distribution.ts",
+      "multiplier = spread > 0 ? ((close - low) - (high - close)) / spread : 0.0",
+      "multiplier = spread > 0 ? ((close - low) + (high - close)) / spread : 0.0"
+    ],
+    [
+      "a/d: a bar with no range counts as accumulation",
+      "src/bundled/sources/accumulation-distribution.ts",
+      "multiplier = spread > 0 ? ((close - low) - (high - close)) / spread : 0.0",
+      "multiplier = spread > 0 ? ((close - low) - (high - close)) / spread : 1.0"
+    ],
+    [
+      "chaikin oscillator: slow minus fast",
+      "src/bundled/sources/chaikin-oscillator.ts",
+      "oscillator = ta.ema(accumulation, fastLength) - ta.ema(accumulation, slowLength)",
+      "oscillator = ta.ema(accumulation, slowLength) - ta.ema(accumulation, fastLength)"
+    ],
+    [
+      "chaikin oscillator: the multiplier halved",
+      "src/bundled/sources/chaikin-oscillator.ts",
+      "multiplier = spread > 0 ? ((close - low) - (high - close)) / spread : 0.0",
+      "multiplier = spread > 0 ? ((close - low) - (high - close)) / spread / 2.0 : 0.0"
+    ],
+    [
+      "roc: over the new price",
+      "src/bundled/sources/rate-of-change.ts",
+      "past != 0 ? 100.0 * (source - past) / past : na",
+      "past != 0 ? 100.0 * (source - past) / source : na"
+    ],
+    [
+      "roc: one bar short",
+      "src/bundled/sources/rate-of-change.ts",
+      "past = source[length]",
+      "past = source[length - 1]"
+    ],
+    [
+      "tsi: the denominator smoothed once",
+      "src/bundled/sources/true-strength-index.ts",
+      "denominator = ta.ema(ta.ema(math.abs(change), longLength), shortLength)",
+      "denominator = ta.ema(math.abs(change), longLength)"
+    ],
+    [
+      "tsi: the signal an SMA",
+      "src/bundled/sources/true-strength-index.ts",
+      "signal = ta.ema(strength, signalLength)",
+      "signal = ta.sma(strength, signalLength)"
+    ],
+    [
+      "alligator: the jaw unshifted",
+      "src/bundled/sources/williams-alligator.ts",
+      "plot(ta.rma(median, jawLength), \"Jaw\", offset = jawOffset",
+      "plot(ta.rma(median, jawLength), \"Jaw\", offset = 0"
+    ],
+    [
+      "alligator: the close for the median",
+      "src/bundled/sources/williams-alligator.ts",
+      "median = hl2",
+      "median = close"
+    ],
+    [
+      "relative volume: the average takes the bar itself",
+      "src/bundled/sources/relative-volume.ts",
+      "average = ta.sma(volume, length)[1]",
+      "average = ta.sma(volume, length)"
+    ],
+    [
+      "relative volume: a day's empty slots after its last bar stay empty",
+      "src/bundled/sources/relative-volume.ts",
+      "if s > lastSlot",
+      "if s > slots"
+    ],
+    [
+      "relative volume: the day the history starts inside is kept",
+      "src/bundled/sources/relative-volume.ts",
+      "if bar_index == 0 and slot == 0",
+      "if bar_index == 0"
+    ],
+    [
+      "relative volume: high only above the level",
+      "src/bundled/sources/relative-volume.ts",
+      "isHigh = ratio >= threshold",
+      "isHigh = ratio > threshold"
+    ],
+    [
+      "divergence: a bullish one needs only a lower low",
+      "src/bundled/sources/divergence.ts",
+      "if price < lowPrice and level > lowValue",
+      "if price < lowPrice"
+    ],
+    [
+      "divergence: hidden bearish the wrong way",
+      "src/bundled/sources/divergence.ts",
+      "else if showHidden and price < highPrice and level > highValue",
+      "else if showHidden and price < highPrice and level < highValue"
+    ],
+    [
+      "divergence: swings one bar further apart",
+      "src/bundled/sources/divergence.ts",
+      "and bar - lowBar <= maxGap",
+      "and bar - lowBar <= maxGap + 1"
+    ],
+    [
+      "divergence: MACD from 13 bars",
+      "src/bundled/sources/divergence.ts",
+      "\"MACD\" => ta.ema(close, 12) - ta.ema(close, 26)",
+      "\"MACD\" => ta.ema(close, 13) - ta.ema(close, 26)"
+    ],
+    [
+      "divergence: the swing low read from the close",
+      "src/bundled/sources/divergence.ts",
+      "price = low[right]",
+      "price = close[right]"
+    ],
+    [
+      "market structure: an equal high counts as higher",
+      "src/bundled/sources/market-structure.ts",
+      "higher = swingHigh > lastHigh",
+      "higher = swingHigh >= lastHigh"
+    ],
+    [
+      "market structure: CHoCH and BOS swapped up",
+      "src/bundled/sources/market-structure.ts",
+      "name = trend < 0 ? \"CHoCH\" : \"BOS\"",
+      "name = trend > 0 ? \"CHoCH\" : \"BOS\""
+    ],
+    [
+      "market structure: a break on the high instead of the close",
+      "src/bundled/sources/market-structure.ts",
+      "if not highBroken and close > lastHigh",
+      "if not highBroken and high > lastHigh"
+    ],
+    [
+      "market structure: a lower low does not move the zig zag",
+      "src/bundled/sources/market-structure.ts",
+      "if swingLow < pointPrice",
+      "if swingLow > pointPrice"
+    ],
+    [
+      "market structure: the live leg to the nearest bar",
+      "src/bundled/sources/market-structure.ts",
+      "if pointSide > 0 ? candidate < extreme : candidate > extreme",
+      "if pointSide > 0 ? candidate > extreme : candidate > extreme"
+    ],
+    [
+      "big trades: a bar with no intrabar array",
+      "src/bundled/sources/big-trades.ts",
+      "count = na(volumes) ? 0 : array.size(volumes)",
+      "count = array.size(volumes)"
+    ],
+    [
+      "relative strength: the ratio upside down",
+      "src/bundled/sources/relative-strength.ts",
+      "ratio = benchmarkClose > 0 ? close / benchmarkClose : na",
+      "ratio = benchmarkClose > 0 ? benchmarkClose / close : na"
+    ],
+    [
+      "relative strength: the base moves with each bar",
+      "src/bundled/sources/relative-strength.ts",
+      "if na(base) and not na(ratio)",
+      "if not na(ratio)"
+    ],
+    [
+      "relative strength: the average an EMA",
+      "src/bundled/sources/relative-strength.ts",
+      "average = ta.sma(strength, length)",
+      "average = ta.ema(strength, length)"
+    ]
+  ]
+}

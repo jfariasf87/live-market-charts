@@ -1,0 +1,84 @@
+{
+  "cwd": "packages/pine-bridge",
+  "test": "pnpm exec vitest run src/node/node.test.ts",
+  "mutations": [
+    ["no-permission-model", "src/node/index.ts", "      '--permission',\n", ""],
+    [
+      "reads-the-repository-root",
+      "src/node/index.ts",
+      "const PACKAGES_DIR = fileURLToPath(new URL('../../../', import.meta.url));",
+      "const PACKAGES_DIR = fileURLToPath(new URL('../../../../', import.meta.url));"
+    ],
+    [
+      "no-node-modules-read",
+      "src/node/index.ts",
+      "const reads = options.allowFsRead ?? [PACKAGES_DIR, NODE_MODULES_DIR];",
+      "const reads = options.allowFsRead ?? [PACKAGES_DIR];"
+    ],
+    ["inherits-the-environment", "src/node/index.ts", "    env: {},\n", ""],
+    [
+      "json-serialization",
+      "src/node/index.ts",
+      "serialization: 'advanced',",
+      "serialization: 'json',"
+    ],
+    [
+      "heap-limit-not-applied",
+      "src/node/index.ts",
+      "`--max-old-space-size=${heapMb}`,",
+      "`--max-old-space-size=${heapMb * 8}`,"
+    ],
+    [
+      "stop-does-not-wait-for-exit",
+      "src/node/index.ts",
+      "child.once('exit', () => resolve());",
+      "resolve();"
+    ],
+    [
+      "stopped-with-sigterm",
+      "src/node/index.ts",
+      "child.kill('SIGKILL');",
+      "child.kill('SIGTERM');"
+    ],
+    [
+      "close-does-not-wait",
+      "src/node/index.ts",
+      "if (child !== null) await stopPineChild(child);",
+      "if (child !== null) void stopPineChild(child);"
+    ],
+    [
+      "terminate-leaves-the-child",
+      "src/node/index.ts",
+      "return stopPineChild(child);",
+      "return Promise.resolve();"
+    ],
+    ["no-respawn", "src/node/index.ts", "    respawn: spawnChild,\n", ""],
+    ["default-watchdog", "src/node/index.ts", "    watchdogMs: options.watchdogMs,\n", ""],
+    ["pid-not-tracked", "src/node/index.ts", "    current = child;\n", ""],
+    [
+      "no-coalescing-in-init",
+      "src/node/index.ts",
+      "init: { coalesceMs: options.coalesceMs },",
+      "init: {},"
+    ],
+    [
+      "messages-not-sent",
+      "src/node/index.ts",
+      "child.send(message as Serializable, () => {});",
+      "void message;"
+    ],
+    [
+      "allowFsRead ignored",
+      "src/node/index.ts",
+      "const reads = options.allowFsRead ?? [PACKAGES_DIR, NODE_MODULES_DIR];",
+      "const reads = [PACKAGES_DIR, NODE_MODULES_DIR];"
+    ],
+    [
+      "entry ignored",
+      "src/node/index.ts",
+      "const entry = options.entry ?? PINE_CHILD_ENTRY;",
+      "const entry = PINE_CHILD_ENTRY;"
+    ],
+    ["allowFsRead not passed", "src/node/index.ts", "      allowFsRead: options.allowFsRead,\n", ""]
+  ]
+}

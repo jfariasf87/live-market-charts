@@ -1,0 +1,114 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/i18n/i18n.test.tsx",
+  "mutations": [
+    [
+      "plural-ignores-category",
+      "src/i18n/core.ts",
+      "return forms[category] ?? forms.other;",
+      "return forms.other;"
+    ],
+    [
+      "explicit-setting-ignored",
+      "src/i18n/core.ts",
+      "if (setting !== 'auto') return available(setting) ? setting : DEFAULT_LANGUAGE;",
+      "if (false) return DEFAULT_LANGUAGE;"
+    ],
+    [
+      "subtag-not-lowercased",
+      "src/i18n/core.ts",
+      "tag.trim().toLowerCase().split(/[-_]/)",
+      "tag.trim().split(/[-_]/)"
+    ],
+    [
+      "subtag-not-split",
+      "src/i18n/core.ts",
+      "tag.trim().toLowerCase().split(/[-_]/)",
+      "[tag.trim().toLowerCase()]"
+    ],
+    [
+      "auto-ignores-browser-languages",
+      "src/i18n/core.ts",
+      "if (isSupportedLanguage(primary) && available(primary)) return primary;",
+      "if (false) return DEFAULT_LANGUAGE;"
+    ],
+    [
+      "browser-languages-skips-fallback",
+      "src/i18n/core.ts",
+      "return typeof navigator.language === 'string' && navigator.language !== ''",
+      "return false"
+    ],
+    [
+      "remembered-accepts-invalid",
+      "src/i18n/core.ts",
+      "return isLanguageSetting(value) ? value : SETTINGS_DEFAULTS.language;",
+      "return (value ?? SETTINGS_DEFAULTS.language) as LanguageSetting;"
+    ],
+    [
+      "remember-writes-nothing",
+      "src/i18n/core.ts",
+      "storage?.setItem(LANGUAGE_STORAGE_KEY, choice);",
+      "void choice;"
+    ],
+    [
+      "error-code-leaks-prototype",
+      "src/i18n/errors.ts",
+      "if (typeof code === 'string' && Object.hasOwn(messages.errors.codes, code)) {",
+      "if (typeof code === 'string' && code in messages.errors.codes) {"
+    ],
+    [
+      "error-code-always-unknown",
+      "src/i18n/errors.ts",
+      "return messages.errors.codes[code as ErrorCode];",
+      "return messages.errors.unknown;"
+    ],
+    [
+      "provider-network-falls-back",
+      "src/i18n/errors.ts",
+      "return messages.errors.codes.provider_unavailable;",
+      "return messages.errors.unknown;"
+    ],
+    [
+      "provider-region-blocked-falls-back",
+      "src/i18n/errors.ts",
+      "return messages.errors.codes.provider_region_blocked;",
+      "return messages.errors.unknown;"
+    ],
+    [
+      "api-network-error-leaks-raw",
+      "src/i18n/errors.ts",
+      "return messages.errors.network;",
+      "return error.message;"
+    ],
+    [
+      "api-problem-leaks-raw",
+      "src/i18n/errors.ts",
+      "return describeErrorCode(error.code, messages);",
+      "return error.message;"
+    ],
+    [
+      "html-lang-not-synced",
+      "src/i18n/index.ts",
+      "document.documentElement.lang = tag;",
+      "void tag;"
+    ],
+    [
+      "document-title-not-updated",
+      "src/i18n/index.ts",
+      "document.title = messages.common.appName;",
+      "void messages.common.appName;"
+    ],
+    [
+      "custom-title-overwritten",
+      "src/i18n/index.ts",
+      "if (document.title === '' || document.title === en.common.appName) {",
+      "if (true) {"
+    ],
+    [
+      "catalog-always-english",
+      "src/i18n/catalogs.ts",
+      "export const catalogFor = CATALOGS.get;",
+      "export const catalogFor = () => en;"
+    ]
+  ]
+}

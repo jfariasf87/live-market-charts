@@ -1,0 +1,66 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/indicators/strip.test.tsx",
+  "mutations": [
+    [
+      "the strip at the top whatever the legend keeps",
+      "src/features/indicators/ChartIndicators.tsx",
+      "const stripTop = legendBottom > 0 ? legendBottom + LEGEND_GAP : STRIP_TOP;",
+      "const stripTop = STRIP_TOP;"
+    ],
+    [
+      "the strip on the legend's place, no gap",
+      "src/features/indicators/ChartIndicators.tsx",
+      "legendBottom > 0 ? legendBottom + LEGEND_GAP : STRIP_TOP",
+      "legendBottom > 0 ? legendBottom : STRIP_TOP"
+    ],
+    [
+      "the strip never hears the legend",
+      "src/features/indicators/ChartIndicators.tsx",
+      "    return chart.on('legendChanged', (event) => setLegendBottom(event.bottom));",
+      "    return undefined;"
+    ],
+    [
+      "control: a comment reworded changes nothing",
+      "src/features/indicators/ChartIndicators.tsx",
+      "/** The room between the legend and the strip under it. */",
+      "/** The gap between the legend and the strip under it. */"
+    ],
+    [
+      "the bars under the strip's old place",
+      "src/features/indicators/ChartIndicators.tsx",
+      "chart.setTopInset(stripTop + strip.offsetHeight + STRIP_GAP)",
+      "chart.setTopInset(STRIP_TOP + strip.offsetHeight + STRIP_GAP)"
+    ],
+    [
+      "the inset measured once, not as the strip moves",
+      "src/features/indicators/ChartIndicators.tsx",
+      "  }, [chart, shown, stripTop]);",
+      "  }, [chart, shown]);"
+    ],
+    [
+      "the strip slides to its place",
+      "src/features/indicators/ChartIndicators.tsx",
+      "className=\"pointer-events-none absolute end-16 start-2 z-10\"",
+      "className=\"pointer-events-none absolute end-16 start-2 z-10 transition-[top] duration-100\""
+    ],
+    [
+      "the whole strip takes the pointer",
+      "src/features/indicators/IndicatorStrip.tsx",
+      "className=\"pointer-events-none flex max-w-full flex-wrap items-center gap-1\"",
+      "className=\"pointer-events-auto flex max-w-full flex-wrap items-center gap-1\""
+    ],
+    [
+      "a chip takes no pointer",
+      "src/features/indicators/IndicatorStrip.tsx",
+      "<div className=\"group pointer-events-auto flex h-5",
+      "<div className=\"group flex h-5"
+    ],
+    [
+      "the pill takes no pointer",
+      "src/features/indicators/IndicatorStrip.tsx",
+      "className=\"pointer-events-auto flex h-5 shrink-0 items-center gap-1 rounded-full bg-card px-2",
+      "className=\"flex h-5 shrink-0 items-center gap-1 rounded-full bg-card px-2"
+    ]
+  ]
+}

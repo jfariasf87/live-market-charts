@@ -1,0 +1,18 @@
+//@version=6
+// Moving-average crossovers, long and short: a long has a stop and a target, a short holds until the
+// next crossover reverses it. It runs on every tick, so the forming bar moves the open trade and the
+// equity.
+strategy("Crossover strategy", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 10, commission_type = strategy.commission.percent, commission_value = 0.05, pyramiding = 2, calc_on_every_tick = true)
+
+fast = ta.ema(close, 9)
+slow = ta.ema(close, 21)
+
+if ta.crossover(fast, slow)
+    strategy.entry("Long", strategy.long, comment = "fast over slow")
+if ta.crossunder(fast, slow)
+    strategy.entry("Short", strategy.short, comment = "fast under slow")
+
+strategy.exit("Exit long", "Long", stop = strategy.position_avg_price * 0.96, limit = strategy.position_avg_price * 1.08, comment_loss = "stopped", comment_profit = "target")
+
+plot(fast, "Fast", color.orange)
+plot(slow, "Slow", color.blue)

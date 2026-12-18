@@ -1,0 +1,60 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/chart/legend.test.ts src/app/media.test.ts",
+  "mutations": [
+    [
+      "legend: rows of another count are the same",
+      "src/features/chart/legend.ts",
+      "  if (a.length !== b.length) return false;\n",
+      ""
+    ],
+    [
+      "legend: the id is not compared",
+      "src/features/chart/legend.ts",
+      "      row.id === other.id &&\n",
+      ""
+    ],
+    [
+      "legend: the state is not compared",
+      "src/features/chart/legend.ts",
+      "      row.state === other.state &&\n",
+      ""
+    ],
+    [
+      "legend: the last price is not compared",
+      "src/features/chart/legend.ts",
+      "Object.is(row.lastPrice, other.lastPrice)",
+      "true"
+    ],
+    [
+      "legend: the held list is never kept",
+      "src/features/chart/legend.ts",
+      "(sameLegend(held, next) ? held : next)",
+      "next"
+    ],
+    [
+      "legend: the held list is always kept",
+      "src/features/chart/legend.ts",
+      "(sameLegend(held, next) ? held : next)",
+      "held"
+    ],
+    [
+      "media: a new list every time",
+      "src/app/media.ts",
+      "  if (list === undefined) {\n    list = match.call(globalThis, query);",
+      "  if (true) {\n    list = match.call(globalThis, query);"
+    ],
+    [
+      "media: one cache for every matchMedia",
+      "src/app/media.ts",
+      "  let lists = listsOf.get(match);\n  if (lists === undefined) {\n    lists = new Map();\n    listsOf.set(match, lists);\n  }",
+      "  let lists = listsOf.get(mediaList as unknown as MatchMedia);\n  if (lists === undefined) {\n    lists = new Map();\n    listsOf.set(mediaList as unknown as MatchMedia, lists);\n  }"
+    ],
+    [
+      "media: no matchMedia is not looked for",
+      "src/app/media.ts",
+      "  if (match === undefined) return undefined;\n",
+      ""
+    ]
+  ]
+}

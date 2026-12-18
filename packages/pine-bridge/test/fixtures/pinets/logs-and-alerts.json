@@ -1,0 +1,2038 @@
+{
+  "script": "logs-and-alerts",
+  "pinets": "0.13.1",
+  "bars": { "count": 152, "spacingMs": 3600000, "walk": "syntheticBars" },
+  "declarationType": "indicator",
+  "inputsMeta": [],
+  "steps": [
+    {
+      "label": "history",
+      "bars": 150,
+      "nowMs": 1700540000000,
+      "error": null,
+      "alerts": [
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 21,
+          "time": 1700075600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 24,
+          "time": 1700086400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 26,
+          "time": 1700093600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 44,
+          "time": 1700158400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 57,
+          "time": 1700205200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 69,
+          "time": 1700248400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 81,
+          "time": 1700291600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 87,
+          "time": 1700313200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 99,
+          "time": 1700356400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 105,
+          "time": 1700378000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 118,
+          "time": 1700424800000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 130,
+          "time": 1700468000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 139,
+          "time": 1700500400000
+        },
+        {
+          "type": "alert",
+          "id": "alert_0",
+          "message": "Close is 109.65",
+          "freq": "all",
+          "bar_index": 149,
+          "time": 1700536400000
+        },
+        {
+          "type": "alert",
+          "id": "alert_1",
+          "message": "A new bar",
+          "freq": "once_per_bar",
+          "bar_index": 149,
+          "time": 1700536400000
+        },
+        {
+          "type": "alert",
+          "id": "alert_2",
+          "message": "The bar closed",
+          "freq": "once_per_bar_close",
+          "bar_index": 149,
+          "time": 1700536400000
+        }
+      ]
+    },
+    {
+      "label": "tick 1",
+      "bars": 151,
+      "nowMs": 1700540060000,
+      "error": null,
+      "alerts": [
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 21,
+          "time": 1700075600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 24,
+          "time": 1700086400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 26,
+          "time": 1700093600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 44,
+          "time": 1700158400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 57,
+          "time": 1700205200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 69,
+          "time": 1700248400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 81,
+          "time": 1700291600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 87,
+          "time": 1700313200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 99,
+          "time": 1700356400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 105,
+          "time": 1700378000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 118,
+          "time": 1700424800000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 130,
+          "time": 1700468000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 139,
+          "time": 1700500400000
+        },
+        {
+          "type": "alert",
+          "id": "alert_0",
+          "message": "Close is 108.99",
+          "freq": "all",
+          "bar_index": 150,
+          "time": 1700540000000
+        },
+        {
+          "type": "alert",
+          "id": "alert_1",
+          "message": "A new bar",
+          "freq": "once_per_bar",
+          "bar_index": 150,
+          "time": 1700540000000
+        }
+      ]
+    },
+    {
+      "label": "tick 2",
+      "bars": 151,
+      "nowMs": 1700540120000,
+      "error": null,
+      "alerts": [
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 21,
+          "time": 1700075600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 24,
+          "time": 1700086400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 26,
+          "time": 1700093600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 44,
+          "time": 1700158400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 57,
+          "time": 1700205200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 69,
+          "time": 1700248400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 81,
+          "time": 1700291600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 87,
+          "time": 1700313200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 99,
+          "time": 1700356400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 105,
+          "time": 1700378000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 118,
+          "time": 1700424800000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 130,
+          "time": 1700468000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 139,
+          "time": 1700500400000
+        },
+        {
+          "type": "alert",
+          "id": "alert_0",
+          "message": "Close is 108.34",
+          "freq": "all",
+          "bar_index": 150,
+          "time": 1700540000000
+        },
+        {
+          "type": "alert",
+          "id": "alert_1",
+          "message": "A new bar",
+          "freq": "once_per_bar",
+          "bar_index": 150,
+          "time": 1700540000000
+        }
+      ]
+    },
+    {
+      "label": "tick 2 again",
+      "bars": 151,
+      "nowMs": 1700540120001,
+      "error": null,
+      "alerts": [
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 21,
+          "time": 1700075600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 24,
+          "time": 1700086400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 26,
+          "time": 1700093600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 44,
+          "time": 1700158400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 57,
+          "time": 1700205200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 69,
+          "time": 1700248400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 81,
+          "time": 1700291600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 87,
+          "time": 1700313200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 99,
+          "time": 1700356400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 105,
+          "time": 1700378000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 118,
+          "time": 1700424800000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 130,
+          "time": 1700468000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 139,
+          "time": 1700500400000
+        },
+        {
+          "type": "alert",
+          "id": "alert_0",
+          "message": "Close is 108.34",
+          "freq": "all",
+          "bar_index": 150,
+          "time": 1700540000000
+        },
+        {
+          "type": "alert",
+          "id": "alert_1",
+          "message": "A new bar",
+          "freq": "once_per_bar",
+          "bar_index": 150,
+          "time": 1700540000000
+        }
+      ]
+    },
+    {
+      "label": "tick 3",
+      "bars": 151,
+      "nowMs": 1700540180000,
+      "error": null,
+      "alerts": [
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 21,
+          "time": 1700075600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 24,
+          "time": 1700086400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 26,
+          "time": 1700093600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 44,
+          "time": 1700158400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 57,
+          "time": 1700205200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 69,
+          "time": 1700248400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 81,
+          "time": 1700291600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 87,
+          "time": 1700313200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 99,
+          "time": 1700356400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 105,
+          "time": 1700378000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 118,
+          "time": 1700424800000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 130,
+          "time": 1700468000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 139,
+          "time": 1700500400000
+        },
+        {
+          "type": "alert",
+          "id": "alert_0",
+          "message": "Close is 107.68",
+          "freq": "all",
+          "bar_index": 150,
+          "time": 1700540000000
+        },
+        {
+          "type": "alert",
+          "id": "alert_1",
+          "message": "A new bar",
+          "freq": "once_per_bar",
+          "bar_index": 150,
+          "time": 1700540000000
+        }
+      ]
+    },
+    {
+      "label": "close",
+      "bars": 151,
+      "nowMs": 1700543600000,
+      "error": null,
+      "alerts": [
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 21,
+          "time": 1700075600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 24,
+          "time": 1700086400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 26,
+          "time": 1700093600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 44,
+          "time": 1700158400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 57,
+          "time": 1700205200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 69,
+          "time": 1700248400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 81,
+          "time": 1700291600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 87,
+          "time": 1700313200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 99,
+          "time": 1700356400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 105,
+          "time": 1700378000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 118,
+          "time": 1700424800000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 130,
+          "time": 1700468000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 139,
+          "time": 1700500400000
+        },
+        {
+          "type": "alert",
+          "id": "alert_0",
+          "message": "Close is 107.68",
+          "freq": "all",
+          "bar_index": 150,
+          "time": 1700540000000
+        },
+        {
+          "type": "alert",
+          "id": "alert_1",
+          "message": "A new bar",
+          "freq": "once_per_bar",
+          "bar_index": 150,
+          "time": 1700540000000
+        },
+        {
+          "type": "alert",
+          "id": "alert_2",
+          "message": "The bar closed",
+          "freq": "once_per_bar_close",
+          "bar_index": 150,
+          "time": 1700540000000
+        }
+      ]
+    },
+    {
+      "label": "next bar",
+      "bars": 152,
+      "nowMs": 1700547200000,
+      "error": null,
+      "alerts": [
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 21,
+          "time": 1700075600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 24,
+          "time": 1700086400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 26,
+          "time": 1700093600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 44,
+          "time": 1700158400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 57,
+          "time": 1700205200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 69,
+          "time": 1700248400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 81,
+          "time": 1700291600000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 87,
+          "time": 1700313200000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 99,
+          "time": 1700356400000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 105,
+          "time": 1700378000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 118,
+          "time": 1700424800000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 130,
+          "time": 1700468000000
+        },
+        {
+          "type": "alertcondition",
+          "id": "alertcondition_0",
+          "title": "Cross up",
+          "message": "Close crossed above its 10-bar mean",
+          "bar_index": 139,
+          "time": 1700500400000
+        },
+        {
+          "type": "alert",
+          "id": "alert_0",
+          "message": "Close is 107.03",
+          "freq": "all",
+          "bar_index": 151,
+          "time": 1700543600000
+        },
+        {
+          "type": "alert",
+          "id": "alert_1",
+          "message": "A new bar",
+          "freq": "once_per_bar",
+          "bar_index": 151,
+          "time": 1700543600000
+        },
+        {
+          "type": "alert",
+          "id": "alert_2",
+          "message": "The bar closed",
+          "freq": "once_per_bar_close",
+          "bar_index": 151,
+          "time": 1700543600000
+        }
+      ]
+    }
+  ],
+  "final": {
+    "pineVersion": 6,
+    "length": 152,
+    "indicator": {
+      "title": "Logs and alerts",
+      "shorttitle": "",
+      "overlay": true,
+      "format": "inherit",
+      "precision": 10,
+      "scale": "points",
+      "max_bars_back": 0,
+      "timeframe": "",
+      "timeframe_gaps": true,
+      "explicit_plot_zorder": false,
+      "max_lines_count": 50,
+      "max_labels_count": 50,
+      "max_boxes_count": 50,
+      "calc_bars_count": 0,
+      "max_polylines_count": 50,
+      "dynamic_requests": false,
+      "behind_chart": true
+    },
+    "plots": {
+      "Mean": {
+        "data": [
+          {
+            "title": "Mean",
+            "time": 1700000000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700003600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700007200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700010800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700014400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700018000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700021600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700025200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700028800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700032400000,
+            "value": 103.7271186095,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700036000000,
+            "value": 104.5640463026,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700039600000,
+            "value": 105.2852430948,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700043200000,
+            "value": 105.7606702173,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700046800000,
+            "value": 106.1132327621,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700050400000,
+            "value": 106.3725813343,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700054000000,
+            "value": 106.3170265857,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700057600000,
+            "value": 106.161112076,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700061200000,
+            "value": 106.0845850117,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700064800000,
+            "value": 105.7517171801,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700068400000,
+            "value": 105.2735753158,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700072000000,
+            "value": 104.8066593042,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700075600000,
+            "value": 104.4901513486,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700079200000,
+            "value": 104.1421691047,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700082800000,
+            "value": 103.7961530284,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700086400000,
+            "value": 103.5760664454,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700090000000,
+            "value": 103.345897479,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700093600000,
+            "value": 103.382238076,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700097200000,
+            "value": 103.2617619184,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700100800000,
+            "value": 103.4053647439,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700104400000,
+            "value": 103.4140999474,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700108000000,
+            "value": 103.3467906125,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700111600000,
+            "value": 103.0073172484,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700115200000,
+            "value": 102.6089258289,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700118800000,
+            "value": 102.3849629159,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700122400000,
+            "value": 101.8411201004,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700126000000,
+            "value": 101.2836086476,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700129600000,
+            "value": 100.7430565734,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700133200000,
+            "value": 100.2199178669,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700136800000,
+            "value": 99.4809026003,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700140400000,
+            "value": 98.8731620031,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700144000000,
+            "value": 98.0709181222,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700147600000,
+            "value": 97.2614001324,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700151200000,
+            "value": 96.6697094302,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700154800000,
+            "value": 96.1743198456,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700158400000,
+            "value": 96.0415286719,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700162000000,
+            "value": 96.2568012487,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700165600000,
+            "value": 96.368296214,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700169200000,
+            "value": 96.6877768206,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700172800000,
+            "value": 97.3034244577,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700176400000,
+            "value": 97.8548699688,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700180000000,
+            "value": 98.4463473721,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700183600000,
+            "value": 99.0865480733,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700187200000,
+            "value": 99.6351453634,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700190800000,
+            "value": 100.1024447661,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700194400000,
+            "value": 100.3933423358,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700198000000,
+            "value": 100.4293860061,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700201600000,
+            "value": 100.4849357915,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700205200000,
+            "value": 100.5443324522,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700208800000,
+            "value": 100.5959112593,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700212400000,
+            "value": 100.7800131856,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700216000000,
+            "value": 101.2045172048,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700219600000,
+            "value": 101.502686209,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700223200000,
+            "value": 101.6632658495,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700226800000,
+            "value": 101.7867594562,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700230400000,
+            "value": 101.8053158705,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700234000000,
+            "value": 101.9093743327,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700237600000,
+            "value": 102.0221304549,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700241200000,
+            "value": 102.045762917,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700244800000,
+            "value": 101.9927258933,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700248400000,
+            "value": 101.8217891233,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700252000000,
+            "value": 101.6416941416,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700255600000,
+            "value": 101.7955119987,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700259200000,
+            "value": 102.0786104885,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700262800000,
+            "value": 102.428264154,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700266400000,
+            "value": 102.8380546001,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700270000000,
+            "value": 103.1965309669,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700273600000,
+            "value": 103.5405954285,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700277200000,
+            "value": 103.9699852691,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700280800000,
+            "value": 104.2271080611,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700284400000,
+            "value": 104.4401975506,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700288000000,
+            "value": 104.4791587552,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700291600000,
+            "value": 104.4677018881,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700295200000,
+            "value": 104.3545325622,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700298800000,
+            "value": 104.1169334974,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700302400000,
+            "value": 103.7378400183,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700306000000,
+            "value": 103.4267690685,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700309600000,
+            "value": 103.1832467548,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700313200000,
+            "value": 102.9351902444,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700316800000,
+            "value": 102.8681339451,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700320400000,
+            "value": 102.7398912792,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700324000000,
+            "value": 102.6668100619,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700327600000,
+            "value": 102.6708287728,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700331200000,
+            "value": 102.6309281664,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700334800000,
+            "value": 102.8131994832,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700338400000,
+            "value": 103.3125460993,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700342000000,
+            "value": 103.8331274526,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700345600000,
+            "value": 104.0924318243,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700349200000,
+            "value": 104.1398475081,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700352800000,
+            "value": 104.1501774342,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700356400000,
+            "value": 104.447761946,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700360000000,
+            "value": 104.6379412453,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700363600000,
+            "value": 104.6194970433,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700367200000,
+            "value": 104.8391833928,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700370800000,
+            "value": 104.7731124523,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700374400000,
+            "value": 104.657651299,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700378000000,
+            "value": 104.5813168435,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700381600000,
+            "value": 104.8023906181,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700385200000,
+            "value": 105.1284662757,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700388800000,
+            "value": 105.4001160613,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700392400000,
+            "value": 105.389464746,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700396000000,
+            "value": 105.2634064175,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700399600000,
+            "value": 105.0323362965,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700403200000,
+            "value": 104.6112464967,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700406800000,
+            "value": 104.3810951019,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700410400000,
+            "value": 103.9649968326,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700414000000,
+            "value": 103.4455827449,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700417600000,
+            "value": 102.8059264606,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700421200000,
+            "value": 102.3202971898,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700424800000,
+            "value": 101.965865303,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700428400000,
+            "value": 101.8408818921,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700432000000,
+            "value": 101.9017772456,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700435600000,
+            "value": 101.8965876359,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700439200000,
+            "value": 101.8539064659,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700442800000,
+            "value": 101.7250744744,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700446400000,
+            "value": 101.7298046961,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700450000000,
+            "value": 101.8082663397,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700453600000,
+            "value": 101.8488175316,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700457200000,
+            "value": 101.7715421221,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700460800000,
+            "value": 101.4370534566,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700464400000,
+            "value": 101.0931094562,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700468000000,
+            "value": 100.9319002618,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700471600000,
+            "value": 101.1563087991,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700475200000,
+            "value": 101.3970126752,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700478800000,
+            "value": 101.5746077735,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700482400000,
+            "value": 101.5400693029,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700486000000,
+            "value": 101.5364612751,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700489600000,
+            "value": 101.515824818,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700493200000,
+            "value": 101.2917905997,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700496800000,
+            "value": 101.4062673354,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700500400000,
+            "value": 101.4846441933,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700504000000,
+            "value": 101.4817441669,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700507600000,
+            "value": 101.2519568624,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700511200000,
+            "value": 101.345558172,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700514800000,
+            "value": 101.576024983,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700518400000,
+            "value": 102.0830641641,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700522000000,
+            "value": 102.5125433011,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700525600000,
+            "value": 103.10059439,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700529200000,
+            "value": 104.0173138404,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700532800000,
+            "value": 104.8211078064,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700536400000,
+            "value": 105.6115558814,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700540000000,
+            "value": 106.1273762345,
+            "options": { "color": "#2962ff" }
+          },
+          {
+            "title": "Mean",
+            "time": 1700543600000,
+            "value": 106.6100294947,
+            "options": { "color": "#2962ff" }
+          }
+        ],
+        "options": { "overlay": true },
+        "title": "Mean",
+        "_plotKey": "Mean",
+        "_callsiteId": "#0"
+      },
+      "__labels__": {
+        "title": "__labels__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "label" } }],
+        "options": { "style": "label", "overlay": true }
+      },
+      "__lines__": {
+        "title": "__lines__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_line" } }],
+        "options": { "style": "drawing_line", "overlay": true }
+      },
+      "__boxes__": {
+        "title": "__boxes__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_box" } }],
+        "options": { "style": "drawing_box", "overlay": true }
+      },
+      "__linefills__": {
+        "title": "__linefills__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "linefill" } }],
+        "options": { "style": "linefill", "overlay": true }
+      },
+      "__polylines__": {
+        "title": "__polylines__",
+        "data": [
+          { "time": 1700000000000, "value": [], "options": { "style": "drawing_polyline" } }
+        ],
+        "options": { "style": "drawing_polyline", "overlay": true }
+      },
+      "__tables__": {
+        "title": "__tables__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "table" } }],
+        "options": { "style": "table", "overlay": true }
+      }
+    },
+    "strategy": null,
+    "alerts": [
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 21,
+        "time": 1700075600000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 24,
+        "time": 1700086400000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 26,
+        "time": 1700093600000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 44,
+        "time": 1700158400000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 57,
+        "time": 1700205200000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 69,
+        "time": 1700248400000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 81,
+        "time": 1700291600000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 87,
+        "time": 1700313200000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 99,
+        "time": 1700356400000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 105,
+        "time": 1700378000000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 118,
+        "time": 1700424800000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 130,
+        "time": 1700468000000
+      },
+      {
+        "type": "alertcondition",
+        "id": "alertcondition_0",
+        "title": "Cross up",
+        "message": "Close crossed above its 10-bar mean",
+        "bar_index": 139,
+        "time": 1700500400000
+      },
+      {
+        "type": "alert",
+        "id": "alert_0",
+        "message": "Close is 107.03",
+        "freq": "all",
+        "bar_index": 151,
+        "time": 1700543600000
+      },
+      {
+        "type": "alert",
+        "id": "alert_1",
+        "message": "A new bar",
+        "freq": "once_per_bar",
+        "bar_index": 151,
+        "time": 1700543600000
+      },
+      {
+        "type": "alert",
+        "id": "alert_2",
+        "message": "The bar closed",
+        "freq": "once_per_bar_close",
+        "bar_index": 151,
+        "time": 1700543600000
+      }
+    ],
+    "warnings": []
+  }
+}

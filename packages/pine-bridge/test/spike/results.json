@@ -1,0 +1,1889 @@
+[
+  {
+    "group": "bundled",
+    "name": "adx-dmi",
+    "transpile": {
+      "ok": true,
+      "ms": 19.92009999999999
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 22.4837
+      },
+      "5000": {
+        "ok": true,
+        "ms": 57.797000000000025
+      },
+      "20000": {
+        "ok": true,
+        "ms": 190.0754
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.12754999999999656
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.10555999999996857
+    },
+    "heapMb20k": 11.501800537109375,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "aroon",
+    "transpile": {
+      "ok": true,
+      "ms": 4.7590999999999894
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 16.681800000000067
+      },
+      "5000": {
+        "ok": true,
+        "ms": 69.23609999999996
+      },
+      "20000": {
+        "ok": true,
+        "ms": 218.8809
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.09545999999998003
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.0965599999999995
+    },
+    "heapMb20k": 10.393318176269531,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "atr",
+    "transpile": {
+      "ok": true,
+      "ms": 3.042599999999993
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 6.5779999999999745
+      },
+      "5000": {
+        "ok": true,
+        "ms": 22.139900000000125
+      },
+      "20000": {
+        "ok": true,
+        "ms": 94.63319999999999
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07164000000007036
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.07807999999999993
+    },
+    "heapMb20k": 4.099952697753906,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "awesome-oscillator",
+    "transpile": {
+      "ok": true,
+      "ms": 4.030300000000125
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 11.037400000000162
+      },
+      "5000": {
+        "ok": true,
+        "ms": 38.522500000000036
+      },
+      "20000": {
+        "ok": true,
+        "ms": 152.04610000000002
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07033999999998741
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.08274000000001251
+    },
+    "heapMb20k": 5.8496246337890625,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "big-trades",
+    "transpile": {
+      "ok": true,
+      "ms": 28.312399999999798
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 72.98800000000006
+      },
+      "5000": {
+        "ok": true,
+        "ms": 364.83640000000014
+      },
+      "20000": {
+        "ok": true,
+        "ms": 2197.4764
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 9.499449999999978
+    },
+    "append": {
+      "ok": false,
+      "error": "i.size is not a function"
+    },
+    "heapMb20k": 382.7340393066406,
+    "warnings": 0,
+    "varKinds": ["collection", "value"],
+    "tailSafe": false,
+    "driftPlain": "error: i.size is not a function",
+    "driftRestored": "error: i.size is not a function"
+  },
+  {
+    "group": "bundled",
+    "name": "bollinger",
+    "transpile": {
+      "ok": true,
+      "ms": 2.483299999999872
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 13.914200000000164
+      },
+      "5000": {
+        "ok": true,
+        "ms": 49.11479999999938
+      },
+      "20000": {
+        "ok": true,
+        "ms": 181.60699999999997
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.09155000000018845
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.0868800000000192
+    },
+    "heapMb20k": 11.421440124511719,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "cci",
+    "transpile": {
+      "ok": true,
+      "ms": 3.9310000000004948
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 16.232699999999568
+      },
+      "5000": {
+        "ok": true,
+        "ms": 67.9335000000001
+      },
+      "20000": {
+        "ok": true,
+        "ms": 256.10220000000027
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.06870000000017171
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.08083999999998923
+    },
+    "heapMb20k": 11.995292663574219,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "chaikin-money-flow",
+    "transpile": {
+      "ok": true,
+      "ms": 3.0411999999996624
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 8.062800000000607
+      },
+      "5000": {
+        "ok": true,
+        "ms": 34.1268
+      },
+      "20000": {
+        "ok": true,
+        "ms": 151.52109999999993
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.0693699999999808
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.07945999999992637
+    },
+    "heapMb20k": 7.4170989990234375,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "donchian-channels",
+    "transpile": {
+      "ok": true,
+      "ms": 2.9890999999997803
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 14.285499999999956
+      },
+      "5000": {
+        "ok": true,
+        "ms": 39.88429999999971
+      },
+      "20000": {
+        "ok": true,
+        "ms": 176.6875
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.08560999999999694
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.0885599999997794
+    },
+    "heapMb20k": 10.26513671875,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "ema",
+    "transpile": {
+      "ok": true,
+      "ms": 2.0909999999994398
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 6.08179999999993
+      },
+      "5000": {
+        "ok": true,
+        "ms": 23.91650000000027
+      },
+      "20000": {
+        "ok": true,
+        "ms": 111.41759999999977
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.08197000000000117
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.08087999999970634
+    },
+    "heapMb20k": 3.8175888061523438,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "ichimoku-cloud",
+    "transpile": {
+      "ok": true,
+      "ms": 6.264400000000023
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 23.027100000000246
+      },
+      "5000": {
+        "ok": true,
+        "ms": 80.7521999999999
+      },
+      "20000": {
+        "ok": true,
+        "ms": 329.0491000000002
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.10281999999961045
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.11275999999998021
+    },
+    "heapMb20k": 15.845756530761719,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "keltner-channels",
+    "transpile": {
+      "ok": true,
+      "ms": 3.698699999999917
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 12.664400000000569
+      },
+      "5000": {
+        "ok": true,
+        "ms": 47.320300000000316
+      },
+      "20000": {
+        "ok": true,
+        "ms": 198.47170000000006
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.06099999999996726
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.07204000000001543
+    },
+    "heapMb20k": 10.714736938476562,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "linear-regression-bands",
+    "transpile": {
+      "ok": true,
+      "ms": 3.1309000000001106
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 14.57759999999962
+      },
+      "5000": {
+        "ok": true,
+        "ms": 54.20980000000054
+      },
+      "20000": {
+        "ok": true,
+        "ms": 210.45269999999982
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07804999999934807
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.07767999999960011
+    },
+    "heapMb20k": 11.235450744628906,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "liquidity-heatmap",
+    "transpile": {
+      "ok": true,
+      "ms": 46.227100000000064
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 1002.860200000001
+      },
+      "5000": {
+        "ok": true,
+        "ms": 1960.0118000000002
+      },
+      "20000": {
+        "ok": true,
+        "ms": 3513.7317000000003
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 1.2263099999992846
+    },
+    "append": {
+      "ok": true,
+      "ms": 2.4379600000007486
+    },
+    "heapMb20k": 207.02877807617188,
+    "warnings": 0,
+    "varKinds": ["collection", "value"],
+    "tailSafe": false,
+    "driftPlain": "Row 1: differs at point 500 of 502",
+    "driftRestored": "Row 1: differs at point 500 of 502"
+  },
+  {
+    "group": "bundled",
+    "name": "macd",
+    "transpile": {
+      "ok": true,
+      "ms": 4.047899999997753
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 14.21690000000308
+      },
+      "5000": {
+        "ok": true,
+        "ms": 55.71940000000177
+      },
+      "20000": {
+        "ok": true,
+        "ms": 240.21039999999994
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07410000000054424
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.0802400000000489
+    },
+    "heapMb20k": 12.074554443359375,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "money-flow-index",
+    "transpile": {
+      "ok": true,
+      "ms": 3.072599999999511
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 18.131900000000314
+      },
+      "5000": {
+        "ok": true,
+        "ms": 63.586999999999534
+      },
+      "20000": {
+        "ok": true,
+        "ms": 255.08599999999933
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07510999999976775
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.09942000000010012
+    },
+    "heapMb20k": 11.903846740722656,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "moving-average-ribbon",
+    "transpile": {
+      "ok": true,
+      "ms": 7.1304999999993015
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 20.578999999997905
+      },
+      "5000": {
+        "ok": true,
+        "ms": 96.70190000000002
+      },
+      "20000": {
+        "ok": true,
+        "ms": 405.48939999999857
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07792000000117696
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.10324000000036904
+    },
+    "heapMb20k": 16.625770568847656,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "obv",
+    "transpile": {
+      "ok": true,
+      "ms": 1.6982000000025437
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 6.408800000001065
+      },
+      "5000": {
+        "ok": true,
+        "ms": 25.622699999999895
+      },
+      "20000": {
+        "ok": true,
+        "ms": 97.77819999999701
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.08855000000003202
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.07674000000115484
+    },
+    "heapMb20k": 5.334297180175781,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "parabolic-sar",
+    "transpile": {
+      "ok": true,
+      "ms": 2.5380000000004657
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 6.35109999999986
+      },
+      "5000": {
+        "ok": true,
+        "ms": 26.33589999999822
+      },
+      "20000": {
+        "ok": true,
+        "ms": 104.90589999999793
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07904000000089581
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.07681999999913387
+    },
+    "heapMb20k": 4.053794860839844,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "rsi",
+    "transpile": {
+      "ok": true,
+      "ms": 3.8850000000020373
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 15.919799999999668
+      },
+      "5000": {
+        "ok": true,
+        "ms": 67.11319999999978
+      },
+      "20000": {
+        "ok": true,
+        "ms": 261.4284000000007
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.08169999999954598
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.08906000000060885
+    },
+    "heapMb20k": 12.098625183105469,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "stochastic-rsi",
+    "transpile": {
+      "ok": true,
+      "ms": 4.623700000000099
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 22.218799999998737
+      },
+      "5000": {
+        "ok": true,
+        "ms": 84.02800000000207
+      },
+      "20000": {
+        "ok": true,
+        "ms": 332.5554000000011
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.08202999999994062
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.10020000000004074
+    },
+    "heapMb20k": 15.128982543945312,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "stochastic",
+    "transpile": {
+      "ok": true,
+      "ms": 4.154999999998836
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 17.069899999998597
+      },
+      "5000": {
+        "ok": true,
+        "ms": 73.09619999999995
+      },
+      "20000": {
+        "ok": true,
+        "ms": 312.7926000000007
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07507999999979802
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.09316000000035274
+    },
+    "heapMb20k": 14.931442260742188,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "supertrend",
+    "transpile": {
+      "ok": true,
+      "ms": 6.177999999999884
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 10.605400000000373
+      },
+      "5000": {
+        "ok": true,
+        "ms": 46.02889999999752
+      },
+      "20000": {
+        "ok": true,
+        "ms": 201.71110000000044
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07779000000045926
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.09182000000000698
+    },
+    "heapMb20k": 8.292098999023438,
+    "warnings": 0,
+    "varKinds": ["value"],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "vwap",
+    "transpile": {
+      "ok": true,
+      "ms": 3.0043000000005122
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 13.068999999999505
+      },
+      "5000": {
+        "ok": true,
+        "ms": 56.47160000000076
+      },
+      "20000": {
+        "ok": true,
+        "ms": 223.05099999999948
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07097999999969033
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.0787400000001071
+    },
+    "heapMb20k": 12.167205810546875,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "williams-fractals",
+    "transpile": {
+      "ok": true,
+      "ms": 2.5996000000013737
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 10.244000000002416
+      },
+      "5000": {
+        "ok": true,
+        "ms": 41.34549999999945
+      },
+      "20000": {
+        "ok": true,
+        "ms": 141.9452999999994
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07978999999977532
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.08087999999988824
+    },
+    "heapMb20k": 4.818611145019531,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "bundled",
+    "name": "williams-r",
+    "transpile": {
+      "ok": true,
+      "ms": 3.1052999999992608
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 17.184900000000198
+      },
+      "5000": {
+        "ok": true,
+        "ms": 58.63069999999789
+      },
+      "20000": {
+        "ok": true,
+        "ms": 238.47710000000006
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.06725000000005821
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.07553999999945518
+    },
+    "heapMb20k": 10.953376770019531,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "demo",
+    "name": "Bollinger Squeeze",
+    "transpile": {
+      "ok": true,
+      "ms": 6.701999999997497
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 13.101999999998952
+      },
+      "5000": {
+        "ok": true,
+        "ms": 50.4561999999969
+      },
+      "20000": {
+        "ok": true,
+        "ms": 195.93309999999838
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.06621000000013737
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.07536000000036439
+    },
+    "heapMb20k": 13.554374694824219,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "demo",
+    "name": "EMA Cross Strategy",
+    "transpile": {
+      "ok": true,
+      "ms": 4.22439999999915
+    },
+    "declaration": "strategy",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 26.043499999999767
+      },
+      "5000": {
+        "ok": true,
+        "ms": 68.5561000000016
+      },
+      "20000": {
+        "ok": true,
+        "ms": 259.41200000000026
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.10962000000035914
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.21801999999952387
+    },
+    "heapMb20k": 7.554954528808594,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "demo",
+    "name": "EMA Cross",
+    "transpile": {
+      "ok": true,
+      "ms": 3.332699999999022
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 11.337100000000646
+      },
+      "5000": {
+        "ok": true,
+        "ms": 45.772899999999936
+      },
+      "20000": {
+        "ok": true,
+        "ms": 202.75469999999768
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.08955000000059954
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.0861399999994319
+    },
+    "heapMb20k": 7.909996032714844,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "demo",
+    "name": "Higher Timeframe Trend",
+    "transpile": {
+      "ok": true,
+      "ms": 4.455699999998615
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 10.882799999999406
+      },
+      "5000": {
+        "ok": true,
+        "ms": 47.49699999999939
+      },
+      "20000": {
+        "ok": true,
+        "ms": 185.49949999999808
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.20170000000034632
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.19331999999922117
+    },
+    "heapMb20k": 6.744056701660156,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "demo",
+    "name": "MACD Histogram",
+    "transpile": {
+      "ok": true,
+      "ms": 6.2062000000005355
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 14.6916999999994
+      },
+      "5000": {
+        "ok": true,
+        "ms": 61.90360000000146
+      },
+      "20000": {
+        "ok": true,
+        "ms": 257.96969999999783
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.0715200000013283
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.5515599999998813
+    },
+    "heapMb20k": 11.48150634765625,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "demo",
+    "name": "Pivot Levels",
+    "transpile": {
+      "ok": true,
+      "ms": 7.58889999999883
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 19.742099999999482
+      },
+      "5000": {
+        "ok": true,
+        "ms": 66.54599999999846
+      },
+      "20000": {
+        "ok": true,
+        "ms": 264.5169999999998
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.09897000000019034
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.10461999999970431
+    },
+    "heapMb20k": 2.7730712890625,
+    "warnings": 0,
+    "varKinds": ["collection"],
+    "tailSafe": false,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "demo",
+    "name": "RSI Zones",
+    "transpile": {
+      "ok": true,
+      "ms": 3.2818999999981315
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 16.215400000000955
+      },
+      "5000": {
+        "ok": true,
+        "ms": 64.77929999999833
+      },
+      "20000": {
+        "ok": true,
+        "ms": 257.70969999999943
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.06570000000065193
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.06944000000003143
+    },
+    "heapMb20k": 10.552360534667969,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "demo",
+    "name": "Stats Table",
+    "transpile": {
+      "ok": true,
+      "ms": 6.451700000001438
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 10.751299999999901
+      },
+      "5000": {
+        "ok": true,
+        "ms": 35.0199999999968
+      },
+      "20000": {
+        "ok": true,
+        "ms": 131.31040000000212
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.1314700000002631
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.09766000000090572
+    },
+    "heapMb20k": 3.4730758666992188,
+    "warnings": 0,
+    "varKinds": ["collection"],
+    "tailSafe": false,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "demo",
+    "name": "Volume Spike Alert",
+    "transpile": {
+      "ok": true,
+      "ms": 3.6018000000003667
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 6.952100000002247
+      },
+      "5000": {
+        "ok": true,
+        "ms": 30.667499999999563
+      },
+      "20000": {
+        "ok": true,
+        "ms": 124.28770000000077
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.0657600000002276
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.08069999999861466
+    },
+    "heapMb20k": 6.24285888671875,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": "Threshold: differs at point 500 of 502",
+    "driftRestored": null
+  },
+  {
+    "group": "sample",
+    "name": "rsi_sma",
+    "transpile": {
+      "ok": true,
+      "ms": 1.2039000000004307
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 4.020700000000943
+      },
+      "5000": {
+        "ok": true,
+        "ms": 18.936799999999494
+      },
+      "20000": {
+        "ok": true,
+        "ms": 75.56219999999666
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.09020999999956984
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.07882000000026892
+    },
+    "heapMb20k": 5.5567169189453125,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "sample",
+    "name": "math_utils",
+    "transpile": {
+      "ok": true,
+      "ms": 1.620200000001205
+    },
+    "declaration": null,
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 2.763600000002043
+      },
+      "5000": {
+        "ok": true,
+        "ms": 8.61330000000089
+      },
+      "20000": {
+        "ok": true,
+        "ms": 35.75800000000163
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.06598999999987427
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.06691999999966355
+    },
+    "heapMb20k": 0.7914352416992188,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "sample",
+    "name": "sma_cross",
+    "transpile": {
+      "ok": true,
+      "ms": 1.9408000000003085
+    },
+    "declaration": "strategy",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 12.276200000000244
+      },
+      "5000": {
+        "ok": true,
+        "ms": 41.265699999999924
+      },
+      "20000": {
+        "ok": true,
+        "ms": 126.29140000000189
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.09011000000027707
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.1359999999993306
+    },
+    "heapMb20k": 3.0982437133789062,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "boxes",
+    "transpile": {
+      "ok": true,
+      "ms": 4.1041000000004715
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 8.047700000002806
+      },
+      "5000": {
+        "ok": true,
+        "ms": 22.93999999999869
+      },
+      "20000": {
+        "ok": true,
+        "ms": 106.60329999999885
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.08952000000026601
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.0811600000000908
+    },
+    "heapMb20k": 2.9441757202148438,
+    "warnings": 0,
+    "varKinds": ["drawing", "value"],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "breakouts",
+    "transpile": {
+      "ok": true,
+      "ms": 6.311300000001211
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 12.99920000000202
+      },
+      "5000": {
+        "ok": true,
+        "ms": 56.18189999999959
+      },
+      "20000": {
+        "ok": true,
+        "ms": 206.66820000000007
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.08389999999963038
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.09094000000040978
+    },
+    "heapMb20k": 2.7383804321289062,
+    "warnings": 0,
+    "varKinds": ["collection", "drawing"],
+    "tailSafe": false,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "heatmap",
+    "transpile": {
+      "ok": true,
+      "ms": 4.498199999998178
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 7.591300000000047
+      },
+      "5000": {
+        "ok": true,
+        "ms": 19.793900000000576
+      },
+      "20000": {
+        "ok": true,
+        "ms": 87.66029999999955
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.22904000000016822
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.19925999999977648
+    },
+    "heapMb20k": 3.6415557861328125,
+    "warnings": 0,
+    "varKinds": ["collection"],
+    "tailSafe": false,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "labels",
+    "transpile": {
+      "ok": true,
+      "ms": 4.796200000000681
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 12.719700000001467
+      },
+      "5000": {
+        "ok": true,
+        "ms": 45.26789999999892
+      },
+      "20000": {
+        "ok": true,
+        "ms": 165.58849999999802
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07756999999983236
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.07926000000006753
+    },
+    "heapMb20k": 2.3668136596679688,
+    "warnings": 0,
+    "varKinds": ["drawing"],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "levels",
+    "transpile": {
+      "ok": true,
+      "ms": 4.038400000001275
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 55.560599999997066
+      },
+      "5000": {
+        "ok": true,
+        "ms": 247.16029999999955
+      },
+      "20000": {
+        "ok": true,
+        "ms": 954.1451000000015
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.1270299999996496
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.1573999999993248
+    },
+    "heapMb20k": 54.70885467529297,
+    "warnings": 0,
+    "varKinds": ["collection"],
+    "tailSafe": false,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "linefills",
+    "transpile": {
+      "ok": true,
+      "ms": 4.980500000001484
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 10.734400000001187
+      },
+      "5000": {
+        "ok": true,
+        "ms": 35.79910000000018
+      },
+      "20000": {
+        "ok": true,
+        "ms": 146.81940000000031
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07085999999908381
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.0771999999982654
+    },
+    "heapMb20k": 3.0859298706054688,
+    "warnings": 0,
+    "varKinds": ["drawing"],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "lines",
+    "transpile": {
+      "ok": true,
+      "ms": 3.9403000000020256
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 7.672500000000582
+      },
+      "5000": {
+        "ok": true,
+        "ms": 27.86760000000504
+      },
+      "20000": {
+        "ok": true,
+        "ms": 122.90350000000035
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07272999999840976
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.08106000000116183
+    },
+    "heapMb20k": 2.5738449096679688,
+    "warnings": 0,
+    "varKinds": ["drawing", "value"],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "logs-and-alerts",
+    "transpile": {
+      "ok": true,
+      "ms": 2.361300000004121
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 4.9689999999973224
+      },
+      "5000": {
+        "ok": true,
+        "ms": 18.07010000000446
+      },
+      "20000": {
+        "ok": true,
+        "ms": 85.40430000000197
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.09022000000040861
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.08836000000010244
+    },
+    "heapMb20k": 4.001472473144531,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "polylines",
+    "transpile": {
+      "ok": true,
+      "ms": 5.4913999999989755
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 10.767800000001444
+      },
+      "5000": {
+        "ok": true,
+        "ms": 37.15060000000085
+      },
+      "20000": {
+        "ok": true,
+        "ms": 129.8649000000005
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.07930000000123982
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.07718000000168104
+    },
+    "heapMb20k": 3.2870559692382812,
+    "warnings": 0,
+    "varKinds": ["collection", "drawing"],
+    "tailSafe": false,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "series-kinds",
+    "transpile": {
+      "ok": true,
+      "ms": 5.243999999998778
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 25.588900000002468
+      },
+      "5000": {
+        "ok": true,
+        "ms": 99.60549999999785
+      },
+      "20000": {
+        "ok": true,
+        "ms": 386.1054000000004
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.08922000000166008
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.0997399999992922
+    },
+    "heapMb20k": 29.421852111816406,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "strategy",
+    "transpile": {
+      "ok": true,
+      "ms": 3.0002000000022235
+    },
+    "declaration": "strategy",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 18.96809999999823
+      },
+      "5000": {
+        "ok": true,
+        "ms": 71.59540000000561
+      },
+      "20000": {
+        "ok": true,
+        "ms": 238.11970000000292
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.11019999999844003
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.3201400000005378
+    },
+    "heapMb20k": 6.942695617675781,
+    "warnings": 0,
+    "varKinds": [],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "table",
+    "transpile": {
+      "ok": true,
+      "ms": 5.899299999997311
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 6.621500000001106
+      },
+      "5000": {
+        "ok": true,
+        "ms": 17.827400000001944
+      },
+      "20000": {
+        "ok": true,
+        "ms": 78.83810000000085
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.09882999999827007
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.11588000000047032
+    },
+    "heapMb20k": 2.447479248046875,
+    "warnings": 0,
+    "varKinds": ["collection"],
+    "tailSafe": false,
+    "driftPlain": null,
+    "driftRestored": null
+  },
+  {
+    "group": "fixture",
+    "name": "timed",
+    "transpile": {
+      "ok": true,
+      "ms": 4.262900000001537
+    },
+    "declaration": "indicator",
+    "runs": {
+      "1000": {
+        "ok": true,
+        "ms": 12.568200000001525
+      },
+      "5000": {
+        "ok": true,
+        "ms": 32.4632999999958
+      },
+      "20000": {
+        "ok": true,
+        "ms": 125.91549999999552
+      }
+    },
+    "tick": {
+      "ok": true,
+      "ms": 0.10090999999883934
+    },
+    "append": {
+      "ok": true,
+      "ms": 0.08471999999892432
+    },
+    "heapMb20k": 3.5247421264648438,
+    "warnings": 0,
+    "varKinds": ["drawing", "value"],
+    "tailSafe": true,
+    "driftPlain": null,
+    "driftRestored": null
+  }
+]

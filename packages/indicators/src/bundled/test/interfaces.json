@@ -1,0 +1,597 @@
+{
+  "adx-dmi": {
+    "title": "ADX / DMI",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "diLength",
+        "type": "int",
+        "default": 14,
+        "title": "DI length",
+        "minval": 1
+      },
+      {
+        "id": "adxSmoothing",
+        "type": "int",
+        "default": 14,
+        "title": "ADX smoothing",
+        "minval": 1
+      },
+      {
+        "id": "threshold",
+        "type": "int",
+        "default": 25,
+        "title": "Trend threshold",
+        "minval": 1
+      }
+    ],
+    "outputs": ["hline:Threshold", "plot:+DI", "plot:-DI", "plot:ADX"]
+  },
+  "aroon": {
+    "title": "Aroon",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 25,
+        "title": "Length",
+        "minval": 1
+      }
+    ],
+    "outputs": ["hline:Lower", "hline:Upper", "plot:Aroon Down", "plot:Aroon Up"]
+  },
+  "atr": {
+    "title": "ATR",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 14,
+        "title": "Length",
+        "minval": 1
+      },
+      {
+        "id": "asPercent",
+        "type": "bool",
+        "default": false,
+        "title": "Show as percent of close"
+      }
+    ],
+    "outputs": ["plot:ATR"]
+  },
+  "awesome-oscillator": {
+    "title": "Awesome Oscillator",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "fastLength",
+        "type": "int",
+        "default": 5,
+        "title": "Fast length",
+        "minval": 1
+      },
+      {
+        "id": "slowLength",
+        "type": "int",
+        "default": 34,
+        "title": "Slow length",
+        "minval": 2
+      }
+    ],
+    "outputs": ["hline:Zero", "plot:AO"]
+  },
+  "cci": {
+    "title": "CCI",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 20,
+        "title": "Length",
+        "minval": 1
+      },
+      {
+        "id": "source",
+        "type": "source",
+        "default": "hlc3",
+        "title": "Source",
+        "options": ["open", "high", "low", "close", "hl2", "hlc3", "hlcc4", "ohlc4"]
+      }
+    ],
+    "outputs": ["fill:Range", "hline:Lower", "hline:Upper", "hline:Zero", "plot:CCI"]
+  },
+  "chaikin-money-flow": {
+    "title": "Chaikin Money Flow",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 20,
+        "title": "Length",
+        "minval": 1
+      }
+    ],
+    "outputs": ["hline:Zero", "plot:CMF"]
+  },
+  "donchian-channels": {
+    "title": "Donchian Channels",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 20,
+        "title": "Length",
+        "minval": 1
+      }
+    ],
+    "outputs": ["fill:Channel", "plot:Basis", "plot:Lower", "plot:Upper"]
+  },
+  "ichimoku-cloud": {
+    "title": "Ichimoku Cloud",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "conversionLength",
+        "type": "int",
+        "default": 9,
+        "title": "Conversion line length",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "baseLength",
+        "type": "int",
+        "default": 26,
+        "title": "Base line length",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "spanBLength",
+        "type": "int",
+        "default": 52,
+        "title": "Leading span B length",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "displacement",
+        "type": "int",
+        "default": 26,
+        "title": "Displacement",
+        "group": "Lengths",
+        "minval": 1
+      }
+    ],
+    "outputs": [
+      "fill:Cloud",
+      "plot:Base line",
+      "plot:Conversion line",
+      "plot:Leading span A",
+      "plot:Leading span B"
+    ]
+  },
+  "keltner-channels": {
+    "title": "Keltner Channels",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 20,
+        "title": "EMA length",
+        "group": "Channel",
+        "minval": 1
+      },
+      {
+        "id": "source",
+        "type": "source",
+        "default": "close",
+        "title": "Source",
+        "group": "Channel",
+        "options": ["open", "high", "low", "close", "hl2", "hlc3", "hlcc4", "ohlc4"]
+      },
+      {
+        "id": "atrLength",
+        "type": "int",
+        "default": 10,
+        "title": "ATR length",
+        "group": "Channel",
+        "minval": 1
+      },
+      {
+        "id": "mult",
+        "type": "float",
+        "default": 2,
+        "title": "Multiplier",
+        "group": "Channel",
+        "minval": 0.1,
+        "step": 0.1
+      }
+    ],
+    "outputs": ["fill:Channel", "plot:Basis", "plot:Lower", "plot:Upper"]
+  },
+  "linear-regression-bands": {
+    "title": "Linear Regression Bands",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 100,
+        "title": "Length",
+        "minval": 2
+      },
+      {
+        "id": "source",
+        "type": "source",
+        "default": "close",
+        "title": "Source",
+        "options": ["open", "high", "low", "close", "hl2", "hlc3", "hlcc4", "ohlc4"]
+      },
+      {
+        "id": "mult",
+        "type": "float",
+        "default": 2,
+        "title": "Deviation multiplier",
+        "minval": 0.1,
+        "step": 0.1
+      }
+    ],
+    "outputs": ["fill:Bands", "plot:Lower", "plot:Regression", "plot:Upper"]
+  },
+  "macd": {
+    "title": "MACD",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "fastLength",
+        "type": "int",
+        "default": 12,
+        "title": "Fast length",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "slowLength",
+        "type": "int",
+        "default": 26,
+        "title": "Slow length",
+        "group": "Lengths",
+        "minval": 2
+      },
+      {
+        "id": "signalLength",
+        "type": "int",
+        "default": 9,
+        "title": "Signal length",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "source",
+        "type": "source",
+        "default": "close",
+        "title": "Source",
+        "group": "Lengths",
+        "options": ["open", "high", "low", "close", "hl2", "hlc3", "hlcc4", "ohlc4"]
+      }
+    ],
+    "outputs": ["hline:Zero", "plot:Histogram", "plot:MACD", "plot:Signal"]
+  },
+  "money-flow-index": {
+    "title": "Money Flow Index",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 14,
+        "title": "Length",
+        "minval": 1
+      },
+      {
+        "id": "upperLevel",
+        "type": "int",
+        "default": 80,
+        "title": "Overbought",
+        "minval": 50,
+        "maxval": 100
+      },
+      {
+        "id": "lowerLevel",
+        "type": "int",
+        "default": 20,
+        "title": "Oversold",
+        "minval": 0,
+        "maxval": 50
+      }
+    ],
+    "outputs": ["fill:Range", "hline:Midline", "hline:Overbought", "hline:Oversold", "plot:MFI"]
+  },
+  "moving-average-ribbon": {
+    "title": "Moving Average Ribbon",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "kind",
+        "type": "string",
+        "default": "EMA",
+        "title": "Type",
+        "options": ["SMA", "EMA", "WMA", "HMA"]
+      },
+      {
+        "id": "source",
+        "type": "source",
+        "default": "close",
+        "title": "Source",
+        "options": ["open", "high", "low", "close", "hl2", "hlc3", "hlcc4", "ohlc4"]
+      },
+      {
+        "id": "first",
+        "type": "int",
+        "default": 20,
+        "title": "First length",
+        "minval": 2
+      },
+      {
+        "id": "step",
+        "type": "int",
+        "default": 10,
+        "title": "Step",
+        "minval": 1
+      }
+    ],
+    "outputs": [
+      "plot:Average 1",
+      "plot:Average 2",
+      "plot:Average 3",
+      "plot:Average 4",
+      "plot:Average 5",
+      "plot:Average 6"
+    ]
+  },
+  "obv": {
+    "title": "OBV",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "signalLength",
+        "type": "int",
+        "default": 21,
+        "title": "Signal length",
+        "minval": 1
+      }
+    ],
+    "outputs": ["plot:OBV", "plot:Signal"]
+  },
+  "parabolic-sar": {
+    "title": "Parabolic SAR",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "start",
+        "type": "float",
+        "default": 0.02,
+        "title": "Start",
+        "minval": 0.001,
+        "step": 0.001
+      },
+      {
+        "id": "increment",
+        "type": "float",
+        "default": 0.02,
+        "title": "Increment",
+        "minval": 0.001,
+        "step": 0.001
+      },
+      {
+        "id": "maximum",
+        "type": "float",
+        "default": 0.2,
+        "title": "Maximum",
+        "minval": 0.01,
+        "step": 0.01
+      }
+    ],
+    "outputs": ["plot:SAR"]
+  },
+  "stochastic": {
+    "title": "Stochastic",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "kLength",
+        "type": "int",
+        "default": 14,
+        "title": "%K length",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "kSmoothing",
+        "type": "int",
+        "default": 3,
+        "title": "%K smoothing",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "dLength",
+        "type": "int",
+        "default": 3,
+        "title": "%D length",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "upperLevel",
+        "type": "int",
+        "default": 80,
+        "title": "Overbought",
+        "group": "Levels",
+        "minval": 50,
+        "maxval": 100
+      },
+      {
+        "id": "lowerLevel",
+        "type": "int",
+        "default": 20,
+        "title": "Oversold",
+        "group": "Levels",
+        "minval": 0,
+        "maxval": 50
+      }
+    ],
+    "outputs": [
+      "fill:Range",
+      "hline:Midline",
+      "hline:Overbought",
+      "hline:Oversold",
+      "plot:%D",
+      "plot:%K"
+    ]
+  },
+  "stochastic-rsi": {
+    "title": "Stochastic RSI",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "rsiLength",
+        "type": "int",
+        "default": 14,
+        "title": "RSI length",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "stochLength",
+        "type": "int",
+        "default": 14,
+        "title": "Stochastic length",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "kSmoothing",
+        "type": "int",
+        "default": 3,
+        "title": "%K smoothing",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "dLength",
+        "type": "int",
+        "default": 3,
+        "title": "%D length",
+        "group": "Lengths",
+        "minval": 1
+      },
+      {
+        "id": "source",
+        "type": "source",
+        "default": "close",
+        "title": "Source",
+        "group": "Lengths",
+        "options": ["open", "high", "low", "close", "hl2", "hlc3", "hlcc4", "ohlc4"]
+      }
+    ],
+    "outputs": [
+      "fill:Range",
+      "hline:Midline",
+      "hline:Overbought",
+      "hline:Oversold",
+      "plot:%D",
+      "plot:%K"
+    ]
+  },
+  "vwap": {
+    "title": "VWAP",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "source",
+        "type": "source",
+        "default": "hlc3",
+        "title": "Source",
+        "options": ["open", "high", "low", "close", "hl2", "hlc3", "hlcc4", "ohlc4"]
+      },
+      {
+        "id": "mult",
+        "type": "float",
+        "default": 1,
+        "title": "Band multiplier",
+        "minval": 0.1,
+        "step": 0.1
+      },
+      {
+        "id": "anchor",
+        "type": "string",
+        "default": "Session",
+        "title": "Anchor",
+        "options": ["Session", "Week", "Month", "Quarter", "Year", "Date"]
+      },
+      {
+        "id": "anchorTime",
+        "type": "time",
+        "default": 0,
+        "title": "Anchor date"
+      }
+    ],
+    "outputs": ["fill:Bands", "plot:Lower band", "plot:Upper band", "plot:VWAP"]
+  },
+  "williams-fractals": {
+    "title": "Williams Fractals",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "periods",
+        "type": "int",
+        "default": 2,
+        "title": "Bars on each side",
+        "minval": 1
+      }
+    ],
+    "outputs": ["marker:Down fractal", "marker:Up fractal"]
+  },
+  "williams-r": {
+    "title": "Williams %R",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 14,
+        "title": "Length",
+        "minval": 1
+      }
+    ],
+    "outputs": ["fill:Range", "hline:Midline", "hline:Overbought", "hline:Oversold", "plot:%R"]
+  }
+}

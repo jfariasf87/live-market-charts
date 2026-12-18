@@ -1,0 +1,31 @@
+{
+  "cwd": "apps/server",
+  "filters": ["src/market/stream/stream.test.ts"],
+  "mutations": [
+    [
+      "topics-reopen-an-open-socket",
+      "src/market/stream/pool.ts",
+      "if (nextUrl === slot.session.url && canRemoveIncrementally) {",
+      "if (nextUrl !== slot.session.url && canRemoveIncrementally) {"
+    ],
+    [
+      "paced-frames-send-too-early",
+      "src/market/stream/socket.ts",
+      "this.#nextFrameAt = this.#clock.now() + this.#minFrameIntervalMs;\n      socket.send(frame);",
+      "this.#nextFrameAt = this.#clock.now();\n      socket.send(frame);"
+    ],
+    [
+      "removed-topics-still-deliver",
+      "src/market/stream/pool.ts",
+      "if (topic !== undefined && !slot.topics.has(this.#keyOf(topic))) continue;",
+      ""
+    ],
+    [
+      "ping-not-paced",
+      "src/market/stream/socket.ts",
+      "if (this.#minFrameIntervalMs > 0 && waitMs > 0) {",
+      "if (false) {"
+    ],
+    ["reconnect-keeps-pace-clock", "src/market/stream/socket.ts", "this.#nextFrameAt = 0;", ""]
+  ]
+}

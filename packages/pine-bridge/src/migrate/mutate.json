@@ -1,0 +1,151 @@
+{
+  "cwd": "packages/pine-bridge",
+  "test": "pnpm exec vitest run src/migrate",
+  "mutations": [
+    [
+      "sites: open order",
+      "src/migrate/sites.ts",
+      "calls.sort((a, b) => a.close - b.close);",
+      "calls.sort((a, b) => a.calleeEndOffset - b.calleeEndOffset);"
+    ],
+    [
+      "sites: from zero",
+      "src/migrate/sites.ts",
+      "siteByCalleeEnd.set(call.calleeEndOffset, index + 1);",
+      "siteByCalleeEnd.set(call.calleeEndOffset, index);"
+    ],
+    [
+      "sites: no na",
+      "src/migrate/sites.ts",
+      "(token.kind === 'identifier' || token.kind === 'type_keyword' || token.kind === 'na')",
+      "(token.kind === 'identifier' || token.kind === 'type_keyword')"
+    ],
+    [
+      "sites: no casts",
+      "src/migrate/sites.ts",
+      "(token.kind === 'identifier' || token.kind === 'type_keyword' || token.kind === 'na')",
+      "(token.kind === 'identifier' || token.kind === 'na')"
+    ],
+    [
+      "sites: no generics",
+      "src/migrate/sites.ts",
+      "  if (tokens[before]?.kind !== 'greater') return null;\n",
+      "  return null;\n"
+    ],
+    [
+      "sites: any generic",
+      "src/migrate/sites.ts",
+      "return GENERIC_CONSTRUCTORS.has(dottedName(tokens, nameStart(tokens, last), last)) ? last : null;",
+      "return last;"
+    ],
+    [
+      "sites: definitions count",
+      "src/migrate/sites.ts",
+      "if (close === null || definesFunction(tokens, last, close)) continue;",
+      "if (close === null) continue;"
+    ],
+    [
+      "sites: every => defines",
+      "src/migrate/sites.ts",
+      "  const start = nameStart(tokens, last);\n  if (start !== last) return false;\n",
+      "  const start = nameStart(tokens, last);\n"
+    ],
+    [
+      "sites: method not a definition",
+      "src/migrate/sites.ts",
+      "/^(?:method|export)$/",
+      "/^(?:export)$/"
+    ],
+    [
+      "sites: dotted names",
+      "src/migrate/sites.ts",
+      "while (tokens[start - 1]?.kind === 'dot' && isName(tokens[start - 2])) start -= 2;",
+      "void tokens;"
+    ],
+    [
+      "sha: no padding byte",
+      "src/migrate/sha256.ts",
+      "  bytes.push(0x80);\n",
+      "  bytes.push(0x00);\n"
+    ],
+    [
+      "sha: two-byte utf8",
+      "src/migrate/sha256.ts",
+      "else if (code < 0x800) bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));",
+      "else if (code < 0x800) bytes.push(code & 0xff);"
+    ],
+    [
+      "sha: no surrogate pairs",
+      "src/migrate/sha256.ts",
+      "      if (low >= 0xdc00 && low <= 0xdfff) {",
+      "      if (false) {"
+    ],
+    [
+      "sha: lone low kept",
+      "src/migrate/sha256.ts",
+      "    } else if (code >= 0xdc00 && code <= 0xdfff) {\n      code = 0xfffd;\n    }",
+      "    }"
+    ],
+    [
+      "sha: s0 shift",
+      "src/migrate/sha256.ts",
+      "const s0 = rotr(w15, 7) ^ rotr(w15, 18) ^ (w15 >>> 3);",
+      "const s0 = rotr(w15, 7) ^ rotr(w15, 18) ^ (w15 >>> 4);"
+    ],
+    [
+      "migrate: crlf kept",
+      "src/migrate/migrate.ts",
+      "sha256Hex(source.replace(/\\r\\n?/g, '\\n'))",
+      "sha256Hex(source)"
+    ],
+    [
+      "migrate: marked migrated",
+      "src/migrate/migrate.ts",
+      "      if (instance.engine === PINE_ENGINE) return instance;\n",
+      ""
+    ],
+    ["migrate: no mark", "src/migrate/migrate.ts", "        engine: PINE_ENGINE,\n", ""],
+    [
+      "migrate: keys kept",
+      "src/migrate/migrate.ts",
+      "        styleOverrides: renumber(instance.styleOverrides, ids),\n",
+      "        styleOverrides: instance.styleOverrides,\n"
+    ],
+    [
+      "migrate: unknown keys kept",
+      "src/migrate/migrate.ts",
+      "if (match !== null && id !== undefined) next[`${match[1]}.${id}.${match[3]}`] = value;",
+      "if (match !== null && id !== undefined) next[`${match[1]}.${id}.${match[3]}`] = value;\n    else next[key] = value;"
+    ],
+    [
+      "migrate: table ids ignored",
+      "src/migrate/migrate.ts",
+      "const ids = original?.ids ?? renumbering(instance.source);",
+      "const ids = renumbering(instance.source);"
+    ],
+    [
+      "migrate: source kept",
+      "src/migrate/migrate.ts",
+      "        source: original?.source ?? instance.source,\n",
+      "        source: instance.source,\n"
+    ],
+    [
+      "migrate: demos ignored",
+      "src/migrate/migrate.ts",
+      "        : originals.demos.find((demo) => demo.name === original.name)?.source;",
+      "        : undefined;"
+    ],
+    [
+      "migrate: missing original",
+      "src/migrate/migrate.ts",
+      "    if (replacement === undefined) return null;\n",
+      "    if (replacement === undefined) return { source, ids: new Map(script.ids) };\n"
+    ],
+    [
+      "migrate: reversed renumbering",
+      "src/migrate/migrate.ts",
+      "for (const [ours, degenview] of degenviewOutputIds(source)) ids.set(degenview, ours);",
+      "for (const [ours, degenview] of degenviewOutputIds(source)) ids.set(ours, degenview);"
+    ]
+  ]
+}

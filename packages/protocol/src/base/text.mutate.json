@@ -1,0 +1,81 @@
+{
+  "cwd": "packages/protocol",
+  "filters": ["src/base/text.test.ts"],
+  "mutations": [
+    [
+      "controls pass on one line",
+      "src/base/text.ts",
+      "export const HIDDEN_CONTROL = /[\\p{Cc}\\u{2028}",
+      "export const HIDDEN_CONTROL = /[\\u{2028}"
+    ],
+    [
+      "the line separator passes",
+      "src/base/text.ts",
+      "/[\\p{Cc}\\u{2028}\\u{2029}",
+      "/[\\p{Cc}\\u{2029}"
+    ],
+    [
+      "the right-to-left override passes on one line",
+      "src/base/text.ts",
+      "/[\\p{Cc}\\u{2028}\\u{2029}\\u{202A}-\\u{202E}",
+      "/[\\p{Cc}\\u{2028}\\u{2029}\\u{202A}-\\u{202D}"
+    ],
+    [
+      "isolates pass on one line",
+      "src/base/text.ts",
+      "\\u{202A}-\\u{202E}\\u{2066}-\\u{2069}]/u;\n\n/** `HIDDEN_CONTROL` less",
+      "\\u{202A}-\\u{202E}]/u;\n\n/** `HIDDEN_CONTROL` less"
+    ],
+    [
+      "carriage returns pass in lines",
+      "src/base/text.ts",
+      "/[^\\P{Cc}\\t\\n]|",
+      "/[^\\P{Cc}\\t\\n\\r]|"
+    ],
+    ["controls pass in lines", "src/base/text.ts", "/[^\\P{Cc}\\t\\n]|[", "/["],
+    [
+      "overrides pass in lines",
+      "src/base/text.ts",
+      "|[\\u{2028}\\u{2029}\\u{202A}-\\u{202E}\\u{2066}-\\u{2069}]/u;",
+      "|[\\u{2028}\\u{2029}\\u{2066}-\\u{2069}]/u;"
+    ],
+    [
+      "lines are read as one line",
+      "src/base/text.ts",
+      "return (lines ? HIDDEN_CONTROL_IN_LINES : HIDDEN_CONTROL).test(text);",
+      "return HIDDEN_CONTROL.test(text);"
+    ],
+    [
+      "one line is read as lines",
+      "src/base/text.ts",
+      "return (lines ? HIDDEN_CONTROL_IN_LINES : HIDDEN_CONTROL).test(text);",
+      "return HIDDEN_CONTROL_IN_LINES.test(text);"
+    ],
+    [
+      "a symbol may hold a space",
+      "src/base/text.ts",
+      "const NOT_IN_SYMBOL = /[\\s\\p{Cc}",
+      "const NOT_IN_SYMBOL = /[\\p{Cc}"
+    ],
+    [
+      "a symbol may hold a format character",
+      "src/base/text.ts",
+      "\\p{Cc}\\p{Cf}\\p{Co}",
+      "\\p{Cc}\\p{Co}"
+    ],
+    [
+      "a symbol may hold a private-use code point",
+      "src/base/text.ts",
+      "\\p{Cf}\\p{Co}\\p{Cs}",
+      "\\p{Cf}\\p{Cs}"
+    ],
+    ["a symbol may hold a lone surrogate", "src/base/text.ts", "\\p{Co}\\p{Cs}]/u;", "\\p{Co}]/u;"],
+    ["a symbol may hold a control", "src/base/text.ts", "/[\\s\\p{Cc}\\p{Cf}", "/[\\s\\p{Cf}"],
+    [
+      "every symbol is plain",
+      "src/base/text.ts",
+      "return !NOT_IN_SYMBOL.test(symbol);",
+      "return true;"
+    ]
+  ]
+}

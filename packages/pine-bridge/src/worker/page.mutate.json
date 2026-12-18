@@ -1,0 +1,30 @@
+{
+  "cwd": "packages/pine-bridge",
+  "test": "pnpm exec vitest run src/worker/page.test.ts",
+  "mutations": [
+    [
+      "the wire's barrel brings the worker loop",
+      "src/worker/index.ts",
+      "export {\n  type ClientToWorkerMessage,",
+      "export { attachPineWorker } from './handler.ts';\nexport {\n  type ClientToWorkerMessage,"
+    ],
+    [
+      "the client loads the worker loop",
+      "src/client/index.ts",
+      "import { EngineFaultError } from '../pinets/faults.ts';",
+      "import { EngineFaultError } from '../pinets/faults.ts';\nimport '../worker/handler.ts';"
+    ],
+    [
+      "the data source loads the engine",
+      "src/data/index.ts",
+      "export {\n  createLibrarySource,",
+      "import '../pinets/engine.ts';\nexport {\n  createLibrarySource,"
+    ],
+    [
+      "the host leaves the engine out",
+      "src/host/index.ts",
+      "} from '../worker/handler.ts';",
+      "} from '../worker/transfer.ts';"
+    ]
+  ]
+}

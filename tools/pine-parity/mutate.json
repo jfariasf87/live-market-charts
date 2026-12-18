@@ -1,0 +1,426 @@
+{
+  "cwd": "tools",
+  "test": "pnpm exec vitest run pine-parity/compare.test.ts pine-parity/report.test.ts pine-parity/run.test.ts",
+  "mutations": [
+    [
+      "tolerance: min for max",
+      "pine-parity/compare.ts",
+      "return Math.max(TOLERANCE.relative * Math.abs(b), TOLERANCE.absolute);",
+      "return Math.min(TOLERANCE.relative * Math.abs(b), TOLERANCE.absolute);"
+    ],
+    [
+      "tolerance: strict",
+      "pine-parity/compare.ts",
+      "return Math.abs(a - b) <= toleranceOf(b);",
+      "return Math.abs(a - b) < toleranceOf(b);"
+    ],
+    [
+      "tolerance: relative to a",
+      "pine-parity/compare.ts",
+      "return Math.abs(a - b) <= toleranceOf(b);",
+      "return Math.abs(a - b) <= toleranceOf(a);"
+    ],
+    ["tolerance: relative 1e-8", "pine-parity/compare.ts", "relative: 1e-9", "relative: 1e-8"],
+    [
+      "tolerance: na agrees with a number",
+      "pine-parity/compare.ts",
+      "return Number.isNaN(a) && Number.isNaN(b);",
+      "return Number.isNaN(a) || Number.isNaN(b);"
+    ],
+    [
+      "series: colours within the tolerance",
+      "pine-parity/compare.ts",
+      "channels[channel] === 'number' && !isColorName(channel)",
+      "channels[channel] === 'number'"
+    ],
+    [
+      "series: matched by id",
+      "pine-parity/compare.ts",
+      "keyed.push({ key: { kind, title: item.title, ordinal }, item });",
+      "keyed.push({ key: { kind, title: item.title, ordinal: item.id }, item });"
+    ],
+    [
+      "series: key without title",
+      "pine-parity/compare.ts",
+      "return JSON.stringify([key.kind, key.title, key.ordinal]);",
+      "return JSON.stringify([key.kind, key.ordinal]);"
+    ],
+    [
+      "series: ordinal over the kind",
+      "pine-parity/compare.ts",
+      "const ordinal = seen.get(item.title) ?? 0;",
+      "const ordinal = [...seen.values()].reduce((s, n) => s + n, 0);"
+    ],
+    [
+      "series: missing side swapped",
+      "pine-parity/compare.ts",
+      "missingOn: 'b',",
+      "missingOn: 'a',"
+    ],
+    ["series: no bars finding", "pine-parity/compare.ts", "if (barsA !== barsB) {", "if (false) {"],
+    [
+      "series: first bar outside is the worst",
+      "pine-parity/compare.ts",
+      "if (worst === null || over > worstExcess) {",
+      "if (worst === null) {"
+    ],
+    [
+      "series: worst by raw gap",
+      "pine-parity/compare.ts",
+      "return Math.abs(a - b) / toleranceOf(b);\n}",
+      "return Math.abs(a - b);\n}"
+    ],
+    [
+      "series: outside not counted",
+      "pine-parity/compare.ts",
+      "    outside += 1;\n    const over = excess(x, y);",
+      "    const over = excess(x, y);"
+    ],
+    [
+      "series: rel against b of 0",
+      "pine-parity/compare.ts",
+      "!Number.isNaN(y) && y !== 0) {",
+      "!Number.isNaN(y)) {"
+    ],
+    [
+      "series: histBase exact",
+      "pine-parity/compare.ts",
+      "new Set(['histBase'])",
+      "new Set<string>([])"
+    ],
+    [
+      "series: fill by plot id",
+      "pine-parity/compare.ts",
+      "? (plots.get(value as number) ?? null)",
+      "? value"
+    ],
+    [
+      "series: fields not compared",
+      "pine-parity/compare.ts",
+      "    if (field !== null) {\n      findings.push({\n        area: 'series',",
+      "    if (false) {\n      findings.push({\n        area: 'series',"
+    ],
+    [
+      "drawings: ids compared",
+      "pine-parity/compare.ts",
+      "const { id: _id, ...rest } = item;",
+      "const rest = { ...item };"
+    ],
+    [
+      "drawings: linefill by line id",
+      "pine-parity/compare.ts",
+      "if (kind !== 'linefill') return rest;",
+      "return rest;"
+    ],
+    [
+      "drawings: line y1 exact",
+      "pine-parity/compare.ts",
+      "line: ['x1', 'y1', 'x2', 'y2'],",
+      "line: ['x1', 'x2', 'y2'],"
+    ],
+    [
+      "drawings: table width tolerant",
+      "pine-parity/compare.ts",
+      "  table: [],\n",
+      "  table: ['width'],\n"
+    ],
+    [
+      "drawings: pairs not counted",
+      "pine-parity/compare.ts",
+      "else group.pairs += 1;",
+      "else group.pairs = 1;"
+    ],
+    [
+      "drawings: list length ignored",
+      "pine-parity/compare.ts",
+      "return a.length === b.length ? null : { path: `${path}.length`, a: a.length, b: b.length };",
+      "return null;"
+    ],
+    [
+      "drawings: count not compared",
+      "pine-parity/compare.ts",
+      "    if (left.length !== right.length) {",
+      "    if (false) {"
+    ],
+    [
+      "drawings: time anchor from A only",
+      "pine-parity/compare.ts",
+      "const anchored = x.timeAnchored === true || y.timeAnchored === true;",
+      "const anchored = x.timeAnchored === true;"
+    ],
+    [
+      "alerts: isConfirmed ignored",
+      "pine-parity/compare.ts",
+      "export const ALERT_FIELDS = ['bar', 'message', 'frequency', 'isConfirmed'] as const;",
+      "export const ALERT_FIELDS = ['bar', 'message', 'frequency'] as const;"
+    ],
+    [
+      "alerts: count ignored",
+      "pine-parity/compare.ts",
+      "findings.push({ area: 'alert', problem: 'count', a: a.length, b: b.length, ...seenAt(step) });",
+      ""
+    ],
+    [
+      "strategy: exit price ignored",
+      "pine-parity/compare.ts",
+      "export const TRADE_FIELDS = ['entryBar', 'exitBar', 'entryPrice', 'exitPrice', 'profit'] as const;",
+      "export const TRADE_FIELDS = ['entryBar', 'exitBar', 'entryPrice', 'profit'] as const;"
+    ],
+    [
+      "strategy: open price ignored",
+      "pine-parity/compare.ts",
+      "export const OPEN_TRADE_FIELDS = ['entryBar', 'entryPrice'] as const;",
+      "export const OPEN_TRADE_FIELDS = ['entryBar'] as const;"
+    ],
+    [
+      "strategy: one report missing ignored",
+      "pine-parity/compare.ts",
+      "if (a.strategy === b.strategy) return [];",
+      "return [];"
+    ],
+    [
+      "strategy: open trades skipped",
+      "pine-parity/compare.ts",
+      "    ...compareTrades(\n      'openTrades',",
+      "    ...[]||compareTrades(\n      'openTrades',"
+    ],
+    [
+      "compile: codes in order",
+      "pine-parity/compare.ts",
+      "[...codes].sort().join(' ')",
+      "[...codes].join(' ')"
+    ],
+    [
+      "compile: threw like an error",
+      "pine-parity/compare.ts",
+      "if (okA !== okB || (a.kind === 'compiled') !== (b.kind === 'compiled')) {",
+      "if (okA !== okB) {"
+    ],
+    [
+      "outcome: stop point ignored",
+      "pine-parity/compare.ts",
+      " || stopOf(a.outcome) !== stopOf(b.outcome)",
+      ""
+    ],
+    [
+      "run: error codes compared",
+      "pine-parity/compare.ts",
+      "if ((a.error === null) !== (b.error === null)) {",
+      "if (a.error?.code !== b.error?.code) {"
+    ],
+    [
+      "run: failure codes ignored",
+      "pine-parity/compare.ts",
+      "b.kind === 'failed' && a.code === b.code;",
+      "b.kind === 'failed';"
+    ],
+    [
+      "run: rebuilt ignored",
+      "pine-parity/compare.ts",
+      "if (a.rebuilt !== b.rebuilt) {",
+      "if (false) {"
+    ],
+    ["run: sync ignored", "pine-parity/compare.ts", "if (a.inSync !== b.inSync) {", "if (false) {"],
+    [
+      "run: failed step output compared",
+      "pine-parity/compare.ts",
+      "    if (x.result.kind !== 'output' || y.result.kind !== 'output') continue;\n",
+      ""
+    ],
+    [
+      "run: output on one side ignored",
+      "pine-parity/compare.ts",
+      "} else if ((x.output === null) !== (y.output === null)) {",
+      "} else if (false) {"
+    ],
+    [
+      "fold: first step kept",
+      "pine-parity/compare.ts",
+      "if (magnitude(finding) > magnitude(entry.worst)) entry.worst = finding;",
+      ""
+    ],
+    [
+      "fold: last step kept",
+      "pine-parity/compare.ts",
+      "if (magnitude(finding) > magnitude(entry.worst)) entry.worst = finding;",
+      "entry.worst = finding;"
+    ],
+    [
+      "fold: steps not gathered",
+      "pine-parity/compare.ts",
+      "if (!entry.steps.includes(finding.step)) entry.steps.push(finding.step);",
+      ""
+    ],
+    [
+      "fold: colours by gap",
+      "pine-parity/compare.ts",
+      "    if (finding.compared === 'exact') return finding.outside;\n",
+      ""
+    ],
+    [
+      "fold: na not worst",
+      "pine-parity/compare.ts",
+      "    if (worst.abs === null) return Number.POSITIVE_INFINITY;\n",
+      "    if (worst.abs === null) return 0;\n"
+    ],
+    [
+      "fold: count gap ignored",
+      "pine-parity/compare.ts",
+      "    return Math.abs(finding.a - finding.b);",
+      "    return 0;"
+    ],
+    [
+      "fold: alerts of steps merged by count",
+      "pine-parity/compare.ts",
+      "return `alert|${finding.problem}|${finding.problem === 'field' ? finding.field : ''}`;",
+      "return 'alert';"
+    ],
+    [
+      "fold: drawing kinds merged",
+      "pine-parity/compare.ts",
+      "return `drawing|${finding.kind}|",
+      "return `drawing|"
+    ],
+    [
+      "fold: strategy lists merged",
+      "pine-parity/compare.ts",
+      "${finding.problem === 'report' ? '' : finding.list}",
+      ""
+    ],
+    [
+      "fold: series outputs merged",
+      "pine-parity/compare.ts",
+      "return `series|${keyString(finding.output)}|",
+      "return `series|"
+    ],
+    [
+      "summary: same counts everything",
+      "pine-parity/compare.ts",
+      "same: keys.size - withFindings.size",
+      "same: keys.size"
+    ],
+    [
+      "colour names: any colour word",
+      "pine-parity/compare.ts",
+      "return /colors?$/i.test(name);",
+      "return /color/i.test(name);"
+    ],
+    [
+      "tags: a named pair changed",
+      "pine-parity/report.ts",
+      "[0x000000, 0x363a45],",
+      "[0x000000, 0x363a46],"
+    ],
+    ["tags: named pairs one way", "pine-parity/report.ts", " || (a === y && b === x)", ""],
+    [
+      "tags: default colour on any series",
+      "pine-parity/report.ts",
+      "if (colors === null || finding.area !== 'series' || finding.output.kind !== 'plot') {",
+      "if (colors === null || finding.area !== 'series') {"
+    ],
+    [
+      "tags: alpha off by 3",
+      "pine-parity/report.ts",
+      "Math.abs(alpha(a) - alpha(b)) <= 2",
+      "Math.abs(alpha(a) - alpha(b)) <= 3"
+    ],
+    [
+      "tags: alpha with another colour",
+      "pine-parity/report.ts",
+      "return rgb(a) === rgb(b) &&",
+      "return true &&"
+    ],
+    [
+      "tags: precision 1e-5",
+      "pine-parity/report.ts",
+      "const PRECISION_GAP = 1e-6;",
+      "const PRECISION_GAP = 1e-5;"
+    ],
+    [
+      "tags: precision without floor",
+      "pine-parity/report.ts",
+      "PRECISION_GAP * Math.max(1, Math.abs(b))",
+      "PRECISION_GAP * Math.abs(b)"
+    ],
+    [
+      "tags: precision on colours",
+      "pine-parity/report.ts",
+      "typeof b === 'number' && !isColorName(finding.field)",
+      "typeof b === 'number'"
+    ],
+    [
+      "tags: compile errors for v5",
+      "pine-parity/report.ts",
+      "      !codesOf(a.compile).includes('PINE0002') &&\n",
+      ""
+    ],
+    [
+      "tags: unknown builtins on A only",
+      "pine-parity/report.ts",
+      " || (compiledOk(b.compile) && ranWithError(b))",
+      ""
+    ],
+    [
+      "tags: live means any",
+      "pine-parity/report.ts",
+      "finding.steps.length > 0 && !finding.steps.includes('history');",
+      "finding.steps.length > 0;"
+    ],
+    ["tags: show_last ignored", "pine-parity/report.ts", "/\\bshow_last\\b/.test(source)", "true"],
+    [
+      "tags: box text size any",
+      "pine-parity/report.ts",
+      "[finding.a, finding.b].includes('auto'),",
+      "true,"
+    ],
+    [
+      "tags: time anchor ignored",
+      "pine-parity/report.ts",
+      "finding.area === 'drawing' && finding.problem === 'field' && finding.timeAnchored,",
+      "finding.area === 'drawing' && finding.problem === 'field',"
+    ],
+    [
+      "report: outcome not ranked first",
+      "pine-parity/report.ts",
+      "return [broken ? 1 : 0, unexplained, script.findings.length];",
+      "return [0, unexplained, script.findings.length];"
+    ],
+    [
+      "report: best first",
+      "pine-parity/report.ts",
+      "const order = (q[index] ?? 0) - (p[index] ?? 0);",
+      "const order = (p[index] ?? 0) - (q[index] ?? 0);"
+    ],
+    [
+      "report: same scripts get sections",
+      "pine-parity/report.ts",
+      "    .filter((script) => script.findings.length > 0)\n    .sort(",
+      "    .sort("
+    ],
+    [
+      "report: unexplained not counted",
+      "pine-parity/report.ts",
+      "unexplained: differing.filter(hasUnexplained).length,",
+      "unexplained: 0,"
+    ],
+    ["report: pipes not escaped", "pine-parity/report.ts", ".replaceAll('|', '\\\\|')", ""],
+    [
+      "report: trades never counted",
+      "pine-parity/report.ts",
+      "trades: strategy ? (last?.strategy?.trades.length ?? 0) : null,",
+      "trades: null,"
+    ],
+    [
+      "report: worst gap never shown",
+      "pine-parity/report.ts",
+      "worstRel === null || worstRel === 0 ? ''",
+      "true ? ''"
+    ],
+    [
+      "report: colours in decimal",
+      "pine-parity/report.ts",
+      "return isColorName(name) && Number.isInteger(value) ? hex(value) : String(value);",
+      "return String(value);"
+    ]
+  ]
+}

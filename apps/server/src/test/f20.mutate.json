@@ -1,0 +1,78 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/portfolio/service.test.ts",
+  "mutations": [
+    [
+      "one-day-labelled-dollars",
+      "src/portfolio/service.ts",
+      "            baseCurrency: each.baseCurrency,\n            points: await keeper.intraday(each, read.value),",
+      "            baseCurrency: 'usd',\n            points: await keeper.intraday(each, read.value),"
+    ],
+    [
+      "one-day-closes-not-converted",
+      "src/portfolio/history.ts",
+      "        rates.rate(asset.quoteCurrency, portfolio.baseCurrency, at);",
+      "        1;"
+    ],
+    [
+      "one-day-at-the-current-rate",
+      "src/portfolio/history.ts",
+      "        rates.rate(asset.quoteCurrency, portfolio.baseCurrency, at);",
+      "        rates.rate(asset.quoteCurrency, portfolio.baseCurrency);"
+    ],
+    [
+      "daily-costed-as-stored",
+      "src/portfolio/history.ts",
+      "const built = buildSnapshots(portfolio.id, ledger, assets,",
+      "const built = buildSnapshots(portfolio.id, transactions, assets,"
+    ],
+    [
+      "daily-built-without-rates",
+      "src/portfolio/history.ts",
+      "    const ledger = inOwnCurrency(transactions, portfolio);\n    if (ledger === undefined) {",
+      "    const ledger = inOwnCurrency(transactions, portfolio) ?? [...transactions];\n    if (ledger.length < 0) {"
+    ],
+    [
+      "one-day-costed-as-stored",
+      "src/portfolio/history.ts",
+      "return intradaySnapshots(ledger, portfolio.id,",
+      "return intradaySnapshots(transactions, portfolio.id,"
+    ],
+    [
+      "one-day-built-without-rates",
+      "src/portfolio/history.ts",
+      "      if (ledger === undefined) return [];",
+      "      if (ledger === undefined) return intradaySnapshots(transactions, portfolio.id, new Map(), () => 1, now).map(toProtocolValuationSnapshot);"
+    ],
+    [
+      "rates-from-the-lookback-only",
+      "src/portfolio/history.ts",
+      "const earliest = Math.min(first, ...foreign.map((transaction) => transaction.time));",
+      "const earliest = first;"
+    ],
+    [
+      "rates-never-warmed",
+      "src/portfolio/history.ts",
+      "    if (foreign.length === 0 && assets.every((asset) => asset.quoteCurrency === base)) return;",
+      "    if (foreign.length >= 0) return;"
+    ],
+    [
+      "rates-always-warmed",
+      "src/portfolio/history.ts",
+      "    if (foreign.length === 0 && assets.every((asset) => asset.quoteCurrency === base)) return;",
+      "    if (foreign.length < 0) return;"
+    ],
+    [
+      "bitcoin-price-not-warmed",
+      "src/portfolio/history.ts",
+      "      foreign.some((each) => each.priceCurrency === 'btc' || each.feeCurrency === 'btc');",
+      "      false;"
+    ],
+    [
+      "fee-elsewhere-not-seen",
+      "src/portfolio/history.ts",
+      "    (transaction.fee !== 0 && transaction.feeCurrency !== base)",
+      "    false"
+    ]
+  ]
+}

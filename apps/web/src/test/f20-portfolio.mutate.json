@@ -1,0 +1,48 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/portfolio/portfolio.test.tsx",
+  "mutations": [
+    [
+      "dates-in-the-device-zone",
+      "src/features/portfolio/ValueChart.tsx",
+      "    timeZone,\n    month: 'short',",
+      "    month: 'short',"
+    ],
+    [
+      "zone-not-handed-over",
+      "src/features/portfolio/sections.tsx",
+      "            timeZone={timeZone}\n",
+      ""
+    ],
+    [
+      "pointer-as-a-share-of-the-width",
+      "src/features/portfolio/ValueChart.tsx",
+      "    const local = viewBoxX(element, clientX, clientY);",
+      "    const box = element.getBoundingClientRect();\n    const local = box.width === 0 ? null : ((clientX - box.left) / box.width) * WIDTH;"
+    ],
+    [
+      "inverse-without-offset",
+      "src/features/portfolio/ValueChart.tsx",
+      "return (d * (clientX - e) - c * (clientY - f)) / (a * d - b * c);",
+      "return (d * clientX - c * clientY) / (a * d - b * c);"
+    ],
+    [
+      "inverse-without-scale",
+      "src/features/portfolio/ValueChart.tsx",
+      "return (d * (clientX - e) - c * (clientY - f)) / (a * d - b * c);",
+      "return clientX - e;"
+    ],
+    [
+      "no-transform-picked",
+      "src/features/portfolio/ValueChart.tsx",
+      "  if (matrix === null) return null;\n  const { a, b, c, d, e, f } = matrix;",
+      "  const { a, b, c, d, e, f } = matrix ?? { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };"
+    ],
+    [
+      "card-says-it-fills-in",
+      "src/features/portfolio/sections.tsx",
+      "              : holdings.priceStatus === 'unavailable'",
+      "              : holdings.priceStatus === 'unavailableX'"
+    ]
+  ]
+}

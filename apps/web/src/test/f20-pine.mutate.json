@@ -1,0 +1,42 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/pine-runtime/bars.test.ts src/features/pine-runtime/rules.test.ts src/features/pine-runtime/runtime.test.ts",
+  "mutations": [
+    [
+      "revision-blind-to-bars",
+      "src/features/pine-runtime/rules.ts",
+      "    candles: bars.version,",
+      "    candles: 0,"
+    ],
+    [
+      "visible-range-for-every-script",
+      "src/features/pine-runtime/rules.ts",
+      "    visibleRange: readsVisibleRange(source) ? visibleRange : null,",
+      "    visibleRange,"
+    ],
+    [
+      "close-not-read",
+      "src/features/pine-runtime/rules.ts",
+      "    lastIsClosed: lastCandleIsClosed(bars.feed, nowMs),",
+      "    lastIsClosed: false,"
+    ],
+    [
+      "same-bars-move-the-version",
+      "src/features/pine-runtime/bars.ts",
+      "    if (change.from >= count && count === before) return NONE;\n",
+      ""
+    ],
+    [
+      "fewer-bars-are-the-same",
+      "src/features/pine-runtime/bars.ts",
+      "    if (change.from >= count && count === before) return NONE;",
+      "    if (change.from >= count) return NONE;"
+    ],
+    [
+      "runtime-revision-without-range",
+      "src/features/pine-runtime/runtime.ts",
+      "return runRevision(this.#bars, slot.config.source, this.#visibleRange, this.#options.now());",
+      "return runRevision(this.#bars, slot.config.source, null, this.#options.now());"
+    ]
+  ]
+}

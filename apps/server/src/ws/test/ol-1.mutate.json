@@ -1,0 +1,186 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/ws src/http src/auth src/market/candles src/compose src/config.test.ts",
+  "mutations": [
+    [
+      "one trusted hop counts as two",
+      "src/http/security.ts",
+      "if (trust === true) return 1;",
+      "if (trust === true) return 2;"
+    ],
+    [
+      "leftmost forwarded entry read",
+      "src/http/security.ts",
+      "return entries[Math.max(0, entries.length - hops)];",
+      "return entries[0];"
+    ],
+    [
+      "forwarded proto read without trust",
+      "src/http/security.ts",
+      "const forwardedProto = forwardedValue(headers['x-forwarded-proto'], trustProxy);",
+      "const forwardedProto = firstHeaderValue(headers['x-forwarded-proto']);"
+    ],
+    [
+      "forwarded host read without trust",
+      "src/http/security.ts",
+      "forwardedValue(headers['x-forwarded-host'], trustProxy) ?? firstHeaderValue(headers.host);",
+      "firstHeaderValue(headers['x-forwarded-host']) ?? firstHeaderValue(headers.host);"
+    ],
+    [
+      "every proxy hop trusted",
+      "src/http/shell.ts",
+      "trustProxy: hops === 0 ? false : (_address: string, hop: number) => hop < hops,",
+      "trustProxy: hops !== 0,"
+    ],
+    [
+      "hop count read as one",
+      "src/http/security.ts",
+      "return { ok: true, trust: hops === 0 ? false : hops === 1 ? true : hops };",
+      "return { ok: true, trust: hops !== 0 };"
+    ],
+    [
+      "personal routes without sign-in",
+      "src/http/app.ts",
+      "    deps: { ...deps, authenticate },",
+      "    deps,"
+    ],
+    [
+      "public routes need a session",
+      "src/http/route.ts",
+      "const authenticator = route.auth === false ? undefined : deps.authenticate;",
+      "const authenticator = deps.authenticate;"
+    ],
+    [
+      "a missing session passes",
+      "src/http/route.ts",
+      "if (authenticator !== undefined && session === undefined) {",
+      "if (authenticator === undefined && session === undefined) {"
+    ],
+    [
+      "personal socket without sign-in",
+      "src/ws/routes.ts",
+      "              if (authenticator === undefined) {",
+      "              if (authenticator !== null) {"
+    ],
+    [
+      "no payload limit",
+      "src/ws/routes.ts",
+      "options: { maxPayload: options.maxPayload ?? DEFAULT_WS_MAX_PAYLOAD },",
+      "options: {},"
+    ],
+    [
+      "payload limit below a valid message",
+      "src/ws/routes.ts",
+      "export const DEFAULT_WS_MAX_PAYLOAD = 262_144;",
+      "export const DEFAULT_WS_MAX_PAYLOAD = 65_536;"
+    ],
+    [
+      "upgrade over the socket limits",
+      "src/ws/routes.ts",
+      "              if (!hub.admits(address)) {",
+      "              if (!hub.admits(address) && address === '') {"
+    ],
+    [
+      "sockets in all unbounded",
+      "src/ws/hub.ts",
+      "      this.#clients.size < this.#limits.maxSockets &&",
+      "      true &&"
+    ],
+    [
+      "sockets per address unbounded",
+      "src/ws/hub.ts",
+      "(this.#clientsByAddress.get(address)?.size ?? 0) < this.#limits.maxSocketsPerAddress",
+      "(this.#clientsByAddress.get(address)?.size ?? 0) <= this.#limits.maxSocketsPerAddress"
+    ],
+    [
+      "hub takes a socket over the limits",
+      "src/ws/hub.ts",
+      "    if (!this.admits(identity.address)) {",
+      "    if (!this.admits(identity.address) && identity.address === '') {"
+    ],
+    [
+      "message rate never refuses",
+      "src/ws/hub.ts",
+      "if (tokens < 1) return false;",
+      "if (tokens < 0) return false;"
+    ],
+    [
+      "message rate never refills",
+      "src/ws/hub.ts",
+      "const refill = (Math.max(0, now - refilledAt) * this.#limits.messagesPerSecond) / 1_000;",
+      "const refill = 0;"
+    ],
+    [
+      "session expiry not armed",
+      "src/ws/hub.ts",
+      "    if (identity.expiresAt !== undefined) armExpiry(identity.expiresAt);\n",
+      ""
+    ],
+    [
+      "a slid session closes anyway",
+      "src/ws/hub.ts",
+      "if (next !== undefined && next > this.#clock.now()) {",
+      "if (next !== undefined && next < this.#clock.now()) {"
+    ],
+    [
+      "expiry read from the socket's start",
+      "src/http/session.ts",
+      "      if (current === undefined || current.expiresAt <= deps.clock.now()) return undefined;\n      return current.expiresAt;",
+      "      if (current === undefined) return undefined;\n      return session.expiresAt;"
+    ],
+    [
+      "a replaced subscription counted twice",
+      "src/ws/hub.ts",
+      "      if (sub.id === id) continue;\n",
+      ""
+    ],
+    [
+      "live charts over the limit",
+      "src/ws/hub.ts",
+      "if (this.#heldBesides(conn, msg.id).bars >= this.#limits.maxBarSubscriptions) {",
+      "if (this.#heldBesides(conn, msg.id).bars > this.#limits.maxBarSubscriptions) {"
+    ],
+    [
+      "quoted markets over the limit",
+      "src/ws/hub.ts",
+      "if (quoted > this.#limits.maxQuoteMarkets) {",
+      "if (quoted > this.#limits.maxQuoteMarkets + 1) {"
+    ],
+    [
+      "extension messages not handed over",
+      "src/ws/hub.ts",
+      "    if (this.#extension?.handle(conn, parsedJson) === true) return;\n",
+      ""
+    ],
+    [
+      "extension filter ignored",
+      "src/ws/hub.ts",
+      "if (this.#extension !== undefined && !this.#extension.allows(conn, msg.type)) {",
+      "if (this.#extension === undefined && !this.#extension) {"
+    ],
+    [
+      "a cache on disk not seen",
+      "src/market/candles/service.ts",
+      "      if (store.getSeriesMeta(provider.source, symbol, plan.base) !== undefined) return 0;\n",
+      ""
+    ],
+    [
+      "more pages than one fetch makes",
+      "src/market/candles/service.ts",
+      "return Math.max(1, Math.min(provider.limits.maxPages, pages));",
+      "return Math.max(1, pages);"
+    ],
+    [
+      "a disabled source costs",
+      "src/market/candles/service.ts",
+      "if (provider === undefined || options.isEnabled?.(query.source) === false) return 0;",
+      "if (provider === undefined) return 0;"
+    ],
+    [
+      "the ws default payload limit",
+      "src/ws/routes.ts",
+      "export const DEFAULT_WS_MAX_PAYLOAD = 262_144;",
+      "export const DEFAULT_WS_MAX_PAYLOAD = 104_857_600;"
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@md/protocol",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "Zod schemas and types for every wire format, REST route and persisted model, plus the engine and provider interfaces.",
+  "exports": {
+    "./*": "./src/*/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "check": "tsc -p tsconfig.json && biome check . && vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  }
+}

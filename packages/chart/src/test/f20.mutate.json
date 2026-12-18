@@ -1,0 +1,104 @@
+{
+  "cwd": "packages/chart",
+  "test": "pnpm exec vitest run src/overlay src/engine",
+  "mutations": [
+    [
+      "legend-positive-only",
+      "src/engine/engine.ts",
+      "    if (Number.isFinite(value)) return value;",
+      "    if (Number.isFinite(value) && value > 0) return value;"
+    ],
+    [
+      "legend-not-finite-kept",
+      "src/engine/engine.ts",
+      "    if (Number.isFinite(value)) return value;",
+      "    if (!Number.isNaN(value)) return value;"
+    ],
+    [
+      "saved-place-not-kept",
+      "src/engine/engine.ts",
+      "    this.#pendingOffset = this.#viewport.horizontal.rightOffset < wanted ? wanted : null;",
+      "    this.#pendingOffset = null;"
+    ],
+    [
+      "saved-place-kept-when-reached",
+      "src/engine/engine.ts",
+      "    this.#pendingOffset = this.#viewport.horizontal.rightOffset < wanted ? wanted : null;",
+      "    this.#pendingOffset = wanted;"
+    ],
+    [
+      "move-keeps-saved-place",
+      "src/engine/engine.ts",
+      "  moveViewport(viewport: ChartViewport, cause: ViewportCause): void {\n    this.#pendingOffset = null;\n",
+      "  moveViewport(viewport: ChartViewport, cause: ViewportCause): void {\n"
+    ],
+    [
+      "market-keeps-saved-place",
+      "src/engine/engine.ts",
+      "    this.#opening = true;\n    this.#pendingOffset = null;\n",
+      "    this.#opening = true;\n"
+    ],
+    [
+      "new-bars-not-counted",
+      "src/engine/engine.ts",
+      "      if (this.#pendingOffset !== null) this.#pendingOffset += added;\n",
+      ""
+    ],
+    [
+      "waits-once-there",
+      "src/engine/engine.ts",
+      "    if (horizontal.rightOffset >= wanted) this.#pendingOffset = null;\n",
+      ""
+    ],
+    [
+      "reload-not-resumed",
+      "src/engine/engine.ts",
+      "    this.#resumeSavedPlace();\n    this.#changed(['bars', 'view', 'layout']);\n    // The price axis",
+      "    this.#changed(['bars', 'view', 'layout']);\n    // The price axis"
+    ],
+    [
+      "older-page-not-resumed",
+      "src/engine/engine.ts",
+      "    this.#resumeSavedPlace();\n    this.#changed(['bars', 'view', 'layout']);\n    this.#viewportMoved('data');\n    this.#barsChanged();\n  }\n\n  /**",
+      "    this.#changed(['bars', 'view', 'layout']);\n    this.#viewportMoved('data');\n    this.#barsChanged();\n  }\n\n  /**"
+    ],
+    [
+      "compare-not-folded",
+      "src/overlay/paint.ts",
+      "    this.#fold.add(point, point.x, point.y, this.#path);",
+      "    this.#path.push(point);"
+    ],
+    ["last-column-dropped", "src/overlay/paint.ts", "    this.#fold.end(this.#path);\n", ""],
+    [
+      "flat-column-short",
+      "src/overlay/paint.ts",
+      "      if (this.#path.length === 1) this.#path.push(last);\n",
+      ""
+    ],
+    [
+      "lone-value-stroked",
+      "src/overlay/paint.ts",
+      "    if (this.#count === 1) {",
+      "    if (this.#count === 0) {"
+    ],
+    ["runs-run-together", "src/overlay/paint.ts", "    this.#path.length = 0;\n", ""],
+    [
+      "count-carried-over",
+      "src/overlay/paint.ts",
+      "    this.#first = null;\n    this.#count = 0;",
+      "    this.#first = null;"
+    ],
+    [
+      "first-carried-over",
+      "src/overlay/paint.ts",
+      "    this.#first = null;\n    this.#count = 0;",
+      "    this.#count = 0;"
+    ],
+    [
+      "gap-not-ending-runs",
+      "src/overlay/paint.ts",
+      "        if (y === null) painter.end();\n        else painter.add",
+      "        if (y !== null) painter.add"
+    ]
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/market/stream src/market/candles src/market/quotes",
+  "mutations": [
+    [
+      "control-no-op",
+      "src/market/candles/providers.ts",
+      "  return isLineChartSource(source) && sourceNatives(source).length === 0;",
+      "  return isLineChartSource(source) && sourceNatives(source).length === 0 ;"
+    ],
+    [
+      "r9-line-polled-like-an-exchange",
+      "src/market/stream/manager.ts",
+      "      ? Math.max(restPollIntervalMs, lineRefreshMs(series.timeframe))",
+      "      ? restPollIntervalMs"
+    ],
+    [
+      "r9-line-neither-polled-at-once-nor-quoted",
+      "src/market/stream/manager.ts",
+      "    if (!line) return;",
+      "    return;"
+    ],
+    [
+      "r9-line-quotes-not-followed",
+      "src/market/stream/manager.ts",
+      "    series.quoteLease = quotes([series.market], (event) => applyLineQuote(series, event.quote));",
+      ""
+    ],
+    [
+      "r9-stale-quote-taken",
+      "src/market/stream/manager.ts",
+      "    if (last === undefined || price === undefined || quote.freshness !== 'live') return;",
+      "    if (last === undefined || price === undefined) return;"
+    ],
+    [
+      "r9-older-quote-taken",
+      "src/market/stream/manager.ts",
+      "    if ((quote.time ?? clock.now()) < last.openTime || price === last.close) return;",
+      "    if (price === last.close) return;"
+    ],
+    [
+      "r9-quote-lease-kept",
+      "src/market/stream/manager.ts",
+      "    series.quoteLease?.release();\n    series.quoteLease = null;\n    const topicKey",
+      "    series.quoteLease = null;\n    const topicKey"
+    ],
+    [
+      "r9-line-cached-as-candles",
+      "src/market/candles/service.ts",
+      "  if (isPointLine(source)) return lineRefreshMs(baseTf);",
+      ""
+    ],
+    [
+      "r9-rates-a-point-line",
+      "src/market/candles/providers.ts",
+      "  return isLineChartSource(source) && sourceNatives(source).length === 0;",
+      "  return isLineChartSource(source);"
+    ],
+    [
+      "r9-any-length-served",
+      "src/market/candles/providers.ts",
+      "  if (sourceNatives(provider.source).length === 0 && sourceServes(provider.source, canonical)) {",
+      "  if (sourceNatives(provider.source).length === 0) {"
+    ],
+    [
+      "r9-listed-providers-lost",
+      "src/market/candles/providers.ts",
+      "      map.set(provider.source, provider);",
+      ""
+    ]
+  ]
+}

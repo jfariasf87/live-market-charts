@@ -1,0 +1,48 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/chart/chart.test.tsx src/features/settings/settings.test.tsx src/features/alerts/alerts.test.tsx",
+  "mutations": [
+    [
+      "tz-search-minds-the-case",
+      "src/features/settings/zone.ts",
+      "const label = zoneLabel(zone).toLowerCase();",
+      "const label = zoneLabel(zone);"
+    ],
+    [
+      "tz-setting-not-read",
+      "src/features/settings/zone.ts",
+      "return settings.data?.settings.timeZone ?? SETTINGS_DEFAULTS.timeZone;",
+      "return SETTINGS_DEFAULTS.timeZone;"
+    ],
+    [
+      "tz-chart-pick-waits-for-the-server",
+      "src/features/settings/zone.ts",
+      "if (held !== undefined) {",
+      "if (held === undefined) {"
+    ],
+    [
+      "tz-chart-not-told-the-zone",
+      "src/features/chart/ChartView.tsx",
+      "chart.setTimeZone(zone);",
+      "chart.setTimeZone('UTC');"
+    ],
+    [
+      "cd-setting-not-read",
+      "src/features/settings/zone.ts",
+      "return settings.data?.settings.barCountdown ?? SETTINGS_DEFAULTS.barCountdown;",
+      "return SETTINGS_DEFAULTS.barCountdown;"
+    ],
+    [
+      "cd-shown-while-live-stopped",
+      "src/features/chart/ChartView.tsx",
+      "chart?.setBarCountdown(countdown && !liveStopped);",
+      "chart?.setBarCountdown(countdown);"
+    ],
+    [
+      "cd-chart-on-its-own-clock",
+      "src/features/chart/ChartView.tsx",
+      "wallClock: firstWallClock.current,",
+      ""
+    ]
+  ]
+}

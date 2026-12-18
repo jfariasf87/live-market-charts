@@ -1,0 +1,60 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/layout/limits.test.ts",
+  "mutations": [
+    [
+      "a chart cap one late",
+      "src/app/limits.ts",
+      "if (charts > limits.maxCharts && charts > before.charts.length) return 'charts';",
+      "if (charts > limits.maxCharts + 1 && charts > before.charts.length) return 'charts';"
+    ],
+    [
+      "a layout over the chart cap is stuck",
+      "src/app/limits.ts",
+      "if (charts > limits.maxCharts && charts > before.charts.length) return 'charts';",
+      "if (charts > limits.maxCharts) return 'charts';"
+    ],
+    [
+      "an indicator cap one late",
+      "src/app/limits.ts",
+      "    indicators > limits.maxIndicators &&",
+      "    indicators > limits.maxIndicators + 1 &&"
+    ],
+    [
+      "trimming indicators refused",
+      "src/app/limits.ts",
+      "    indicators > indicatorCount(before)\n",
+      "    indicators >= 0\n"
+    ],
+    [
+      "indicators of the first chart only",
+      "src/app/limits.ts",
+      "  return content.charts.reduce((sum, chart) => sum + chart.pineInstances.length, 0);",
+      "  return content.charts[0]?.pineInstances.length ?? 0;"
+    ],
+    [
+      "the chart words for indicators",
+      "src/app/limits.ts",
+      "    : messages.layout.limits.indicators(limits.maxIndicators ?? 0);",
+      "    : messages.layout.limits.charts(limits.maxCharts);"
+    ],
+    [
+      "the session refuses nothing",
+      "src/features/layout/session.ts",
+      "    if (crossed !== null) {",
+      "    if (false) {"
+    ],
+    [
+      "a refused chart said added",
+      "src/features/layout/session.ts",
+      "    return added ? addedId : null;",
+      "    return addedId;"
+    ],
+    [
+      "the personal app capped at 8",
+      "src/app/limits.ts",
+      "  maxCharts: MAX_CHARTS_PER_LAYOUT,",
+      "  maxCharts: 8,"
+    ]
+  ]
+}

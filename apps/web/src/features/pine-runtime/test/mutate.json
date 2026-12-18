@@ -1,0 +1,42 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/pine-runtime/accuracy.test.ts src/features/pine-runtime/engine.test.ts src/features/pine-runtime/runtime.test.ts",
+  "mutations": [
+    [
+      "r1-new-feed-has-no-first-bar",
+      "src/features/pine-runtime/runtime.ts",
+      "this.#engineFirst = firstOpenTime(bars);",
+      "this.#engineFirst = null;"
+    ],
+    [
+      "r1-prepend-keeps-the-old-first-bar",
+      "src/features/pine-runtime/runtime.ts",
+      "this.#engineFirst = firstOpenTime(op.bars) ?? this.#engineFirst;",
+      "this.#engineFirst = this.#engineFirst ?? firstOpenTime(op.bars);"
+    ],
+    [
+      "r1-run-output-not-placed",
+      "src/features/pine-runtime/runtime.ts",
+      "if (applied.kind === 'needs_snapshot' || applied.changed) slot.liveFirst = first;",
+      "if (applied.kind === 'needs_snapshot') slot.liveFirst = first;"
+    ],
+    [
+      "r1-frozen-output-placed-as-the-live",
+      "src/features/pine-runtime/runtime.ts",
+      "return slot.frozen === null ? slot.liveFirst : slot.frozenFirst;",
+      "return slot.liveFirst;"
+    ],
+    [
+      "r1-restart-freezes-without-its-place",
+      "src/features/pine-runtime/runtime.ts",
+      "slot.frozen = cloneDecodedSnapshot(output);\n      slot.frozenFirst = slot.liveFirst;",
+      "slot.frozen = cloneDecodedSnapshot(output);"
+    ],
+    [
+      "r5-page-sends-one-request",
+      "src/features/pine-runtime/engine.ts",
+      "rangePageLimit: MAX_CANDLE_LIMIT,",
+      ""
+    ]
+  ]
+}

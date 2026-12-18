@@ -1,0 +1,32 @@
+# Git metadata and local worktree pointers (never ship repo history or credentials into the image).
+# Keep `.gitignore` in the context so `tools/source-archive.ts` excludes build outputs and
+# `node_modules` when building `/app/web/source.tgz`.
+.git
+
+# Dependencies and build outputs (rebuilt cleanly in the builder stage).
+node_modules
+**/node_modules
+dist
+**/dist
+coverage
+**/coverage
+target
+*.tsbuildinfo
+.vite
+
+# Test and local runtime artifacts.
+test-results
+playwright-report
+blob-report
+/data
+/apps/server/data
+/backups
+*.sqlite
+*.sqlite-*
+
+# Secrets, local overrides and IDE/agent files.
+.env
+.env.*
+!.env.example
+.claude
+/vendor

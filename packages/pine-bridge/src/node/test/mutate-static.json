@@ -1,0 +1,49 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/http/static.test.ts",
+  "mutations": [
+    [
+      "policy-not-restored",
+      "src/http/static.ts",
+      "if (pineWorkerReplies.has(reply)) reply.header('content-security-policy', PINE_WORKER_CSP);",
+      "if (pineWorkerReplies.has(reply)) reply.header('x-pine-worker', '1');"
+    ],
+    ["worker-not-marked", "src/http/static.ts", "pineWorkerReplies.add(reply);", "void reply;"],
+    [
+      "chunk-name-unanchored-end",
+      "src/http/static.ts",
+      "/^assets\\/pine\\.worker-[\\w-]+\\.js$/",
+      "/^assets\\/pine\\.worker-[\\w-]+\\.js/"
+    ],
+    [
+      "chunk-name-unanchored-start",
+      "src/http/static.ts",
+      "/^assets\\/pine\\.worker-[\\w-]+\\.js$/",
+      "/assets\\/pine\\.worker-[\\w-]+\\.js$/"
+    ],
+    [
+      "hash-without-dash",
+      "src/http/static.ts",
+      "/^assets\\/pine\\.worker-[\\w-]+\\.js$/",
+      "/^assets\\/pine\\.worker-\\w+\\.js$/"
+    ],
+    [
+      "chunk-name-any-prefix",
+      "src/http/static.ts",
+      "/^assets\\/pine\\.worker-[\\w-]+\\.js$/",
+      "/^assets\\/\\w*pine\\.worker-[\\w-]+\\.js$/"
+    ],
+    [
+      "no-eval-for-the-worker",
+      "src/http/static.ts",
+      "script-src 'self' 'unsafe-eval'; connect-src 'none'",
+      "script-src 'self'; connect-src 'none'"
+    ],
+    [
+      "worker-may-connect",
+      "src/http/static.ts",
+      "script-src 'self' 'unsafe-eval'; connect-src 'none'",
+      "script-src 'self' 'unsafe-eval'; connect-src 'self'"
+    ]
+  ]
+}

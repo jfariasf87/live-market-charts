@@ -1,0 +1,33 @@
+{
+  "cwd": "apps/server",
+  "filters": ["src/http/compression.test.ts", "src/http/static.test.ts"],
+  "mutations": [
+    [
+      "threshold-compresses-small-replies",
+      "src/http/route.ts",
+      "threshold: 1_024,",
+      "threshold: 1,"
+    ],
+    [
+      "threshold-skips-large-replies",
+      "src/http/route.ts",
+      "threshold: 1_024,",
+      "threshold: 1_000_000,"
+    ],
+    ["candles-not-compressed", "src/http/route.ts", "  API_ROUTES.market.candles,", ""],
+    ["search-not-compressed", "src/http/route.ts", "  API_ROUTES.market.search,", ""],
+    ["quotes-not-compressed", "src/http/route.ts", "  API_ROUTES.market.quotes,", ""],
+    [
+      "private-routes-compressed",
+      "src/http/shell.ts",
+      "await app.register(fastifyCompress, { global: false });",
+      "await app.register(fastifyCompress, { globalCompression: true, globalDecompression: false });"
+    ],
+    [
+      "static-sidecars-not-served",
+      "src/http/static.ts",
+      "preCompressed: true,",
+      "preCompressed: false,"
+    ]
+  ]
+}

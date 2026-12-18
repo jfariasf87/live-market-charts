@@ -1,0 +1,150 @@
+{
+  "cwd": "packages/core",
+  "filters": ["src/portfolio/csv/index.test.ts"],
+  "mutations": [
+    [
+      "= passes",
+      "src/portfolio/csv/index.ts",
+      "const FORMULA_START = /^[=+\\-@\\t\\r]/;",
+      "const FORMULA_START = /^[+\\-@\\t\\r]/;"
+    ],
+    [
+      "+ passes",
+      "src/portfolio/csv/index.ts",
+      "const FORMULA_START = /^[=+\\-@\\t\\r]/;",
+      "const FORMULA_START = /^[=\\-@\\t\\r]/;"
+    ],
+    [
+      "- passes",
+      "src/portfolio/csv/index.ts",
+      "const FORMULA_START = /^[=+\\-@\\t\\r]/;",
+      "const FORMULA_START = /^[=+@\\t\\r]/;"
+    ],
+    [
+      "@ passes",
+      "src/portfolio/csv/index.ts",
+      "const FORMULA_START = /^[=+\\-@\\t\\r]/;",
+      "const FORMULA_START = /^[=+\\-\\t\\r]/;"
+    ],
+    [
+      "a tab passes",
+      "src/portfolio/csv/index.ts",
+      "const FORMULA_START = /^[=+\\-@\\t\\r]/;",
+      "const FORMULA_START = /^[=+\\-@\\r]/;"
+    ],
+    [
+      "a carriage return passes",
+      "src/portfolio/csv/index.ts",
+      "const FORMULA_START = /^[=+\\-@\\t\\r]/;",
+      "const FORMULA_START = /^[=+\\-@\\t]/;"
+    ],
+    [
+      "anywhere in the cell",
+      "src/portfolio/csv/index.ts",
+      "const FORMULA_START = /^[=+\\-@\\t\\r]/;",
+      "const FORMULA_START = /[=+\\-@\\t\\r]/;"
+    ],
+    [
+      "no apostrophe",
+      "src/portfolio/csv/index.ts",
+      "return FORMULA_START.test(value) ? `'${value}` : value;",
+      "return value;"
+    ],
+    [
+      "a space for an apostrophe",
+      "src/portfolio/csv/index.ts",
+      "return FORMULA_START.test(value) ? `'${value}` : value;",
+      "return FORMULA_START.test(value) ? ` ${value}` : value;"
+    ],
+    [
+      "the import keeps the apostrophe",
+      "src/portfolio/csv/index.ts",
+      "return value.startsWith(\"'\") && FORMULA_START.test(value.slice(1)) ? value.slice(1) : value;",
+      "return value;"
+    ],
+    [
+      "the import drops any apostrophe",
+      "src/portfolio/csv/index.ts",
+      "return value.startsWith(\"'\") && FORMULA_START.test(value.slice(1)) ? value.slice(1) : value;",
+      "return value.startsWith(\"'\") ? value.slice(1) : value;"
+    ],
+    [
+      "the portfolio column as written",
+      "src/portfolio/csv/index.ts",
+      "        textField(portfolio?.name ?? ''),",
+      "        portfolio?.name ?? '',"
+    ],
+    [
+      "the symbol column as written",
+      "src/portfolio/csv/index.ts",
+      "        textField(asset.symbol),",
+      "        asset.symbol,"
+    ],
+    [
+      "the name column as written",
+      "src/portfolio/csv/index.ts",
+      "        textField(asset.name),",
+      "        asset.name,"
+    ],
+    [
+      "the notes column as written",
+      "src/portfolio/csv/index.ts",
+      "        textField(transaction.notes ?? ''),",
+      "        transaction.notes ?? '',"
+    ],
+    [
+      "the external id column as written",
+      "src/portfolio/csv/index.ts",
+      "        textField(transaction.externalId ?? ''),",
+      "        transaction.externalId ?? '',"
+    ],
+    [
+      "the holdings' portfolio as written",
+      "src/portfolio/csv/index.ts",
+      "        textField(portfolioName),",
+      "        portfolioName,"
+    ],
+    [
+      "the holdings' symbol as written",
+      "src/portfolio/csv/index.ts",
+      "        textField(holding.asset.symbol),",
+      "        holding.asset.symbol,"
+    ],
+    [
+      "the history's portfolio as written",
+      "src/portfolio/csv/index.ts",
+      "        escapeField(textField(portfolioId)),",
+      "        escapeField(portfolioId),"
+    ],
+    [
+      "the import reads the portfolio raw",
+      "src/portfolio/csv/index.ts",
+      "const wanted = textCell(value('portfolio')).trim().toLowerCase();",
+      "const wanted = value('portfolio').trim().toLowerCase();"
+    ],
+    [
+      "the import reads the symbol raw",
+      "src/portfolio/csv/index.ts",
+      "const symbol = textCell(value('symbol'));",
+      "const symbol = value('symbol');"
+    ],
+    [
+      "the import reads the name raw",
+      "src/portfolio/csv/index.ts",
+      ": textCell(value('name'));",
+      ": value('name');"
+    ],
+    [
+      "the import reads the notes raw",
+      "src/portfolio/csv/index.ts",
+      "const notes = textCell(value('notes')).trim();",
+      "const notes = value('notes').trim();"
+    ],
+    [
+      "the import reads the external id raw",
+      "src/portfolio/csv/index.ts",
+      "const externalId = textCell(value('external_id'));",
+      "const externalId = value('external_id');"
+    ]
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "script": "polylines",
+  "pinets": "0.13.1",
+  "bars": { "count": 152, "spacingMs": 3600000, "walk": "syntheticBars" },
+  "declarationType": "indicator",
+  "inputsMeta": [],
+  "steps": [
+    { "label": "history", "bars": 150, "nowMs": 1700540000000, "error": null, "alerts": [] },
+    { "label": "tick 1", "bars": 151, "nowMs": 1700540060000, "error": null, "alerts": [] },
+    { "label": "tick 2", "bars": 151, "nowMs": 1700540120000, "error": null, "alerts": [] },
+    { "label": "tick 2 again", "bars": 151, "nowMs": 1700540120001, "error": null, "alerts": [] },
+    { "label": "tick 3", "bars": 151, "nowMs": 1700540180000, "error": null, "alerts": [] },
+    { "label": "close", "bars": 151, "nowMs": 1700543600000, "error": null, "alerts": [] },
+    { "label": "next bar", "bars": 152, "nowMs": 1700547200000, "error": null, "alerts": [] }
+  ],
+  "final": {
+    "pineVersion": 6,
+    "length": 152,
+    "indicator": {
+      "title": "Zigzag polyline",
+      "shorttitle": "",
+      "overlay": true,
+      "format": "inherit",
+      "precision": 10,
+      "scale": "points",
+      "max_bars_back": 0,
+      "timeframe": "",
+      "timeframe_gaps": true,
+      "explicit_plot_zorder": false,
+      "max_lines_count": 50,
+      "max_labels_count": 50,
+      "max_boxes_count": 50,
+      "calc_bars_count": 0,
+      "max_polylines_count": 10,
+      "dynamic_requests": false,
+      "behind_chart": true
+    },
+    "plots": {
+      "__labels__": {
+        "title": "__labels__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "label" } }],
+        "options": { "style": "label", "overlay": true }
+      },
+      "__lines__": {
+        "title": "__lines__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_line" } }],
+        "options": { "style": "drawing_line", "overlay": true }
+      },
+      "__boxes__": {
+        "title": "__boxes__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_box" } }],
+        "options": { "style": "drawing_box", "overlay": true }
+      },
+      "__linefills__": {
+        "title": "__linefills__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "linefill" } }],
+        "options": { "style": "linefill", "overlay": true }
+      },
+      "__polylines__": {
+        "title": "__polylines__",
+        "data": [
+          {
+            "time": 1700000000000,
+            "value": [
+              {
+                "id": 187,
+                "points": [
+                  { "index": 85, "price": 99.6652222326 },
+                  { "index": 93, "price": 101.7760798817 },
+                  { "index": 95, "price": 107.0786573735 },
+                  { "index": 97, "price": 102.8879043561 },
+                  { "index": 104, "price": 102.7990351269 },
+                  { "index": 107, "price": 108.1810631265 },
+                  { "index": 114, "price": 99.3295259401 },
+                  { "index": 120, "price": 105.2976139647 },
+                  { "index": 123, "price": 98.9462880388 },
+                  { "index": 129, "price": 99.0126556681 },
+                  { "index": 131, "price": 105.4451390812 },
+                  { "index": 138, "price": 98.4044557738 }
+                ],
+                "curved": false,
+                "closed": false,
+                "xloc": "bi",
+                "line_color": "#9C27B0",
+                "fill_color": "",
+                "line_style": "style_solid",
+                "line_width": 2,
+                "force_overlay": false,
+                "_deleted": false
+              },
+              {
+                "id": 188,
+                "points": [
+                  { "index": 141, "price": 102.2056436436983 },
+                  { "index": 146, "price": 107.18146128990043 },
+                  { "index": 151, "price": 107.0321762460204 }
+                ],
+                "curved": true,
+                "closed": true,
+                "xloc": "bi",
+                "line_color": "#FF9800",
+                "fill_color": "#FF980033",
+                "line_style": "style_dashed",
+                "line_width": 1,
+                "force_overlay": false,
+                "_deleted": false
+              }
+            ],
+            "options": { "style": "drawing_polyline" }
+          }
+        ],
+        "options": { "style": "drawing_polyline", "overlay": true }
+      },
+      "__tables__": {
+        "title": "__tables__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "table" } }],
+        "options": { "style": "table", "overlay": true }
+      }
+    },
+    "strategy": null,
+    "alerts": [],
+    "warnings": []
+  }
+}

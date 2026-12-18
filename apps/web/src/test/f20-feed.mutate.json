@@ -1,0 +1,72 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/chart/feed.test.ts",
+  "mutations": [
+    [
+      "early-bars-dropped",
+      "src/features/chart/feed.ts",
+      "    if (this.#first) {\n      this.#meanwhile.set(candle.openTime, { ...candle });\n      return;\n    }",
+      "    if (this.#first) {\n      return;\n    }"
+    ],
+    [
+      "meanwhile-not-kept",
+      "src/features/chart/feed.ts",
+      "    if (this.#load !== null || this.#refill !== null) {\n      this.#meanwhile.set(candle.openTime, { ...candle });\n    }\n",
+      ""
+    ],
+    [
+      "meanwhile-only-during-reload",
+      "src/features/chart/feed.ts",
+      "    if (this.#load !== null || this.#refill !== null) {",
+      "    if (this.#load !== null) {"
+    ],
+    [
+      "newest-page-keeps-older-live",
+      "src/features/chart/feed.ts",
+      "    this.#load = request;\n    // The live bars from before it are no fresher than its answer.\n    this.#meanwhile.clear();\n",
+      "    this.#load = request;\n"
+    ],
+    [
+      "refill-keeps-older-live",
+      "src/features/chart/feed.ts",
+      "    this.#refill = request;\n    // The live bars from before it are no fresher than its answer.\n    this.#meanwhile.clear();\n",
+      "    this.#refill = request;\n"
+    ],
+    [
+      "first-never-set",
+      "src/features/chart/feed.ts",
+      "    this.#first = true;",
+      "    this.#first = false;"
+    ],
+    [
+      "first-never-cleared",
+      "src/features/chart/feed.ts",
+      "    this.#first = false;\n    this.#candles = candles;",
+      "    this.#candles = candles;"
+    ],
+    [
+      "first-page-not-replayed",
+      "src/features/chart/feed.ts",
+      "const candles = replayLive(page.candles, this.#meanwhile);",
+      "const candles = page.candles.map((candle) => ({ ...candle }));"
+    ],
+    [
+      "reload-not-replayed",
+      "src/features/chart/feed.ts",
+      "    this.#candles = replayLive(page.candles, this.#meanwhile);",
+      "    this.#candles = page.candles.map((candle) => ({ ...candle }));"
+    ],
+    [
+      "long-gap-not-replayed",
+      "src/features/chart/feed.ts",
+      "      this.#candles = replayLive(fetched, this.#meanwhile);",
+      "      this.#candles = fetched.map((candle) => ({ ...candle }));"
+    ],
+    [
+      "refill-not-replayed",
+      "src/features/chart/feed.ts",
+      "    const tail = replayLive(fetched, this.#meanwhile);",
+      "    const tail = fetched.map((candle) => ({ ...candle }));"
+    ]
+  ]
+}

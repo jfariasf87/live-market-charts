@@ -1,0 +1,221 @@
+{
+  "cwd": "packages/pine-bridge",
+  "test": "pnpm exec vitest run src/pinets/engine.test.ts src/pinets/live.test.ts src/pinets/deadline.test.ts src/pinets/ticks.test.ts src/pinets/hook.test.ts src/pinets/ids.test.ts",
+  "mutations": [
+    [
+      "live: closed one ms early",
+      "src/pinets/live.ts",
+      "return bar.closeTime <= nowMs;",
+      "return bar.closeTime < nowMs;"
+    ],
+    [
+      "live: none ignores the clock",
+      "src/pinets/live.ts",
+      "    sameRange(state.visibleRange, visibleRange) &&\n    !liveBarHasClosed\n",
+      "    sameRange(state.visibleRange, visibleRange)\n"
+    ],
+    [
+      "live: same-bar tick without live",
+      "src/pinets/live.ts",
+      "      sameBars(old, next, old.length - 1) &&\n      state.live === oldLast.openTime\n",
+      "      sameBars(old, next, old.length - 1)\n"
+    ],
+    [
+      "live: append any previous",
+      "src/pinets/live.ts",
+      "    (state.live === oldLast.openTime || sameBar(previous, oldLast))",
+      "    true"
+    ],
+    [
+      "live: rebuild forming not live",
+      "src/pinets/live.ts",
+      "        live: forming ? last.openTime : null,",
+      "        live: null,"
+    ],
+    [
+      "live: close keeps live",
+      "src/pinets/live.ts",
+      "next: { bars: kept, live: closes ? null : state.live, visibleRange, realtime },",
+      "next: { bars: kept, live: state.live, visibleRange, realtime },"
+    ],
+    ["live: old live not emitted", "src/pinets/live.ts", "    emit.add(bars.length - 2);\n", ""],
+    ["live: new live not realtime", "src/pinets/live.ts", "    realtime.add(last.openTime);\n", ""],
+    [
+      "live: onlyTicks ignores old live",
+      "src/pinets/live.ts",
+      "      onlyTicks: !oldWasLive && newIsLive,",
+      "      onlyTicks: newIsLive,"
+    ],
+    [
+      "live: field compare skips volume",
+      "src/pinets/live.ts",
+      "    a.close === b.close &&\n    a.volume === b.volume\n",
+      "    a.close === b.close\n"
+    ],
+    ["hook: installs nothing", "src/pinets/hook.ts", "        install(ctx, state);\n", ""],
+    [
+      "hook: isconfirmed ignores clock",
+      "src/pinets/hook.ts",
+      "return !isRealtime() || (current !== undefined && current.closeTime <= state.nowMs);",
+      "return !isRealtime();"
+    ],
+    [
+      "hook: isnew ignores seen",
+      "src/pinets/hook.ts",
+      "return current === undefined || !state.seen.has(current.openTime);",
+      "return true;"
+    ],
+    [
+      "hook: lch at last",
+      "src/pinets/hook.ts",
+      "return first === null ? isLast() : ctx.idx === first - 1;",
+      "return first === null ? isLast() : isLast();"
+    ],
+    [
+      "hook: timenow from Date",
+      "src/pinets/hook.ts",
+      "getter(pine, 'timenow', () => state.nowMs);",
+      "getter(pine, 'timenow', () => 0);"
+    ],
+    [
+      "hook: chart kind ignored",
+      "src/pinets/hook.ts",
+      "getter(chart, name, () => state.chart === kind);",
+      "getter(chart, name, () => kind === 'standard');"
+    ],
+    ["hook: no restore of params", "src/pinets/hook.ts", "    value.length = point.length;\n", ""],
+    [
+      "hook: drawing limit ignored",
+      "src/pinets/hook.ts",
+      "      if (!ended.ok) throw new DrawingLimitExceeded(ended.fault);",
+      "      if (!ended.ok) return result;"
+    ],
+    [
+      "hook: collections tail-safe",
+      "src/pinets/hook.ts",
+      "      if (value !== null && typeof value === 'object' && !('_createdAtBar' in value)) return false;",
+      "      if (value === undefined) return false;"
+    ],
+    [
+      "deadline: Date.now not pinned",
+      "src/pinets/deadline.ts",
+      "    Date.now = () => (performance.now() < stopAt ? nowMs : late);\n",
+      ""
+    ],
+    [
+      "deadline: budget as runtime",
+      "src/pinets/deadline.ts",
+      "    if (budgetSpent(thrown)) {",
+      "    if (thrown === null) {"
+    ],
+    [
+      "deadline: no method",
+      "src/pinets/deadline.ts",
+      "const method = error.method === undefined ? '' : ` (in ${error.method})`;",
+      "const method = '';"
+    ],
+    [
+      "deadline: queue stops on failure",
+      "src/pinets/deadline.ts",
+      "  queue = run.catch(() => undefined);",
+      "  queue = run;"
+    ],
+    [
+      "engine: no plot cut before tail",
+      "src/pinets/engine.ts",
+      "      if (plot.data.length > from) plot.data.length = from;",
+      "      if (plot.data.length > from + 5) plot.data.length = from;"
+    ],
+    ["engine: tail when unsafe", "src/pinets/engine.ts", "      instance.tailSafe &&\n", ""],
+    [
+      "engine: tables tail-safe",
+      "src/pinets/engine.ts",
+      "holdsNoCollection(ran.ctx) && snapshot.tables.length === 0 && !instance.scan.usesIntrabars;",
+      "holdsNoCollection(ran.ctx) && !instance.scan.usesIntrabars;"
+    ],
+    [
+      "engine: ledger kept on rebuild",
+      "src/pinets/engine.ts",
+      "      startOver(instance.alerts, rebuilt);",
+      "      startOver(instance.alerts, false);"
+    ],
+    [
+      "engine: strategy ticks run",
+      "src/pinets/engine.ts",
+      "        if (decision.onlyTicks && !instance.calcOnEveryTick) {",
+      "        if (false) {"
+    ],
+    [
+      "engine: failed bar kept",
+      "src/pinets/engine.ts",
+      "          : snapshotOf(instance, stopped, stopped.idx, feed.symbol, barMs);",
+      "          : snapshotOf(instance, stopped, stopped.idx + 1, feed.symbol, barMs);"
+    ],
+    [
+      "engine: fill on failing bar kept",
+      "src/pinets/engine.ts",
+      "opentrades: run.strategy.opentrades.filter((t) => t.entry_bar_index < barCount),",
+      "opentrades: run.strategy.opentrades,"
+    ],
+    [
+      "engine: error not kept",
+      "src/pinets/engine.ts",
+      "      case 'none':\n        return unchanged(instance, instance.lastError);",
+      "      case 'none':\n        return unchanged(instance, null);"
+    ],
+    [
+      "engine: empty keeps error",
+      "src/pinets/engine.ts",
+      "        instance.ctx = null;\n        instance.lastError = null;\n        startOver(instance.alerts, true);",
+      "        instance.ctx = null;\n        startOver(instance.alerts, true);"
+    ],
+    [
+      "engine: enum value raw",
+      "src/pinets/engine.ts",
+      "      if (input.scanned.callee !== 'input.enum') return value.value;",
+      "      return value.value;"
+    ],
+    [
+      "engine: colour without hash",
+      "src/pinets/engine.ts",
+      "      return `#${styleHex(value.value)}`;",
+      "      return styleHex(value.value);"
+    ],
+    [
+      "engine: style not kept",
+      "src/pinets/engine.ts",
+      "    instance.styled = applyStyle(instance.overrides, snapshot);",
+      "    instance.styled = snapshot;"
+    ],
+    [
+      "engine: range ignored",
+      "src/pinets/engine.ts",
+      "    if (range !== null) pine.setVisibleRange(range[0], range[1]);",
+      ""
+    ],
+    [
+      "engine: reads range always",
+      "src/pinets/engine.ts",
+      "const range = instance.scan.readsVisibleRange ? instance.visibleRange : null;",
+      "const range = instance.visibleRange;"
+    ],
+    [
+      "engine: library runs",
+      "src/pinets/engine.ts",
+      "      if (declaration.scriptType === 'library') {",
+      "      if (declaration.scriptType === 'nothing') {"
+    ],
+    [
+      "engine: dropFeed keeps instances",
+      "src/pinets/engine.ts",
+      "        if (instance.feed === feed) instances.delete(id);",
+      ""
+    ],
+    [
+      "engine: trap keeps instance",
+      "src/pinets/engine.ts",
+      "          instances.delete(id);\n          return { kind: 'failed'",
+      "          return { kind: 'failed'"
+    ]
+  ]
+}

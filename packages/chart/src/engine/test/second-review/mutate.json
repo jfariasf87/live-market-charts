@@ -1,0 +1,265 @@
+{
+  "cwd": "packages/chart",
+  "test": "pnpm exec vitest run src/engine/dom.test.ts src/engine/engine.test.ts src/engine/time-axis.test.ts src/series src/pine src/overlay src/render/countdown.test.ts",
+  "mutations": [
+    ["control-no-op", "src/engine/dom.ts", "const TOUCH_DPR_CAP = 2;", "const TOUCH_DPR_CAP = 2 ;"],
+    [
+      "r10-frame-loop-always-asks-again",
+      "src/engine/dom.ts",
+      "      if (engine.needsFrame()) schedule();",
+      "      schedule();"
+    ],
+    [
+      "r10-frame-paints-though-nothing-changed",
+      "src/engine/dom.ts",
+      "      if (engine.needsFrame()) {\n        paintNow();",
+      "      {\n        paintNow();"
+    ],
+    [
+      "r10-output-moved-asks-no-paint",
+      "src/engine/engine.ts",
+      "  pineChanged(): void {\n    this.checkPine();\n  }",
+      "  pineChanged(): void {}"
+    ],
+    [
+      "r10-moved-output-marks-nothing",
+      "src/engine/engine.ts",
+      "    if (moved) this.#changed(['pine', 'layout', 'view']);\n    return moved;",
+      "    return moved;"
+    ],
+    [
+      "r16-canvas-backed-at-css-pixels",
+      "src/engine/dom.ts",
+      "      canvas.width = Math.max(Math.round(size.cssWidth * size.dpr), 1);",
+      "      canvas.width = Math.max(Math.round(size.cssWidth), 1);"
+    ],
+    [
+      "r16-touch-ratio-uncapped",
+      "src/engine/dom.ts",
+      "    dpr: coarse ? Math.min(ratio, TOUCH_DPR_CAP) : ratio,",
+      "    dpr: ratio,"
+    ],
+    [
+      "r16-paint-unscaled",
+      "src/engine/dom.ts",
+      "ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);",
+      "ctx.setTransform(1, 0, 0, 1, 0, 0);"
+    ],
+    [
+      "r16-destroy-keeps-frame",
+      "src/engine/dom.ts",
+      "      if (request !== 0) view.cancelAnimationFrame(request);",
+      ""
+    ],
+    [
+      "r16-destroy-keeps-countdown-timer",
+      "src/engine/dom.ts",
+      "      if (clockTimer !== null) view.clearTimeout(clockTimer);\n      stopListening();",
+      "      stopListening();"
+    ],
+    [
+      "r16-zone-name-kept-without-room",
+      "src/engine/frame.ts",
+      "zoneWidth > timeAxis.width / 2",
+      "zoneWidth > timeAxis.width"
+    ],
+    [
+      "r16-countdown-out-of-view",
+      "src/render/countdown.ts",
+      "  if (!Number.isFinite(y) || y < plot.y || y > plot.y + plot.height) return null;",
+      "  if (!Number.isFinite(y)) return null;"
+    ],
+    [
+      "r11-never-folds",
+      "src/series/geometry.ts",
+      "  return slotWidth * sanePixelsPerPoint(dpr) < 1;",
+      "  return false;"
+    ],
+    [
+      "r11-column-keeps-lowest-twice",
+      "src/series/geometry.ts",
+      "    if (y < this.#topY) {",
+      "    if (y < this.#topY && false) {"
+    ],
+    [
+      "r11-column-order-lost",
+      "src/series/geometry.ts",
+      "    else if (this.#topFirst) out.push(top, bottom);",
+      "    else if (true) out.push(top, bottom);"
+    ],
+    [
+      "r11-pine-line-unfolded",
+      "src/pine/series/paint.ts",
+      "      if (fold === null) path.push(next);\n      else fold.add(next, next.x, next.y, path);",
+      "      path.push(next);"
+    ],
+    [
+      "r11-pine-area-unfolded",
+      "src/pine/series/paint.ts",
+      "      const edge = folded(run, target);",
+      "      const edge = run;"
+    ],
+    [
+      "r11-pine-columns-unfolded",
+      "src/pine/series/paint.ts",
+      "  if (!sharesColumns(target.slotWidth, target.dpr)) return shown;",
+      "  return shown;"
+    ],
+    [
+      "r11-main-line-unfolded",
+      "src/series/paint.ts",
+      "      slotWidth,\n      frame.size.dpr,\n    ),\n  );",
+      "      Number.POSITIVE_INFINITY,\n      frame.size.dpr,\n    ),\n  );"
+    ],
+    [
+      "r11-scale-scan-drops-low",
+      "src/pine/series/geometry.ts",
+      "    if (low <= high) values.push(low, high);\n    const filled =",
+      "    if (low <= high) values.push(high);\n    const filled ="
+    ],
+    [
+      "r8-line-points-by-midpoint",
+      "src/overlay/resolve.ts",
+      "isLineChartSource(overlay.market.source) ? 'line' : 'candles',",
+      "'candles',"
+    ],
+    [
+      "r13-countdown-on-a-line",
+      "src/render/countdown.ts",
+      "  if (isLineChartSource(market.market.source)) return null;",
+      ""
+    ],
+    [
+      "r14-engine-rebuilds-whole",
+      "src/engine/engine.ts",
+      "      ? this.#constructed.update(candles, from, this.#chartType, this.#style, this.#wallClock())",
+      "      ? this.#constructed.update(candles, 0, this.#chartType, this.#style, this.#wallClock())"
+    ],
+    [
+      "r14-same-market-ignores-timeframe",
+      "src/api/frame.ts",
+      "  return marketKey(a.market) === marketKey(b.market) && a.timeframe === b.timeframe;",
+      "  return marketKey(a.market) === marketKey(b.market);"
+    ],
+    [
+      "r13-an-hour-in-minutes",
+      "src/render/countdown.ts",
+      "  if (left >= HOUR_MS) {",
+      "  if (left > HOUR_MS) {"
+    ],
+    [
+      "r13-days-hours-unpadded",
+      "src/render/countdown.ts",
+      "return `${days}d ${two(Math.floor((left % DAY_MS) / HOUR_MS))}h`;",
+      "return `${days}d ${Math.floor((left % DAY_MS) / HOUR_MS)}h`;"
+    ],
+    [
+      "r13-hours-looked-at-every-second",
+      "src/render/countdown.ts",
+      "const unit = left >= HOUR_MS ? MINUTE_MS : SECOND_MS;",
+      "const unit = left >= DAY_MS ? MINUTE_MS : SECOND_MS;"
+    ],
+    [
+      "r13-countdown-touches-the-tag",
+      "src/render/countdown.ts",
+      "const GAP = 2;",
+      "const GAP = 0;"
+    ],
+    [
+      "r13-countdown-at-the-tag-size",
+      "src/render/countdown.ts",
+      "const TEXT_SHARE = 0.85;",
+      "const TEXT_SHARE = 1;"
+    ],
+    [
+      "r13-countdown-in-the-tag-font",
+      "src/render/countdown.ts",
+      "    ctx.font = font;",
+      "    ctx.font = theme.priceFont;"
+    ],
+    [
+      "r13-countdown-white-outline",
+      "src/render/countdown.ts",
+      "    ctx.strokeStyle = tint;",
+      "    ctx.strokeStyle = '#ffffff';"
+    ],
+    [
+      "r13-countdown-white-text",
+      "src/render/countdown.ts",
+      "    ctx.fillStyle = tint;\n    ctx.textAlign = 'left';",
+      "    ctx.fillStyle = '#ffffff';\n    ctx.textAlign = 'left';"
+    ],
+    [
+      "r13-countdown-axis-wide",
+      "src/render/countdown.ts",
+      "const width = Math.min(run.width + 2 * PADDING_X, Math.max(priceAxis.width - 2 * TAG_INSET, 0));",
+      "const width = Math.max(priceAxis.width - 2 * TAG_INSET, 0);"
+    ],
+    [
+      "r13-digits-set-as-they-come",
+      "src/render/countdown.ts",
+      "  if (widths.every((width) => width === cell)) {",
+      "  if (widths.length > 0) {"
+    ],
+    [
+      "r13-digit-not-centred-in-its-cell",
+      "src/render/countdown.ts",
+      "      glyphs.push({ text: char, x: x + (cell - measure(char)) / 2 });",
+      "      glyphs.push({ text: char, x });"
+    ],
+    [
+      "r13-countdown-over-a-compared-tag",
+      "src/render/countdown.ts",
+      "taken.every((tag) => top + height <= tag.y - half || top >= tag.y + half)",
+      "taken.length >= 0"
+    ],
+    [
+      "r13-countdown-past-the-plot",
+      "src/render/countdown.ts",
+      "    top + height <= plot.y + plot.height &&",
+      ""
+    ],
+    [
+      "r13-countdown-never-above",
+      "src/render/countdown.ts",
+      "  return fits(above) ? above : null;",
+      "  return null;"
+    ],
+    [
+      "r17-a-line-takes-compared-markets",
+      "src/overlay/resolve.ts",
+      "    market === null\n      ? !isSyntheticChartType(chartType)\n      : takesOverlays(chartType, market.market.source);",
+      "    !isSyntheticChartType(chartType);"
+    ],
+    [
+      "r13-labels-cut-beside-the-countdown",
+      "src/render/index.ts",
+      "      countdown !== null &&\n      y + reach > countdown.top &&",
+      "      false &&\n      y + reach > countdown.top &&"
+    ],
+    [
+      "r13-countdown-without-its-background",
+      "src/render/countdown.ts",
+      "    ctx.fillStyle = axisBackground(ctx, frame);\n",
+      ""
+    ],
+    [
+      "r13-countdown-always-up",
+      "src/render/countdown.ts",
+      "tint: packedCss(rising ? up : down)",
+      "tint: packedCss(up)"
+    ],
+    [
+      "r13-label-glyphs-over-the-top",
+      "src/render/index.ts",
+      "      y + reach > countdown.top &&",
+      "      y > countdown.top &&"
+    ],
+    [
+      "r13-label-glyphs-under-the-foot",
+      "src/render/index.ts",
+      "      y - reach < countdown.top + countdown.height",
+      "      y < countdown.top + countdown.height"
+    ]
+  ]
+}

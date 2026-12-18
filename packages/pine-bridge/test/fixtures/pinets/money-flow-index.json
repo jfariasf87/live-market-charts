@@ -1,0 +1,3956 @@
+{
+  "script": "money-flow-index",
+  "pinets": "0.13.1",
+  "bars": { "count": 152, "spacingMs": 3600000, "walk": "syntheticBars" },
+  "declarationType": "indicator",
+  "inputsMeta": [
+    {
+      "id": "in_0",
+      "name": "Length",
+      "type": "int",
+      "defval": 14,
+      "varId": "length",
+      "title": "Length",
+      "display": "all",
+      "minval": 1
+    },
+    {
+      "id": "in_1",
+      "name": "Overbought",
+      "type": "int",
+      "defval": 80,
+      "varId": "upperLevel",
+      "title": "Overbought",
+      "display": "all",
+      "minval": 50,
+      "maxval": 100
+    },
+    {
+      "id": "in_2",
+      "name": "Oversold",
+      "type": "int",
+      "defval": 20,
+      "varId": "lowerLevel",
+      "title": "Oversold",
+      "display": "all",
+      "minval": 0,
+      "maxval": 50
+    }
+  ],
+  "steps": [
+    { "label": "history", "bars": 150, "nowMs": 1700540000000, "error": null, "alerts": [] },
+    { "label": "tick 1", "bars": 151, "nowMs": 1700540060000, "error": null, "alerts": [] },
+    { "label": "tick 2", "bars": 151, "nowMs": 1700540120000, "error": null, "alerts": [] },
+    { "label": "tick 2 again", "bars": 151, "nowMs": 1700540120001, "error": null, "alerts": [] },
+    { "label": "tick 3", "bars": 151, "nowMs": 1700540180000, "error": null, "alerts": [] },
+    { "label": "close", "bars": 151, "nowMs": 1700543600000, "error": null, "alerts": [] },
+    { "label": "next bar", "bars": 152, "nowMs": 1700547200000, "error": null, "alerts": [] }
+  ],
+  "final": {
+    "pineVersion": 6,
+    "length": 152,
+    "indicator": {
+      "title": "Money Flow Index",
+      "shorttitle": "",
+      "overlay": false,
+      "format": "inherit",
+      "precision": 10,
+      "scale": "points",
+      "max_bars_back": 0,
+      "timeframe": "",
+      "timeframe_gaps": true,
+      "explicit_plot_zorder": false,
+      "max_lines_count": 50,
+      "max_labels_count": 50,
+      "max_boxes_count": 50,
+      "calc_bars_count": 0,
+      "max_polylines_count": 50,
+      "dynamic_requests": false,
+      "behind_chart": true
+    },
+    "plots": {
+      "MFI": {
+        "data": [
+          {
+            "title": "MFI",
+            "time": 1700000000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700003600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700007200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700010800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700014400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700018000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700021600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700025200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700028800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700032400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700036000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700039600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700043200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700046800000,
+            "value": 74.982756489,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700050400000,
+            "value": 73.3087841284,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700054000000,
+            "value": 67.3710381175,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700057600000,
+            "value": 59.1299464562,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700061200000,
+            "value": 47.9309496839,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700064800000,
+            "value": 41.6850006888,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700068400000,
+            "value": 37.9587522696,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700072000000,
+            "value": 35.0399681672,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700075600000,
+            "value": 45.3607573667,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700079200000,
+            "value": 38.5843890197,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700082800000,
+            "value": 28.3606620907,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700086400000,
+            "value": 33.1745394133,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700090000000,
+            "value": 22.483737003,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700093600000,
+            "value": 33.4630653863,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700097200000,
+            "value": 33.5828932311,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700100800000,
+            "value": 34.4718262825,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700104400000,
+            "value": 33.0229693635,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700108000000,
+            "value": 32.8702842718,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700111600000,
+            "value": 33.4414238332,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700115200000,
+            "value": 32.1133429238,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700118800000,
+            "value": 30.8729571517,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700122400000,
+            "value": 28.8114561962,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700126000000,
+            "value": 21.6735579672,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700129600000,
+            "value": 30.0023494991,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700133200000,
+            "value": 31.1278801499,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700136800000,
+            "value": 21.8941187855,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700140400000,
+            "value": 22.8645087795,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700144000000,
+            "value": 9.0830646828,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700147600000,
+            "value": 8.7747780149,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700151200000,
+            "value": 19.0573345608,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700154800000,
+            "value": 27.1614932965,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700158400000,
+            "value": 33.4938085523,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700162000000,
+            "value": 44.7935554622,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700165600000,
+            "value": 51.7620149142,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700169200000,
+            "value": 59.946861288,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700172800000,
+            "value": 61.734106971,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700176400000,
+            "value": 64.8562353042,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700180000000,
+            "value": 59.6446547118,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700183600000,
+            "value": 57.3920603929,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700187200000,
+            "value": 57.7601029209,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700190800000,
+            "value": 55.6174110871,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700194400000,
+            "value": 66.0277812665,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700198000000,
+            "value": 68.5626050051,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700201600000,
+            "value": 65.6747783438,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700205200000,
+            "value": 64.9816770912,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700208800000,
+            "value": 63.889451869,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700212400000,
+            "value": 62.7634242465,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700216000000,
+            "value": 60.1639029827,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700219600000,
+            "value": 50.1367601706,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700223200000,
+            "value": 45.6081248375,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700226800000,
+            "value": 42.9697845481,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700230400000,
+            "value": 40.0633522532,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700234000000,
+            "value": 42.7544393914,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700237600000,
+            "value": 53.9798031191,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700241200000,
+            "value": 60.9961364625,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700244800000,
+            "value": 56.1819346194,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700248400000,
+            "value": 59.6538017638,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700252000000,
+            "value": 60.0487138227,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700255600000,
+            "value": 61.0882630579,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700259200000,
+            "value": 64.7034798657,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700262800000,
+            "value": 57.712390127,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700266400000,
+            "value": 61.171722671,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700270000000,
+            "value": 57.4049813729,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700273600000,
+            "value": 63.5946565786,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700277200000,
+            "value": 68.853237866,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700280800000,
+            "value": 67.4746615117,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700284400000,
+            "value": 68.008912592,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700288000000,
+            "value": 54.4344894298,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700291600000,
+            "value": 57.2029233495,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700295200000,
+            "value": 54.6820240938,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700298800000,
+            "value": 51.8962051822,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700302400000,
+            "value": 46.0643188369,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700306000000,
+            "value": 38.7119180531,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700309600000,
+            "value": 36.8772906821,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700313200000,
+            "value": 38.7796384769,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700316800000,
+            "value": 37.0772607443,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700320400000,
+            "value": 37.7035083795,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700324000000,
+            "value": 41.0726514712,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700327600000,
+            "value": 42.2297816706,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700331200000,
+            "value": 44.8333059639,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700334800000,
+            "value": 53.9947646504,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700338400000,
+            "value": 63.2501355139,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700342000000,
+            "value": 61.1029162026,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700345600000,
+            "value": 55.8069665571,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700349200000,
+            "value": 55.0150540425,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700352800000,
+            "value": 65.163352561,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700356400000,
+            "value": 73.8691494668,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700360000000,
+            "value": 75.4613256693,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700363600000,
+            "value": 69.7230574446,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700367200000,
+            "value": 70.9374507676,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700370800000,
+            "value": 72.8982358155,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700374400000,
+            "value": 65.5675852606,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700378000000,
+            "value": 63.6815303443,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700381600000,
+            "value": 67.4402523255,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700385200000,
+            "value": 67.578922219,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700388800000,
+            "value": 65.1229732633,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700392400000,
+            "value": 61.1942332623,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700396000000,
+            "value": 63.1197398021,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700399600000,
+            "value": 63.454716961,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700403200000,
+            "value": 52.7453090854,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700406800000,
+            "value": 42.7682361077,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700410400000,
+            "value": 32.0230693575,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700414000000,
+            "value": 33.4760764062,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700417600000,
+            "value": 33.2801675959,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700421200000,
+            "value": 41.7871085419,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700424800000,
+            "value": 48.2959843526,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700428400000,
+            "value": 50.3385312245,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700432000000,
+            "value": 52.0431808528,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700435600000,
+            "value": 44.1718035169,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700439200000,
+            "value": 44.3011241423,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700442800000,
+            "value": 41.7245968246,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700446400000,
+            "value": 49.0660215179,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700450000000,
+            "value": 51.8119906845,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700453600000,
+            "value": 62.9065066627,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700457200000,
+            "value": 72.9212268648,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700460800000,
+            "value": 76.7379955928,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700464400000,
+            "value": 81.2319985054,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700468000000,
+            "value": 80.1458328248,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700471600000,
+            "value": 79.3664826891,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700475200000,
+            "value": 70.7188859512,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700478800000,
+            "value": 60.42489873,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700482400000,
+            "value": 52.5252416626,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700486000000,
+            "value": 50.8096403619,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700489600000,
+            "value": 53.3449898844,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700493200000,
+            "value": 53.8578446986,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700496800000,
+            "value": 54.2731130398,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700500400000,
+            "value": 55.5710343861,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700504000000,
+            "value": 51.0726010254,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700507600000,
+            "value": 42.2662382961,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700511200000,
+            "value": 45.3995696068,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700514800000,
+            "value": 49.2608500458,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700518400000,
+            "value": 53.0560738783,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700522000000,
+            "value": 55.0408219038,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700525600000,
+            "value": 60.5049770913,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700529200000,
+            "value": 69.9836798266,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700532800000,
+            "value": 76.9873990027,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700536400000,
+            "value": 83.2858623844,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700540000000,
+            "value": 76.2528010617,
+            "options": { "color": "#9C27B0" }
+          },
+          {
+            "title": "MFI",
+            "time": 1700543600000,
+            "value": 76.6121164683,
+            "options": { "color": "#9C27B0" }
+          }
+        ],
+        "options": { "color": "#9C27B0", "linewidth": 2, "overlay": false },
+        "title": "MFI",
+        "_plotKey": "MFI",
+        "_callsiteId": "#0"
+      },
+      "Overbought": {
+        "data": [
+          {
+            "title": "Overbought",
+            "time": 1700000000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700003600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700007200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700010800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700014400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700018000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700021600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700025200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700028800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700032400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700036000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700039600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700043200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700046800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700050400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700054000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700057600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700061200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700064800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700068400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700072000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700075600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700079200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700082800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700086400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700090000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700093600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700097200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700100800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700104400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700108000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700111600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700115200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700118800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700122400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700126000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700129600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700133200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700136800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700140400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700144000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700147600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700151200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700154800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700158400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700162000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700165600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700169200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700172800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700176400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700180000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700183600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700187200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700190800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700194400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700198000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700201600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700205200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700208800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700212400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700216000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700219600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700223200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700226800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700230400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700234000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700237600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700241200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700244800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700248400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700252000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700255600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700259200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700262800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700266400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700270000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700273600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700277200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700280800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700284400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700288000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700291600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700295200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700298800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700302400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700306000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700309600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700313200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700316800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700320400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700324000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700327600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700331200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700334800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700338400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700342000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700345600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700349200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700352800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700356400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700360000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700363600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700367200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700370800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700374400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700378000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700381600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700385200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700388800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700392400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700396000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700399600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700403200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700406800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700410400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700414000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700417600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700421200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700424800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700428400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700432000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700435600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700439200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700442800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700446400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700450000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700453600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700457200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700460800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700464400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700468000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700471600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700475200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700478800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700482400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700486000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700489600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700493200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700496800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700500400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700504000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700507600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700511200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700514800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700518400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700522000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700525600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700529200000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700532800000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700536400000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700540000000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Overbought",
+            "time": 1700543600000,
+            "value": 80,
+            "options": { "color": "#787B86" }
+          }
+        ],
+        "options": { "color": "#787B86", "style": "hline", "overlay": false },
+        "title": "Overbought",
+        "_plotKey": "Overbought",
+        "_callsiteId": "#1"
+      },
+      "Midline": {
+        "data": [
+          {
+            "title": "Midline",
+            "time": 1700000000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700003600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700007200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700010800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700014400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700018000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700021600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700025200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700028800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700032400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700036000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700039600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700043200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700046800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700050400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700054000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700057600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700061200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700064800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700068400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700072000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700075600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700079200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700082800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700086400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700090000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700093600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700097200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700100800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700104400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700108000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700111600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700115200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700118800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700122400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700126000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700129600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700133200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700136800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700140400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700144000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700147600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700151200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700154800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700158400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700162000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700165600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700169200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700172800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700176400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700180000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700183600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700187200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700190800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700194400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700198000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700201600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700205200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700208800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700212400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700216000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700219600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700223200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700226800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700230400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700234000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700237600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700241200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700244800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700248400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700252000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700255600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700259200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700262800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700266400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700270000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700273600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700277200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700280800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700284400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700288000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700291600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700295200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700298800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700302400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700306000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700309600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700313200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700316800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700320400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700324000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700327600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700331200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700334800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700338400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700342000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700345600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700349200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700352800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700356400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700360000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700363600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700367200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700370800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700374400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700378000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700381600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700385200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700388800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700392400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700396000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700399600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700403200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700406800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700410400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700414000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700417600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700421200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700424800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700428400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700432000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700435600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700439200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700442800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700446400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700450000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700453600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700457200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700460800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700464400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700468000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700471600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700475200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700478800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700482400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700486000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700489600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700493200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700496800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700500400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700504000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700507600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700511200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700514800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700518400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700522000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700525600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700529200000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700532800000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700536400000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700540000000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          },
+          {
+            "title": "Midline",
+            "time": 1700543600000,
+            "value": 50,
+            "options": { "color": "#787B8666" }
+          }
+        ],
+        "options": { "color": "#787B8666", "style": "hline", "overlay": false },
+        "title": "Midline",
+        "_plotKey": "Midline",
+        "_callsiteId": "#2"
+      },
+      "Oversold": {
+        "data": [
+          {
+            "title": "Oversold",
+            "time": 1700000000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700003600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700007200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700010800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700014400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700018000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700021600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700025200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700028800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700032400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700036000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700039600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700043200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700046800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700050400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700054000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700057600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700061200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700064800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700068400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700072000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700075600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700079200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700082800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700086400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700090000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700093600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700097200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700100800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700104400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700108000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700111600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700115200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700118800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700122400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700126000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700129600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700133200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700136800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700140400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700144000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700147600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700151200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700154800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700158400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700162000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700165600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700169200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700172800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700176400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700180000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700183600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700187200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700190800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700194400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700198000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700201600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700205200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700208800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700212400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700216000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700219600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700223200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700226800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700230400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700234000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700237600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700241200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700244800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700248400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700252000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700255600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700259200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700262800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700266400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700270000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700273600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700277200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700280800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700284400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700288000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700291600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700295200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700298800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700302400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700306000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700309600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700313200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700316800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700320400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700324000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700327600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700331200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700334800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700338400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700342000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700345600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700349200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700352800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700356400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700360000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700363600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700367200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700370800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700374400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700378000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700381600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700385200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700388800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700392400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700396000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700399600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700403200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700406800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700410400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700414000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700417600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700421200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700424800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700428400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700432000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700435600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700439200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700442800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700446400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700450000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700453600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700457200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700460800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700464400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700468000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700471600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700475200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700478800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700482400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700486000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700489600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700493200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700496800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700500400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700504000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700507600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700511200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700514800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700518400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700522000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700525600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700529200000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700532800000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700536400000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700540000000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          },
+          {
+            "title": "Oversold",
+            "time": 1700543600000,
+            "value": 20,
+            "options": { "color": "#787B86" }
+          }
+        ],
+        "options": { "color": "#787B86", "style": "hline", "overlay": false },
+        "title": "Oversold",
+        "_plotKey": "Oversold",
+        "_callsiteId": "#3"
+      },
+      "Range": {
+        "title": "Range",
+        "plot1": "Overbought",
+        "plot2": "Oversold",
+        "data": [
+          { "time": 1700000000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700003600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700007200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700010800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700014400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700018000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700021600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700025200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700028800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700032400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700036000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700039600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700043200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700046800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700050400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700054000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700057600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700061200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700064800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700068400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700072000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700075600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700079200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700082800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700086400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700090000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700093600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700097200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700100800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700104400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700108000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700111600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700115200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700118800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700122400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700126000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700129600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700133200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700136800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700140400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700144000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700147600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700151200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700154800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700158400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700162000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700165600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700169200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700172800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700176400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700180000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700183600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700187200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700190800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700194400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700198000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700201600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700205200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700208800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700212400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700216000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700219600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700223200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700226800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700230400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700234000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700237600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700241200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700244800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700248400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700252000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700255600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700259200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700262800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700266400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700270000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700273600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700277200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700280800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700284400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700288000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700291600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700295200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700298800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700302400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700306000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700309600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700313200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700316800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700320400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700324000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700327600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700331200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700334800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700338400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700342000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700345600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700349200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700352800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700356400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700360000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700363600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700367200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700370800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700374400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700378000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700381600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700385200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700388800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700392400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700396000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700399600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700403200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700406800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700410400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700414000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700417600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700421200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700424800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700428400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700432000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700435600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700439200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700442800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700446400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700450000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700453600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700457200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700460800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700464400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700468000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700471600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700475200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700478800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700482400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700486000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700489600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700493200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700496800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700500400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700504000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700507600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700511200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700514800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700518400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700522000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700525600000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700529200000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700532800000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700536400000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700540000000, "value": null, "options": { "color": "#9C27B00F" } },
+          { "time": 1700543600000, "value": null, "options": { "color": "#9C27B00F" } }
+        ],
+        "options": {
+          "plot1": "Overbought",
+          "plot2": "Oversold",
+          "color": "#9C27B00F",
+          "style": "fill"
+        },
+        "_plotKey": "Range",
+        "_callsiteId": "#4"
+      },
+      "__labels__": {
+        "title": "__labels__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "label" } }],
+        "options": { "style": "label", "overlay": false }
+      },
+      "__lines__": {
+        "title": "__lines__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_line" } }],
+        "options": { "style": "drawing_line", "overlay": false }
+      },
+      "__boxes__": {
+        "title": "__boxes__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_box" } }],
+        "options": { "style": "drawing_box", "overlay": false }
+      },
+      "__linefills__": {
+        "title": "__linefills__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "linefill" } }],
+        "options": { "style": "linefill", "overlay": false }
+      },
+      "__polylines__": {
+        "title": "__polylines__",
+        "data": [
+          { "time": 1700000000000, "value": [], "options": { "style": "drawing_polyline" } }
+        ],
+        "options": { "style": "drawing_polyline", "overlay": false }
+      },
+      "__tables__": {
+        "title": "__tables__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "table" } }],
+        "options": { "style": "table", "overlay": true }
+      }
+    },
+    "strategy": null,
+    "alerts": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "cwd": "tools",
+  "test": "pnpm exec vitest run visible-text.test.ts",
+  "mutations": [
+    [
+      "has-letters-ignores-entities",
+      "visible-text.ts",
+      "const cleaned = text.replace(SYMBOL_ENTITIES, ' ');",
+      "const cleaned = text;"
+    ],
+    [
+      "has-letters-ascii-only",
+      "visible-text.ts",
+      "return /\\p{L}/u.test(cleaned);",
+      "return /[A-Za-z]/.test(cleaned);"
+    ],
+    [
+      "exempt-ignores-technical-rules",
+      "visible-text.ts",
+      "return TECHNICAL_EXEMPTIONS.some((rule) => rule.pattern.test(trimmed));",
+      "return false;"
+    ],
+    ["decode-escape-skips-unicode", "visible-text.ts", "if (esc === 'u') {", "if (false) {"],
+    ["visible-attr-missing-aria-label", "visible-text.ts", "  'aria-label',\n", ""],
+    ["visible-attr-missing-hint", "visible-text.ts", "  'hint',\n", ""],
+    [
+      "ternary-ignored",
+      "visible-text.ts",
+      "    const ternary = splitTernary(text);\n    if (ternary !== null) {",
+      "    const ternary = splitTernary(text);\n    if (false && ternary !== null) {"
+    ],
+    [
+      "nullish-fallback-ignored",
+      "visible-text.ts",
+      "(s[k] === '?' && s[k + 1] === '?') || (s[k] === '|' && s[k + 1] === '|') ? 2 : 0,",
+      "(s[k] === '|' && s[k + 1] === '|') ? 2 : 0,"
+    ],
+    [
+      "guarded-and-ignored",
+      "visible-text.ts",
+      "const guarded = splitTopLevel(text, (s, k) => (s[k] === '&' && s[k + 1] === '&' ? 2 : 0));",
+      "const guarded = { parts: [{ text, offset: 0 }] };"
+    ],
+    [
+      "jsx-child-string-skipped",
+      "visible-text.ts",
+      "checkOutputExpr(source.slice(exprStart, exprEnd), exprStart, 'jsx_child_string');",
+      "void exprStart; void exprEnd;"
+    ],
+    [
+      "jsx-text-skipped",
+      "visible-text.ts",
+      "        if (firstNonSpace !== -1 && !isExemptText(raw)) {\n          push('jsx_text', textStart + firstNonSpace, raw);\n        }",
+      "        void firstNonSpace;"
+    ],
+    [
+      "template-literal-skipped",
+      "visible-text.ts",
+      "        if (!exemptWhole && !isExemptText(joined)) {\n          push(kind, offset, text, attr);\n        }",
+      "        void exemptWhole; void joined;"
+    ],
+    [
+      "stale-exception-unreported",
+      "visible-text.ts",
+      "    if (!used.has(exception)) {\n      findings.push({",
+      "    if (false && !used.has(exception)) {\n      findings.push({"
+    ],
+    [
+      "whole-file-exception-ignored",
+      "visible-text.ts",
+      "const whole = exceptions.find((each) => each.text === undefined && covers(each, file.path));",
+      "const whole = undefined;"
+    ],
+    [
+      "generic-extends-treated-as-jsx",
+      "visible-text.ts",
+      "if (source.startsWith('extends', afterName) && !/[\\w$]/.test(source[afterName + 7] ?? '')) {",
+      "if (false && source.startsWith('extends', afterName)) {"
+    ]
+  ]
+}

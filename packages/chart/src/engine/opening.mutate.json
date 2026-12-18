@@ -1,0 +1,144 @@
+{
+  "cwd": "packages/chart",
+  "test": "pnpm exec vitest run src/engine/opening.test.ts src/engine/dom.test.ts src/engine/engine.test.ts",
+  "mutations": [
+    [
+      "control: a comment reworded changes nothing",
+      "src/engine/opening.ts",
+      " * candle's body is then three pixels and more, a shape and not a line.",
+      " * (control) candle's body is then three pixels or more."
+    ],
+    [
+      "the floor is a pixel wider",
+      "src/engine/opening.ts",
+      "export const OPENING_SLOT_PX = 5;",
+      "export const OPENING_SLOT_PX = 6;"
+    ],
+    [
+      "the floor is a pixel narrower",
+      "src/engine/opening.ts",
+      "export const OPENING_SLOT_PX = 5;",
+      "export const OPENING_SLOT_PX = 4;"
+    ],
+    [
+      "the free slots are not counted",
+      "src/engine/opening.ts",
+      "Math.floor(plotWidth / slot - free)",
+      "Math.floor(plotWidth / slot)"
+    ],
+    [
+      "one bar too many",
+      "src/engine/opening.ts",
+      "Math.floor(plotWidth / slot - free)",
+      "Math.ceil(plotWidth / slot - free)"
+    ],
+    [
+      "a negative margin adds bars",
+      "src/engine/opening.ts",
+      "Number.isFinite(reserved) ? Math.max(reserved, 0) : 0",
+      "Number.isFinite(reserved) ? reserved : 0"
+    ],
+    [
+      "more than the default on a wide plot",
+      "src/engine/opening.ts",
+      "return Math.min(Math.max(fit, MIN_VISIBLE_BARS), DEFAULT_VISIBLE_BARS);",
+      "return Math.max(fit, MIN_VISIBLE_BARS);"
+    ],
+    [
+      "fewer than a chart may show",
+      "src/engine/opening.ts",
+      "return Math.min(Math.max(fit, MIN_VISIBLE_BARS), DEFAULT_VISIBLE_BARS);",
+      "return Math.min(fit, DEFAULT_VISIBLE_BARS);"
+    ],
+    [
+      "a floor of nothing divides",
+      "src/engine/opening.ts",
+      "slot > 0 && Number.isFinite(plotWidth)",
+      "Number.isFinite(plotWidth)"
+    ],
+    [
+      "the page's chart has no floor",
+      "src/engine/dom.ts",
+      "    openingSlot: OPENING_SLOT_PX,\n",
+      ""
+    ],
+    [
+      "a zoom is not a choice",
+      "src/engine/engine.ts",
+      "    this.#opening &&= viewport.horizontal.visible === this.#viewport.horizontal.visible;\n",
+      ""
+    ],
+    [
+      "a pan is a choice",
+      "src/engine/engine.ts",
+      "    this.#opening &&= viewport.horizontal.visible === this.#viewport.horizontal.visible;",
+      "    this.#opening = false;"
+    ],
+    [
+      "another market keeps the count chosen",
+      "src/engine/engine.ts",
+      "    this.#viewport = DEFAULT_VIEWPORT;\n    this.#opening = true;",
+      "    this.#viewport = DEFAULT_VIEWPORT;"
+    ],
+    [
+      "the first bars do not fit the count",
+      "src/engine/engine.ts",
+      "    // The price axis is as wide as its labels: with bars, the plot's width is known.\n    this.#fitOpening();",
+      "    // The price axis is as wide as its labels: with bars, the plot's width is known."
+    ],
+    [
+      "the opening count is saved",
+      "src/engine/engine.ts",
+      "    if (!this.#opening) return saved;",
+      "    if (saved !== null) return saved;"
+    ],
+    [
+      "a saved count is fitted over",
+      "src/engine/engine.ts",
+      "this.#place(restored, viewport.visibleBars === undefined);",
+      "this.#place(restored, true);"
+    ],
+    [
+      "a saved view without a count is a choice",
+      "src/engine/engine.ts",
+      "this.#place(restored, viewport.visibleBars === undefined);",
+      "this.#place(restored, false);"
+    ],
+    [
+      "Reset leaves the count chosen",
+      "src/engine/engine.ts",
+      "this.#place(DEFAULT_VIEWPORT, true);",
+      "this.#place(DEFAULT_VIEWPORT, false);"
+    ],
+    [
+      "a chosen count is fitted over",
+      "src/engine/engine.ts",
+      "if (!this.#opening || slot === undefined) return false;",
+      "if (slot === undefined) return false;"
+    ],
+    [
+      "a chart with no width is fitted",
+      "src/engine/engine.ts",
+      "    if (!(plotWidth > 0)) return false;\n",
+      ""
+    ],
+    [
+      "a resize does not fit the count",
+      "src/engine/engine.ts",
+      "if (this.#fitOpening()) this.#viewportMoved('api');",
+      "if (false) this.#viewportMoved('api');"
+    ],
+    [
+      "a resize's fit is not said",
+      "src/engine/engine.ts",
+      "if (this.#fitOpening()) this.#viewportMoved('api');",
+      "this.#fitOpening();"
+    ],
+    [
+      "the view says the opening count",
+      "src/engine/engine.ts",
+      "this.#emit('viewportChanged', { viewport: this.getViewport(), cause, visibleTimes });",
+      "this.#emit('viewportChanged', { viewport: savedViewport(this.#viewport), cause, visibleTimes });"
+    ]
+  ]
+}

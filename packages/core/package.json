@@ -1,0 +1,23 @@
+{
+  "name": "@md/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "Pure domain logic: market data folding, chart maths, drawing geometry, alerts, paper trading, portfolio, watchlists, search.",
+  "exports": {
+    "./*": "./src/*/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "check": "tsc -p tsconfig.json && biome check . && vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@md/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@md/testkit": "workspace:*",
+    "fast-check": "catalog:"
+  }
+}

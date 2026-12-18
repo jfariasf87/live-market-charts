@@ -1,0 +1,207 @@
+{
+  "cwd": "packages/chart",
+  "test": "pnpm exec vitest run src/pine src/engine src/render src/crosshair",
+  "mutations": [
+    [
+      "r1-first-bar-time-ignored",
+      "src/pine/series/geometry.ts",
+      "const anchored = typeof time === 'number' ? barOpenedAt(bars, time) : null;",
+      "const anchored = null;"
+    ],
+    [
+      "r1-bar-search-goes-the-wrong-way",
+      "src/pine/series/geometry.ts",
+      "if (open < timeMs) low = middle + 1;",
+      "if (open > timeMs) low = middle + 1;"
+    ],
+    [
+      "r1-tail-counts-backwards",
+      "src/pine/series/geometry.ts",
+      "return outputStart(pine, bars) + pine.barCount - end;",
+      "return outputStart(pine, bars) - pine.barCount + end;"
+    ],
+    [
+      "r1-future-slots-from-the-output-end",
+      "src/pine/series/geometry.ts",
+      "return Math.min(Math.max(reach - lastBar + tail, 0), cap);",
+      "return Math.min(Math.max(reach - lastBar, 0), cap);"
+    ],
+    [
+      "r1-bar-colours-right-aligned",
+      "src/pine/series/bar-colors.ts",
+      "const tails = outputs.map((pine) => outputTail(pine, frame.bars, end));",
+      "const tails = outputs.map(() => 0);"
+    ],
+    [
+      "r1-tooltip-reads-against-the-newest",
+      "src/crosshair/values-tooltip.ts",
+      "outputStart(output, frame.bars) + output.barCount",
+      "outputStart(output, frame.bars) + output.barCount + 1"
+    ],
+    [
+      "r1-readout-reads-against-the-newest",
+      "src/crosshair/readout.ts",
+      "outputStart(instance.output, frame.bars) + instance.output.barCount",
+      "outputStart(instance.output, frame.bars) + instance.output.barCount + 1"
+    ],
+    [
+      "r1-view-drops-the-time",
+      "src/pine/store-adapter/index.ts",
+      "return store.firstBarTime ?? null;",
+      "return null;"
+    ],
+    [
+      "r1-forced-half-drops-the-time",
+      "src/pine/store-adapter/index.ts",
+      "firstBarTime: output.firstBarTime ?? null,",
+      "firstBarTime: null,"
+    ],
+    [
+      "r4-right-extension-ignored",
+      "src/pine/series/geometry.ts",
+      "extendsRight(extend) ? Number.POSITIVE_INFINITY",
+      "extendsLeft(extend) ? Number.POSITIVE_INFINITY"
+    ],
+    [
+      "r4-slope-not-followed",
+      "src/pine/series/geometry.ts",
+      "return [at(low), at(high)];",
+      "return [line.y1, line.y2];"
+    ],
+    [
+      "r4-box-extension-ignored",
+      "src/pine/series/geometry.ts",
+      "const [from, to] = extendedSpan(item.left, item.right, item.extend);",
+      "const [from, to] = extendedSpan(item.left, item.right, 'none');"
+    ],
+    [
+      "tz-hours-not-stepped",
+      "src/engine/time-axis.ts",
+      "return days * 24 + Math.floor(clock.hour / step.count);",
+      "return days * 24 + clock.hour;"
+    ],
+    [
+      "tz-month-labelled-as-a-day",
+      "src/engine/time-axis.ts",
+      "if (at.month !== before.month) return 'month';",
+      "if (at.month !== before.month) return 'day';"
+    ],
+    [
+      "tz-day-label-turned-round",
+      "src/engine/time-axis.ts",
+      "return `${pad(clock.month)}-${pad(clock.day)}`;",
+      "return `${pad(clock.day)}-${pad(clock.month)}`;"
+    ],
+    [
+      "tz-crowded-larger-unit-dropped",
+      "src/engine/time-axis.ts",
+      "if (RANKS[rank] > RANKS[previous.rank]) ticks[ticks.length - 1] = tick;",
+      "if (RANKS[rank] < RANKS[previous.rank]) ticks[ticks.length - 1] = tick;"
+    ],
+    [
+      "tz-step-ignores-the-spacing",
+      "src/engine/time-axis.ts",
+      "return TICK_STEPS.find((step) => step.ms >= wanted && step.ms >= barMs) ?? last;",
+      "return TICK_STEPS.find((step) => step.ms >= barMs) ?? last;"
+    ],
+    [
+      "tz-first-bar-always-a-tick",
+      "src/engine/time-axis.ts",
+      "before === null ? startsPeriod(at, step)",
+      "before === null ? true"
+    ],
+    [
+      "tz-daily-bars-in-the-zone",
+      "src/engine/frame.ts",
+      "if (market !== null) return zoneClock(isIntraday(market.timeframe) ? zone : 'UTC');",
+      "if (market !== null) return zoneClock(zone);"
+    ],
+    [
+      "tz-zone-name-off-the-end",
+      "src/engine/frame.ts",
+      "x: timeAxis.x + timeAxis.width - zoneWidth,",
+      "x: timeAxis.x + timeAxis.width - zoneWidth - 1,"
+    ],
+    ["tz-ticks-kept-across-zones", "src/engine/frame.ts", "ticked.zone === clock.zone", "true"],
+    [
+      "tz-labels-run-under-the-zone",
+      "src/render/index.ts",
+      "const right = place === null ? plot.x + plot.width : place.x;",
+      "const right = plot.x + plot.width;"
+    ],
+    [
+      "cd-a-minute-in-seconds",
+      "src/render/countdown.ts",
+      "if (seconds < 60) return String(seconds);",
+      "if (seconds <= 60) return String(seconds);"
+    ],
+    [
+      "cd-a-day-in-hours",
+      "src/render/countdown.ts",
+      "if (left >= DAY_MS) {",
+      "if (left > DAY_MS) {"
+    ],
+    [
+      "cd-hours-minutes-unpadded",
+      "src/render/countdown.ts",
+      "return `${hours}h ${two(Math.floor((left % HOUR_MS) / MINUTE_MS))}m`;",
+      "return `${hours}h ${Math.floor((left % HOUR_MS) / MINUTE_MS)}m`;"
+    ],
+    ["cd-renko-counts-down", "src/render/countdown.ts", "  'renko',", ""],
+    [
+      "cd-shown-at-the-close",
+      "src/render/countdown.ts",
+      "if (!(left > 0)) return null;",
+      "if (left < 0) return null;"
+    ],
+    [
+      "cd-hours-change-every-second",
+      "src/render/countdown.ts",
+      "const unit = left >= HOUR_MS ? MINUTE_MS : SECOND_MS;",
+      "const unit = SECOND_MS;"
+    ],
+    [
+      "cd-drawn-over-the-tag",
+      "src/render/countdown.ts",
+      "const below = Math.round(y + half + GAP);",
+      "const below = Math.round(y - half);"
+    ],
+    [
+      "cd-repaints-when-nothing-changed",
+      "src/engine/engine.ts",
+      "if (text === this.#countdownText) return false;",
+      "if (text !== this.#countdownText) return false;"
+    ],
+    ["img-keeps-pointer", "src/engine/engine.ts", "pointer: null,", "pointer: frame.pointer,"],
+    [
+      "img-keeps-selection",
+      "src/engine/engine.ts",
+      "...frame.drawings,\n        selected: [],",
+      "...frame.drawings,\n        selected: frame.drawings.selected,"
+    ],
+    [
+      "img-keeps-hovered",
+      "src/engine/engine.ts",
+      "selected: [],\n        hovered: null,",
+      "selected: [],\n        hovered: frame.drawings.hovered,"
+    ],
+    [
+      "img-keeps-armed",
+      "src/engine/engine.ts",
+      "hovered: null,\n        armed: null,\n      },",
+      "hovered: null,\n        armed: frame.drawings.armed,\n      },"
+    ],
+    [
+      "img-ignores-requested-dpr",
+      "src/engine/engine.ts",
+      "if (pixelRatio !== undefined && Number.isFinite(pixelRatio) && pixelRatio > 0) {",
+      "if (false) {"
+    ],
+    [
+      "img-paints-overlay-layers",
+      "src/engine/engine.ts",
+      "for (const layer of this.layers.layersOf('scene')) layer.paint(ctx, snapshot);",
+      "for (const layer of this.layers.layersOf('overlay')) layer.paint(ctx, snapshot);"
+    ]
+  ]
+}

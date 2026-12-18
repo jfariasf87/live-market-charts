@@ -1,0 +1,21 @@
+//@version=6
+// Retracement levels of the last 60 bars' range, deleted and drawn again on every bar and tick
+// with a label at each, so their handles change all the time.
+indicator("Range levels", overlay = true, max_lines_count = 20, max_labels_count = 20)
+
+var levels = array.new<line>()
+var names = array.new<label>()
+ratios = array.from(0.0, 0.236, 0.382, 0.5, 0.618, 1.0)
+
+top = ta.highest(high, 60)
+bottom = ta.lowest(low, 60)
+
+while array.size(levels) > 0
+    line.delete(array.pop(levels))
+while array.size(names) > 0
+    label.delete(array.pop(names))
+
+for ratio in ratios
+    price = top - (top - bottom) * ratio
+    array.push(levels, line.new(bar_index - 60, price, bar_index, price, color = ratio == 0.5 ? color.orange : color.gray, style = ratio == 0.5 ? line.style_solid : line.style_dashed))
+    array.push(names, label.new(bar_index, price, str.tostring(ratio * 100, "#.#") + "%", style = label.style_label_left, color = color(na), textcolor = color.gray, size = size.tiny))

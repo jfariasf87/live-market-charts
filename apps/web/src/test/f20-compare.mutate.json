@@ -1,0 +1,114 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/layout/compareStatus.test.ts src/features/layout/layout.test.tsx",
+  "mutations": [
+    [
+      "failed-said-loading",
+      "src/features/layout/compareStatus.ts",
+      "  if (feed?.phase === 'failed') {\n    return note(words.failed, { detail: feed.problem?.message ?? null, retry: 'history' });\n  }\n",
+      ""
+    ],
+    [
+      "failed-without-reason",
+      "src/features/layout/compareStatus.ts",
+      "detail: feed.problem?.message ?? null,",
+      "detail: null,"
+    ],
+    [
+      "empty-said-loading",
+      "src/features/layout/compareStatus.ts",
+      "  if (feed?.phase === 'empty') return note(words.empty);\n",
+      ""
+    ],
+    [
+      "notices-unsaid",
+      "src/features/layout/compareStatus.ts",
+      "    if (notice === undefined) continue;",
+      "    if (notice === undefined || kind !== '') continue;"
+    ],
+    [
+      "notices-as-they-came",
+      "src/features/layout/compareStatus.ts",
+      "  for (const kind of NOTICE_KINDS) {\n    const notice = feed?.notices.find((each) => each.kind === kind);",
+      "  for (const notice of feed?.notices ?? []) {\n    const kind = notice.kind;"
+    ],
+    [
+      "gap-said-older",
+      "src/features/layout/compareStatus.ts",
+      "kind === 'gap' ? words.gap : words.older",
+      "words.older"
+    ],
+    [
+      "notice-not-retried",
+      "src/features/layout/compareStatus.ts",
+      "{ detail: notice.message, retry: kind, stale: kind === 'live' }",
+      "{ detail: notice.message, retry: null, stale: kind === 'live' }"
+    ],
+    [
+      "never-stale",
+      "src/features/layout/compareStatus.ts",
+      "stale: kind === 'live' }",
+      "stale: false }"
+    ],
+    [
+      "blocked-after-data",
+      "src/features/layout/compareStatus.ts",
+      "    case 'blocked':\n      return note(words.blocked);\n    case 'unsupported':",
+      "    case 'unsupported':"
+    ],
+    [
+      "feed-state-dropped",
+      "src/features/chart/ChartView.tsx",
+      "onState: (state) => setOverlayFeedStates((held) => new Map(held).set(id, state)),",
+      "onState: () => {},"
+    ],
+    [
+      "statuses-not-told",
+      "src/features/chart/ChartView.tsx",
+      "    onCompareStatus?.(compareStatuses);\n",
+      ""
+    ],
+    [
+      "history-retry-as-live",
+      "src/features/chart/ChartView.tsx",
+      "if (what === 'history') held?.retry();",
+      "if (what === 'history') held?.retryNotice('live');"
+    ],
+    [
+      "notice-retry-dropped",
+      "src/features/chart/ChartView.tsx",
+      "            else held?.retryNotice(what);\n",
+      ""
+    ],
+    [
+      "stale-price-hidden",
+      "src/features/layout/ComparePopover.tsx",
+      "const shown = (note === null || note.stale) && overlay.visible ? last : null;",
+      "const shown = note === null && overlay.visible ? last : null;"
+    ],
+    [
+      "retry-goes-for-history",
+      "src/features/layout/ComparePopover.tsx",
+      "onClick={() => status.retry(what)}",
+      "onClick={() => status.retry('history')}"
+    ],
+    [
+      "strip-without-retry",
+      "src/features/layout/ComparePopover.tsx",
+      "            <RetryButton name={name} note={note} status={status} />\n            <button",
+      "            <button"
+    ],
+    [
+      "menu-without-retry",
+      "src/features/layout/ComparePopover.tsx",
+      "                    <RetryButton name={name} note={note} status={status} />\n                    <select",
+      "                    <select"
+    ],
+    [
+      "overlay-feed-in-english",
+      "src/features/chart/ChartView.tsx",
+      "        messages: () => messagesRef.current,\n      });\n      activeFeeds.set(id",
+      "      });\n      activeFeeds.set(id"
+    ]
+  ]
+}

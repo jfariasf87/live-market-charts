@@ -1,0 +1,24 @@
+{
+  "name": "@md/drawings",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "Drawing-tool framework and the v1 drawing tools.",
+  "exports": {
+    "./*": "./src/*/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "check": "tsc -p tsconfig.json && biome check . && vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@md/chart": "workspace:*",
+    "@md/core": "workspace:*",
+    "@md/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@md/testkit": "workspace:*"
+  }
+}

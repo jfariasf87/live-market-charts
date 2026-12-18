@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2024", "dom"],
+    "types": ["node"]
+  },
+  "include": [
+    "*.ts",
+    "fixtures/**/*.ts",
+    "support/**/*.ts",
+    "flows/**/*.ts",
+    "visual/**/*.ts",
+    "perf/**/*.ts",
+    "readme/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

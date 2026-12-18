@@ -1,0 +1,157 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/layout/timeline.test.ts src/features/layout/session.test.ts src/features/layout/layout.test.tsx",
+  "mutations": [
+    [
+      "control: a comment reworded changes nothing",
+      "src/features/layout/LayoutUndoBridge.tsx",
+      "  // Undo takes the newest step; Redo the one undone last, which is the oldest of those undone.",
+      "  // (control) Undo takes the newest step, Redo the last one undone: the oldest undone."
+    ],
+    [
+      "Undo takes the oldest of the two",
+      "src/features/layout/LayoutUndoBridge.tsx",
+      "(undoing ? layout > theirs : layout < theirs)",
+      "(undoing ? layout < theirs : layout < theirs)"
+    ],
+    [
+      "Redo takes the first undone",
+      "src/features/layout/LayoutUndoBridge.tsx",
+      "(undoing ? layout > theirs : layout < theirs)",
+      "(undoing ? layout > theirs : layout > theirs)"
+    ],
+    [
+      "the page undoes the layout only (the bug)",
+      "src/features/layout/LayoutUndoBridge.tsx",
+      "if (step === null || drawing === null) return undoing ? session.undo() : session.redo();",
+      "if (step !== undefined || drawing === null) return undoing ? session.undo() : session.redo();"
+    ],
+    [
+      "the drawing step stays off its chart",
+      "src/features/layout/LayoutUndoBridge.tsx",
+      "    session.setActiveChart(chart.id);\n",
+      ""
+    ],
+    [
+      "the first chart of the market over the active one",
+      "src/features/layout/LayoutUndoBridge.tsx",
+      "charts.find((each) => each.id === activeChartId && shows(each)) ?? charts.find(shows);",
+      "charts.find(shows);"
+    ],
+    [
+      "a step no chart shows is kept, and Undo stops at it",
+      "src/features/layout/LayoutUndoBridge.tsx",
+      "      drawing.history.forget((each) => each.market === step.market);\n      continue;",
+      "      return false;"
+    ],
+    [
+      "the buttons undo the layout only",
+      "src/features/layout/LayoutUndoBridge.tsx",
+      "canUndo: state.canUndo || (history?.canUndo ?? false),",
+      "canUndo: state.canUndo,"
+    ],
+    [
+      "the buttons redo the layout only",
+      "src/features/layout/LayoutUndoBridge.tsx",
+      "canRedo: state.canRedo || (history?.canRedo ?? false),",
+      "canRedo: state.canRedo,"
+    ],
+    [
+      "the title names the layout’s step for a drawing",
+      "src/features/layout/LayoutUndoBridge.tsx",
+      "if (drawingTurn(session, drawing, undoing) !== null) return m.layout.undo.steps.editDrawings;",
+      "if (drawingTurn(session, drawing, !undoing) !== null) return m.layout.undo.steps.editDrawings;"
+    ],
+    ["the keys take no drawing step", "src/features/chart/ChartPage.tsx", "  useUndoKeys();\n", ""],
+    [
+      "the drawings keep their own order",
+      "src/features/chart/ChartPage.tsx",
+      "      timeline={session.timeline}\n",
+      ""
+    ],
+    [
+      "a restyle folds across a layout change",
+      "src/features/drawing-ui/history.ts",
+      "    this.#redo = [];\n    this.#run = null;\n  }\n\n  clear(): void {",
+      "    this.#redo = [];\n  }\n\n  clear(): void {"
+    ],
+    [
+      "a drawing leaves the layout’s redo line",
+      "src/features/drawing-ui/history.ts",
+      "    this.#run = run ?? null;\n    this.#timeline.took(this);",
+      "    this.#run = run ?? null;\n    this.#timeline.changed();"
+    ],
+    [
+      "the drawings keep their redo line",
+      "src/features/drawing-ui/history.ts",
+      "  endRedoLine(): void {\n    this.#redo = [];\n    this.#run = null;\n  }",
+      "  endRedoLine(): void {\n    this.#run = null;\n  }"
+    ],
+    [
+      "an undo of a drawing tells no one",
+      "src/features/drawing-ui/history.ts",
+      "    to.push(entry);\n    this.#timeline.changed();",
+      "    to.push(entry);"
+    ],
+    [
+      "another layout keeps the drawings",
+      "src/features/drawing-ui/history.ts",
+      "    for (const member of this.#members) member.clear();",
+      ""
+    ],
+    [
+      "a history that left is still cleared",
+      "src/features/drawing-ui/history.ts",
+      "      this.#members.delete(member);",
+      ""
+    ],
+    [
+      "a settings burst joins across a drawing",
+      "src/features/layout/history.ts",
+      "      this.#timeline.isLatest(last.stamp);",
+      "      true;"
+    ],
+    [
+      "a layout change leaves the drawings’ redo line",
+      "src/features/layout/history.ts",
+      "    this.#redo = [];\n    this.#timeline.took(this);",
+      "    this.#redo = [];\n    this.#timeline.changed();"
+    ],
+    [
+      "the layout keeps its redo line after a drawing",
+      "src/features/layout/history.ts",
+      "  endRedoLine(): void {\n    this.#redo = [];\n  }",
+      "  endRedoLine(): void {}"
+    ],
+    [
+      "the layout’s state misses the ended redo line",
+      "src/features/layout/session.ts",
+      "        this.#history.endRedoLine();\n        this.#emit();",
+      "        this.#history.endRedoLine();"
+    ],
+    [
+      "another layout keeps the drawings’ steps",
+      "src/features/layout/session.ts",
+      "    this.timeline.clear();",
+      "    this.#history.clear();"
+    ],
+    [
+      "the drawing history joins no timeline",
+      "src/features/drawing-ui/context.tsx",
+      "  useEffect(() => history.join(), [history]);\n",
+      ""
+    ],
+    [
+      "a step asked of a loading market is never done",
+      "src/features/drawing-ui/context.tsx",
+      "      if (pending?.market !== made.key || made.getState().phase !== 'ready') return;",
+      "      return;"
+    ],
+    [
+      "a step of the market shown waits for ever",
+      "src/features/drawing-ui/context.tsx",
+      "      if (session?.key === key && session.getState().phase === 'ready') {",
+      "      if (false) {"
+    ]
+  ]
+}

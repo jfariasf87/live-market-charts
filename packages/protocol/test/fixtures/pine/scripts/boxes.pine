@@ -1,0 +1,21 @@
+//@version=6
+// One box per 24-bar day spanning its range so far, grown on every bar and tick, with its number
+// written in the corner. The cap keeps the last twelve days.
+indicator("Daily ranges", overlay = true, max_boxes_count = 12)
+
+var box day = na
+var float top = na
+var float bottom = na
+
+if bar_index % 24 == 0
+    top := high
+    bottom := low
+    day := box.new(bar_index, top, bar_index, bottom, border_color = color.blue, bgcolor = color.new(color.blue, 90), border_style = line.style_dotted, text = "Day " + str.tostring(math.floor(bar_index / 24)), text_color = color.navy, text_size = size.small, text_halign = text.align_right, text_valign = text.align_top)
+else
+    top := math.max(top, high)
+    bottom := math.min(bottom, low)
+
+box.set_top(day, top)
+box.set_bottom(day, bottom)
+box.set_right(day, bar_index)
+box.set_bgcolor(day, close >= open ? color.new(color.green, 90) : color.new(color.red, 90))

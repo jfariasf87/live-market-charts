@@ -1,0 +1,96 @@
+{
+  "cwd": "packages/chart",
+  "test": "pnpm exec vitest run src/overlay src/crosshair",
+  "mutations": [
+    [
+      "on-axis-main-only",
+      "src/overlay/resolve.ts",
+      "  return line.mapping.kind === 'main' || line.mapping.kind === 'price';\n}",
+      "  return line.mapping.kind === 'main';\n}"
+    ],
+    [
+      "price-line-not-drawn",
+      "src/overlay/resolve.ts",
+      "  if (line.mapping.kind === 'main' || line.mapping.kind === 'price') {\n    const rebased",
+      "  if (line.mapping.kind === 'main') {\n    const rebased"
+    ],
+    [
+      "price-text-not-axis",
+      "src/overlay/resolve.ts",
+      "return line.mapping.kind === 'price' ? axis(value) : price(value);",
+      "return price(value);"
+    ],
+    [
+      "every-text-axis",
+      "src/overlay/resolve.ts",
+      "return line.mapping.kind === 'price' ? axis(value) : price(value);",
+      "return axis(value);"
+    ],
+    [
+      "extent-skips-price",
+      "src/overlay/resolve.ts",
+      "    if (line.state !== 'drawn' || !onChartAxis(line)) continue;\n    for (const value of line.values) {",
+      "    if (line.state !== 'drawn' || line.mapping.kind !== 'main') continue;\n    for (const value of line.values) {"
+    ],
+    [
+      "axis-texts-skip-price",
+      "src/overlay/resolve.ts",
+      "if (line.state !== 'drawn' || !line.overlay.showLabel || !onChartAxis(line)) continue;",
+      "if (line.state !== 'drawn' || !line.overlay.showLabel || line.mapping.kind !== 'main') continue;"
+    ],
+    [
+      "axis-texts-as-prices",
+      "src/overlay/resolve.ts",
+      "texts.push(overlayLineText(line, last.value, mode, price, axis));",
+      "texts.push(overlayLineText(line, last.value, mode, price));"
+    ],
+    [
+      "contributor-writes-prices",
+      "src/overlay/index.ts",
+      "      (price) => tagLabel(basis, format, price),\n",
+      ""
+    ],
+    [
+      "tag-written-as-price",
+      "src/overlay/tags.ts",
+      "      frame.format.price,\n      frame.format.tag,\n",
+      "      frame.format.price,\n"
+    ],
+    [
+      "price-tag-inside-plot",
+      "src/overlay/tags.ts",
+      "(onChartAxis(line) ? axis : inside).push(",
+      "(line.mapping.kind === 'main' ? axis : inside).push("
+    ],
+    [
+      "change-never-switches",
+      "src/overlay/rules.ts",
+      "  if (!had && has) return modeAfterAdding(before, mode);\n",
+      ""
+    ],
+    [
+      "change-never-reverts",
+      "src/overlay/rules.ts",
+      "  if (had && !has) return revertsToRegular(mode) ? 'regular' : mode;\n",
+      ""
+    ],
+    [
+      "change-reverts-log",
+      "src/overlay/rules.ts",
+      "  if (had && !has) return revertsToRegular(mode) ? 'regular' : mode;",
+      "  if (had && !has) return 'regular';"
+    ],
+    [
+      "change-skips-last-market",
+      "src/overlay/rules.ts",
+      "  return modeAfterEditing(after, mode);\n}\n\n/**\n * Whether the axis cannot",
+      "  return mode;\n}\n\n/**\n * Whether the axis cannot"
+    ],
+    [
+      "price-counts-as-rebased",
+      "src/overlay/rules.ts",
+      "return overlays.some((overlay) => overlay.scale.kind === 'main');\n}",
+      "return overlays.some((overlay) => overlay.scale.kind !== 'own');\n}"
+    ]
+  ]
+}

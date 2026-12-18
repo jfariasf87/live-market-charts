@@ -1,0 +1,93 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/outbound src/webhooks/delivery",
+  "mutations": [
+    [
+      "literal addresses not checked",
+      "src/outbound/send.ts",
+      "isIP(literal) !== 0 && !mayReach(literal)",
+      "isIP(literal) !== 0 && literal === ''"
+    ],
+    [
+      "brackets kept",
+      "src/outbound/send.ts",
+      "url.hostname.replace(/^\\[|\\]$/g, '')",
+      "url.hostname"
+    ],
+    [
+      "lookups not checked",
+      "src/outbound/send.ts",
+      "!addresses.every(({ address }) => mayReach(address))",
+      "addresses.length === 0"
+    ],
+    [
+      "one public address is enough",
+      "src/outbound/send.ts",
+      "!addresses.every(",
+      "!addresses.some("
+    ],
+    ["own lookup not used", "src/outbound/send.ts", "          lookup,\n", ""],
+    ["calling off ignored", "src/outbound/send.ts", "          signal,\n", ""],
+    [
+      "default headers win",
+      "src/outbound/send.ts",
+      "{ ...DEFAULT_HEADERS, ...Object.fromEntries(headers) }",
+      "{ ...Object.fromEntries(headers), ...DEFAULT_HEADERS }"
+    ],
+    [
+      "one-address lookups get a list",
+      "src/outbound/send.ts",
+      "else if (options.all === true) callback(null, addresses);",
+      "else if (options.all !== false) callback(null, addresses);"
+    ],
+    [
+      "metadata address open",
+      "src/outbound/address.ts",
+      "  ['169.254.0.0', 16], // link-local: cloud metadata\n",
+      ""
+    ],
+    [
+      "carrier NAT open",
+      "src/outbound/address.ts",
+      "  ['100.64.0.0', 10], // carrier NAT, and Tailscale's addresses\n",
+      ""
+    ],
+    [
+      "NAT64 not unwrapped",
+      "src/outbound/address.ts",
+      "  if (nat64.check(bare, 'ipv6')) {",
+      "  if (bare === '') {"
+    ],
+    [
+      "6to4 open",
+      "src/outbound/address.ts",
+      "  ['2002::', 16], // 6to4: an IPv4 address inside\n",
+      ""
+    ],
+    ["all of IPv6 public", "src/outbound/address.ts", "publicV6.check(bare, 'ipv6') && ", ""],
+    [
+      "allowed networks ignored",
+      "src/outbound/address.ts",
+      "return family !== 0 && list.check(",
+      "return family < 0 && list.check("
+    ],
+    [
+      "prefix too long accepted",
+      "src/outbound/address.ts",
+      "  if (prefix > bits) return undefined;\n",
+      ""
+    ],
+    [
+      "refusal reported as a network failure",
+      "src/webhooks/transport.ts",
+      "        if (error instanceof PrivateAddressError) return { kind: 'private_address' };\n",
+      ""
+    ],
+    [
+      "refusal tried again",
+      "src/webhooks/delivery.ts",
+      "if (outcome.kind === 'network_failure') return true;",
+      "if (outcome.kind === 'network_failure' || outcome.kind === 'private_address') return true;"
+    ]
+  ]
+}

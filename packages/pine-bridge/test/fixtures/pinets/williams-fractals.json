@@ -1,0 +1,786 @@
+{
+  "script": "williams-fractals",
+  "pinets": "0.13.1",
+  "bars": { "count": 152, "spacingMs": 3600000, "walk": "syntheticBars" },
+  "declarationType": "indicator",
+  "inputsMeta": [
+    {
+      "id": "in_0",
+      "name": "Bars on each side",
+      "type": "int",
+      "defval": 2,
+      "varId": "periods",
+      "title": "Bars on each side",
+      "display": "all",
+      "minval": 1
+    }
+  ],
+  "steps": [
+    { "label": "history", "bars": 150, "nowMs": 1700540000000, "error": null, "alerts": [] },
+    { "label": "tick 1", "bars": 151, "nowMs": 1700540060000, "error": null, "alerts": [] },
+    { "label": "tick 2", "bars": 151, "nowMs": 1700540120000, "error": null, "alerts": [] },
+    { "label": "tick 2 again", "bars": 151, "nowMs": 1700540120001, "error": null, "alerts": [] },
+    { "label": "tick 3", "bars": 151, "nowMs": 1700540180000, "error": null, "alerts": [] },
+    { "label": "close", "bars": 151, "nowMs": 1700543600000, "error": null, "alerts": [] },
+    { "label": "next bar", "bars": 152, "nowMs": 1700547200000, "error": null, "alerts": [] }
+  ],
+  "final": {
+    "pineVersion": 6,
+    "length": 152,
+    "indicator": {
+      "title": "Williams Fractals",
+      "shorttitle": "",
+      "overlay": true,
+      "format": "inherit",
+      "precision": 10,
+      "scale": "points",
+      "max_bars_back": 0,
+      "timeframe": "",
+      "timeframe_gaps": true,
+      "explicit_plot_zorder": false,
+      "max_lines_count": 50,
+      "max_labels_count": 50,
+      "max_boxes_count": 50,
+      "calc_bars_count": 0,
+      "max_polylines_count": 50,
+      "dynamic_requests": false,
+      "behind_chart": true
+    },
+    "plots": {
+      "Up fractal": {
+        "data": [
+          { "title": "Up fractal", "time": 1700000000000, "value": false },
+          { "title": "Up fractal", "time": 1700003600000, "value": false },
+          { "title": "Up fractal", "time": 1700007200000, "value": false },
+          { "title": "Up fractal", "time": 1700010800000, "value": false },
+          { "title": "Up fractal", "time": 1700014400000, "value": false },
+          { "title": "Up fractal", "time": 1700018000000, "value": false },
+          { "title": "Up fractal", "time": 1700021600000, "value": false },
+          { "title": "Up fractal", "time": 1700025200000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700028800000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700032400000, "value": false },
+          { "title": "Up fractal", "time": 1700036000000, "value": false },
+          { "title": "Up fractal", "time": 1700039600000, "value": false },
+          { "title": "Up fractal", "time": 1700043200000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700046800000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700050400000, "value": false },
+          { "title": "Up fractal", "time": 1700054000000, "value": false },
+          { "title": "Up fractal", "time": 1700057600000, "value": false },
+          { "title": "Up fractal", "time": 1700061200000, "value": false },
+          { "title": "Up fractal", "time": 1700064800000, "value": false },
+          { "title": "Up fractal", "time": 1700068400000, "value": false },
+          { "title": "Up fractal", "time": 1700072000000, "value": false },
+          { "title": "Up fractal", "time": 1700075600000, "value": false },
+          { "title": "Up fractal", "time": 1700079200000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700082800000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700086400000, "value": false },
+          { "title": "Up fractal", "time": 1700090000000, "value": false },
+          { "title": "Up fractal", "time": 1700093600000, "value": false },
+          { "title": "Up fractal", "time": 1700097200000, "value": false },
+          { "title": "Up fractal", "time": 1700100800000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700104400000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700108000000, "value": false },
+          { "title": "Up fractal", "time": 1700111600000, "value": false },
+          { "title": "Up fractal", "time": 1700115200000, "value": false },
+          { "title": "Up fractal", "time": 1700118800000, "value": false },
+          { "title": "Up fractal", "time": 1700122400000, "value": false },
+          { "title": "Up fractal", "time": 1700126000000, "value": false },
+          { "title": "Up fractal", "time": 1700129600000, "value": false },
+          { "title": "Up fractal", "time": 1700133200000, "value": false },
+          { "title": "Up fractal", "time": 1700136800000, "value": false },
+          { "title": "Up fractal", "time": 1700140400000, "value": false },
+          { "title": "Up fractal", "time": 1700144000000, "value": false },
+          { "title": "Up fractal", "time": 1700147600000, "value": false },
+          { "title": "Up fractal", "time": 1700151200000, "value": false },
+          { "title": "Up fractal", "time": 1700154800000, "value": false },
+          { "title": "Up fractal", "time": 1700158400000, "value": false },
+          { "title": "Up fractal", "time": 1700162000000, "value": false },
+          { "title": "Up fractal", "time": 1700165600000, "value": false },
+          { "title": "Up fractal", "time": 1700169200000, "value": false },
+          { "title": "Up fractal", "time": 1700172800000, "value": false },
+          { "title": "Up fractal", "time": 1700176400000, "value": false },
+          { "title": "Up fractal", "time": 1700180000000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700183600000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700187200000, "value": false },
+          { "title": "Up fractal", "time": 1700190800000, "value": false },
+          { "title": "Up fractal", "time": 1700194400000, "value": false },
+          { "title": "Up fractal", "time": 1700198000000, "value": false },
+          { "title": "Up fractal", "time": 1700201600000, "value": false },
+          { "title": "Up fractal", "time": 1700205200000, "value": false },
+          { "title": "Up fractal", "time": 1700208800000, "value": false },
+          { "title": "Up fractal", "time": 1700212400000, "value": false },
+          { "title": "Up fractal", "time": 1700216000000, "value": false },
+          { "title": "Up fractal", "time": 1700219600000, "value": false },
+          { "title": "Up fractal", "time": 1700223200000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700226800000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700230400000, "value": false },
+          { "title": "Up fractal", "time": 1700234000000, "value": false },
+          { "title": "Up fractal", "time": 1700237600000, "value": false },
+          { "title": "Up fractal", "time": 1700241200000, "value": false },
+          { "title": "Up fractal", "time": 1700244800000, "value": false },
+          { "title": "Up fractal", "time": 1700248400000, "value": false },
+          { "title": "Up fractal", "time": 1700252000000, "value": false },
+          { "title": "Up fractal", "time": 1700255600000, "value": false },
+          { "title": "Up fractal", "time": 1700259200000, "value": false },
+          { "title": "Up fractal", "time": 1700262800000, "value": false },
+          { "title": "Up fractal", "time": 1700266400000, "value": false },
+          { "title": "Up fractal", "time": 1700270000000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700273600000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700277200000, "value": false },
+          { "title": "Up fractal", "time": 1700280800000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700284400000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700288000000, "value": false },
+          { "title": "Up fractal", "time": 1700291600000, "value": false },
+          { "title": "Up fractal", "time": 1700295200000, "value": false },
+          { "title": "Up fractal", "time": 1700298800000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700302400000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700306000000, "value": false },
+          { "title": "Up fractal", "time": 1700309600000, "value": false },
+          { "title": "Up fractal", "time": 1700313200000, "value": false },
+          { "title": "Up fractal", "time": 1700316800000, "value": false },
+          { "title": "Up fractal", "time": 1700320400000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700324000000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700327600000, "value": false },
+          { "title": "Up fractal", "time": 1700331200000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700334800000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700338400000, "value": false },
+          { "title": "Up fractal", "time": 1700342000000, "value": false },
+          { "title": "Up fractal", "time": 1700345600000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700349200000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700352800000, "value": false },
+          { "title": "Up fractal", "time": 1700356400000, "value": false },
+          { "title": "Up fractal", "time": 1700360000000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700363600000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700367200000, "value": false },
+          { "title": "Up fractal", "time": 1700370800000, "value": false },
+          { "title": "Up fractal", "time": 1700374400000, "value": false },
+          { "title": "Up fractal", "time": 1700378000000, "value": false },
+          { "title": "Up fractal", "time": 1700381600000, "value": false },
+          { "title": "Up fractal", "time": 1700385200000, "value": false },
+          { "title": "Up fractal", "time": 1700388800000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700392400000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700396000000, "value": false },
+          { "title": "Up fractal", "time": 1700399600000, "value": false },
+          { "title": "Up fractal", "time": 1700403200000, "value": false },
+          { "title": "Up fractal", "time": 1700406800000, "value": false },
+          { "title": "Up fractal", "time": 1700410400000, "value": false },
+          { "title": "Up fractal", "time": 1700414000000, "value": false },
+          { "title": "Up fractal", "time": 1700417600000, "value": false },
+          { "title": "Up fractal", "time": 1700421200000, "value": false },
+          { "title": "Up fractal", "time": 1700424800000, "value": false },
+          { "title": "Up fractal", "time": 1700428400000, "value": false },
+          { "title": "Up fractal", "time": 1700432000000, "value": false },
+          { "title": "Up fractal", "time": 1700435600000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700439200000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700442800000, "value": false },
+          { "title": "Up fractal", "time": 1700446400000, "value": false },
+          { "title": "Up fractal", "time": 1700450000000, "value": false },
+          { "title": "Up fractal", "time": 1700453600000, "value": false },
+          { "title": "Up fractal", "time": 1700457200000, "value": false },
+          { "title": "Up fractal", "time": 1700460800000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700464400000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700468000000, "value": false },
+          { "title": "Up fractal", "time": 1700471600000, "value": false },
+          { "title": "Up fractal", "time": 1700475200000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700478800000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Up fractal", "time": 1700482400000, "value": false },
+          { "title": "Up fractal", "time": 1700486000000, "value": false },
+          { "title": "Up fractal", "time": 1700489600000, "value": false },
+          { "title": "Up fractal", "time": 1700493200000, "value": false },
+          { "title": "Up fractal", "time": 1700496800000, "value": false },
+          { "title": "Up fractal", "time": 1700500400000, "value": false },
+          { "title": "Up fractal", "time": 1700504000000, "value": false },
+          { "title": "Up fractal", "time": 1700507600000, "value": false },
+          { "title": "Up fractal", "time": 1700511200000, "value": false },
+          { "title": "Up fractal", "time": 1700514800000, "value": false },
+          { "title": "Up fractal", "time": 1700518400000, "value": false },
+          { "title": "Up fractal", "time": 1700522000000, "value": false },
+          { "title": "Up fractal", "time": 1700525600000, "value": false },
+          { "title": "Up fractal", "time": 1700529200000, "value": false },
+          { "title": "Up fractal", "time": 1700532800000, "value": false },
+          { "title": "Up fractal", "time": 1700536400000, "value": false },
+          { "title": "Up fractal", "time": 1700540000000, "value": false },
+          {
+            "title": "Up fractal",
+            "time": 1700543600000,
+            "value": true,
+            "options": {
+              "color": "#F23645",
+              "offset": -2,
+              "shape": "shape_triangle_down",
+              "location": "AboveBar",
+              "size": "tiny"
+            }
+          }
+        ],
+        "options": {
+          "style": "shape",
+          "location": "AboveBar",
+          "color": "#F23645",
+          "offset": -2,
+          "size": "tiny",
+          "shape": "shape_triangle_down",
+          "overlay": true
+        },
+        "title": "Up fractal",
+        "_plotKey": "Up fractal",
+        "_callsiteId": "plotshape#0"
+      },
+      "Down fractal": {
+        "data": [
+          { "title": "Down fractal", "time": 1700000000000, "value": false },
+          { "title": "Down fractal", "time": 1700003600000, "value": false },
+          { "title": "Down fractal", "time": 1700007200000, "value": false },
+          { "title": "Down fractal", "time": 1700010800000, "value": false },
+          { "title": "Down fractal", "time": 1700014400000, "value": false },
+          { "title": "Down fractal", "time": 1700018000000, "value": false },
+          { "title": "Down fractal", "time": 1700021600000, "value": false },
+          { "title": "Down fractal", "time": 1700025200000, "value": false },
+          { "title": "Down fractal", "time": 1700028800000, "value": false },
+          { "title": "Down fractal", "time": 1700032400000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700036000000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700039600000, "value": false },
+          { "title": "Down fractal", "time": 1700043200000, "value": false },
+          { "title": "Down fractal", "time": 1700046800000, "value": false },
+          { "title": "Down fractal", "time": 1700050400000, "value": false },
+          { "title": "Down fractal", "time": 1700054000000, "value": false },
+          { "title": "Down fractal", "time": 1700057600000, "value": false },
+          { "title": "Down fractal", "time": 1700061200000, "value": false },
+          { "title": "Down fractal", "time": 1700064800000, "value": false },
+          { "title": "Down fractal", "time": 1700068400000, "value": false },
+          { "title": "Down fractal", "time": 1700072000000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700075600000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700079200000, "value": false },
+          { "title": "Down fractal", "time": 1700082800000, "value": false },
+          { "title": "Down fractal", "time": 1700086400000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700090000000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700093600000, "value": false },
+          { "title": "Down fractal", "time": 1700097200000, "value": false },
+          { "title": "Down fractal", "time": 1700100800000, "value": false },
+          { "title": "Down fractal", "time": 1700104400000, "value": false },
+          { "title": "Down fractal", "time": 1700108000000, "value": false },
+          { "title": "Down fractal", "time": 1700111600000, "value": false },
+          { "title": "Down fractal", "time": 1700115200000, "value": false },
+          { "title": "Down fractal", "time": 1700118800000, "value": false },
+          { "title": "Down fractal", "time": 1700122400000, "value": false },
+          { "title": "Down fractal", "time": 1700126000000, "value": false },
+          { "title": "Down fractal", "time": 1700129600000, "value": false },
+          { "title": "Down fractal", "time": 1700133200000, "value": false },
+          { "title": "Down fractal", "time": 1700136800000, "value": false },
+          { "title": "Down fractal", "time": 1700140400000, "value": false },
+          { "title": "Down fractal", "time": 1700144000000, "value": false },
+          { "title": "Down fractal", "time": 1700147600000, "value": false },
+          { "title": "Down fractal", "time": 1700151200000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700154800000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700158400000, "value": false },
+          { "title": "Down fractal", "time": 1700162000000, "value": false },
+          { "title": "Down fractal", "time": 1700165600000, "value": false },
+          { "title": "Down fractal", "time": 1700169200000, "value": false },
+          { "title": "Down fractal", "time": 1700172800000, "value": false },
+          { "title": "Down fractal", "time": 1700176400000, "value": false },
+          { "title": "Down fractal", "time": 1700180000000, "value": false },
+          { "title": "Down fractal", "time": 1700183600000, "value": false },
+          { "title": "Down fractal", "time": 1700187200000, "value": false },
+          { "title": "Down fractal", "time": 1700190800000, "value": false },
+          { "title": "Down fractal", "time": 1700194400000, "value": false },
+          { "title": "Down fractal", "time": 1700198000000, "value": false },
+          { "title": "Down fractal", "time": 1700201600000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700205200000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700208800000, "value": false },
+          { "title": "Down fractal", "time": 1700212400000, "value": false },
+          { "title": "Down fractal", "time": 1700216000000, "value": false },
+          { "title": "Down fractal", "time": 1700219600000, "value": false },
+          { "title": "Down fractal", "time": 1700223200000, "value": false },
+          { "title": "Down fractal", "time": 1700226800000, "value": false },
+          { "title": "Down fractal", "time": 1700230400000, "value": false },
+          { "title": "Down fractal", "time": 1700234000000, "value": false },
+          { "title": "Down fractal", "time": 1700237600000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700241200000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700244800000, "value": false },
+          { "title": "Down fractal", "time": 1700248400000, "value": false },
+          { "title": "Down fractal", "time": 1700252000000, "value": false },
+          { "title": "Down fractal", "time": 1700255600000, "value": false },
+          { "title": "Down fractal", "time": 1700259200000, "value": false },
+          { "title": "Down fractal", "time": 1700262800000, "value": false },
+          { "title": "Down fractal", "time": 1700266400000, "value": false },
+          { "title": "Down fractal", "time": 1700270000000, "value": false },
+          { "title": "Down fractal", "time": 1700273600000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700277200000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700280800000, "value": false },
+          { "title": "Down fractal", "time": 1700284400000, "value": false },
+          { "title": "Down fractal", "time": 1700288000000, "value": false },
+          { "title": "Down fractal", "time": 1700291600000, "value": false },
+          { "title": "Down fractal", "time": 1700295200000, "value": false },
+          { "title": "Down fractal", "time": 1700298800000, "value": false },
+          { "title": "Down fractal", "time": 1700302400000, "value": false },
+          { "title": "Down fractal", "time": 1700306000000, "value": false },
+          { "title": "Down fractal", "time": 1700309600000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700313200000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700316800000, "value": false },
+          { "title": "Down fractal", "time": 1700320400000, "value": false },
+          { "title": "Down fractal", "time": 1700324000000, "value": false },
+          { "title": "Down fractal", "time": 1700327600000, "value": false },
+          { "title": "Down fractal", "time": 1700331200000, "value": false },
+          { "title": "Down fractal", "time": 1700334800000, "value": false },
+          { "title": "Down fractal", "time": 1700338400000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700342000000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700345600000, "value": false },
+          { "title": "Down fractal", "time": 1700349200000, "value": false },
+          { "title": "Down fractal", "time": 1700352800000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700356400000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700360000000, "value": false },
+          { "title": "Down fractal", "time": 1700363600000, "value": false },
+          { "title": "Down fractal", "time": 1700367200000, "value": false },
+          { "title": "Down fractal", "time": 1700370800000, "value": false },
+          { "title": "Down fractal", "time": 1700374400000, "value": false },
+          { "title": "Down fractal", "time": 1700378000000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700381600000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700385200000, "value": false },
+          { "title": "Down fractal", "time": 1700388800000, "value": false },
+          { "title": "Down fractal", "time": 1700392400000, "value": false },
+          { "title": "Down fractal", "time": 1700396000000, "value": false },
+          { "title": "Down fractal", "time": 1700399600000, "value": false },
+          { "title": "Down fractal", "time": 1700403200000, "value": false },
+          { "title": "Down fractal", "time": 1700406800000, "value": false },
+          { "title": "Down fractal", "time": 1700410400000, "value": false },
+          { "title": "Down fractal", "time": 1700414000000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700417600000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700421200000, "value": false },
+          { "title": "Down fractal", "time": 1700424800000, "value": false },
+          { "title": "Down fractal", "time": 1700428400000, "value": false },
+          { "title": "Down fractal", "time": 1700432000000, "value": false },
+          { "title": "Down fractal", "time": 1700435600000, "value": false },
+          { "title": "Down fractal", "time": 1700439200000, "value": false },
+          { "title": "Down fractal", "time": 1700442800000, "value": false },
+          { "title": "Down fractal", "time": 1700446400000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700450000000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700453600000, "value": false },
+          { "title": "Down fractal", "time": 1700457200000, "value": false },
+          { "title": "Down fractal", "time": 1700460800000, "value": false },
+          { "title": "Down fractal", "time": 1700464400000, "value": false },
+          { "title": "Down fractal", "time": 1700468000000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700471600000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700475200000, "value": false },
+          { "title": "Down fractal", "time": 1700478800000, "value": false },
+          { "title": "Down fractal", "time": 1700482400000, "value": false },
+          { "title": "Down fractal", "time": 1700486000000, "value": false },
+          { "title": "Down fractal", "time": 1700489600000, "value": false },
+          { "title": "Down fractal", "time": 1700493200000, "value": false },
+          { "title": "Down fractal", "time": 1700496800000, "value": false },
+          { "title": "Down fractal", "time": 1700500400000, "value": false },
+          {
+            "title": "Down fractal",
+            "time": 1700504000000,
+            "value": true,
+            "options": {
+              "color": "#4CAF50",
+              "offset": -2,
+              "shape": "shape_triangle_up",
+              "location": "BelowBar",
+              "size": "tiny"
+            }
+          },
+          { "title": "Down fractal", "time": 1700507600000, "value": false },
+          { "title": "Down fractal", "time": 1700511200000, "value": false },
+          { "title": "Down fractal", "time": 1700514800000, "value": false },
+          { "title": "Down fractal", "time": 1700518400000, "value": false },
+          { "title": "Down fractal", "time": 1700522000000, "value": false },
+          { "title": "Down fractal", "time": 1700525600000, "value": false },
+          { "title": "Down fractal", "time": 1700529200000, "value": false },
+          { "title": "Down fractal", "time": 1700532800000, "value": false },
+          { "title": "Down fractal", "time": 1700536400000, "value": false },
+          { "title": "Down fractal", "time": 1700540000000, "value": false },
+          { "title": "Down fractal", "time": 1700543600000, "value": false }
+        ],
+        "options": {
+          "style": "shape",
+          "location": "BelowBar",
+          "color": "#4CAF50",
+          "offset": -2,
+          "size": "tiny",
+          "shape": "shape_triangle_up",
+          "overlay": true
+        },
+        "title": "Down fractal",
+        "_plotKey": "Down fractal",
+        "_callsiteId": "plotshape#1"
+      },
+      "__labels__": {
+        "title": "__labels__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "label" } }],
+        "options": { "style": "label", "overlay": true }
+      },
+      "__lines__": {
+        "title": "__lines__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_line" } }],
+        "options": { "style": "drawing_line", "overlay": true }
+      },
+      "__boxes__": {
+        "title": "__boxes__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_box" } }],
+        "options": { "style": "drawing_box", "overlay": true }
+      },
+      "__linefills__": {
+        "title": "__linefills__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "linefill" } }],
+        "options": { "style": "linefill", "overlay": true }
+      },
+      "__polylines__": {
+        "title": "__polylines__",
+        "data": [
+          { "time": 1700000000000, "value": [], "options": { "style": "drawing_polyline" } }
+        ],
+        "options": { "style": "drawing_polyline", "overlay": true }
+      },
+      "__tables__": {
+        "title": "__tables__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "table" } }],
+        "options": { "style": "table", "overlay": true }
+      }
+    },
+    "strategy": null,
+    "alerts": [],
+    "warnings": []
+  }
+}

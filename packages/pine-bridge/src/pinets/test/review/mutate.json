@@ -1,0 +1,121 @@
+{
+  "cwd": "packages/pine-bridge",
+  "test": "pnpm exec vitest run src/pinets/engine.test.ts src/pinets/security.test.ts src/pinets/hook.test.ts src/pinets/series.test.ts src/output-store src/data/security.test.ts",
+  "mutations": [
+    [
+      "r2-tick-kept-after-secondary-changed",
+      "src/pinets/engine.ts",
+      "if (instance.secondary.changed) ran = null;",
+      "if (instance.secondary.changed && ran === undefined) ran = null;"
+    ],
+    [
+      "r2-tick-answers-recorded-not-compared",
+      "src/pinets/engine.ts",
+      "secondary.comparing = true;",
+      "secondary.comparing = false;"
+    ],
+    [
+      "r2-a-new-request-is-no-change",
+      "src/pinets/security.ts",
+      "if (known === undefined || !sameBlock(known.block, block)) watch.changed = true;",
+      "if (known !== undefined && !sameBlock(known.block, block)) watch.changed = true;"
+    ],
+    [
+      "r2-longer-block-is-the-same",
+      "src/pinets/security.ts",
+      "if (a.length !== b.length) return false;",
+      "if (a.length !== b.length) return true;"
+    ],
+    [
+      "r2-changed-value-is-the-same",
+      "src/pinets/security.ts",
+      "if (!Object.is(a[i], b[i])) return false;",
+      "if (!Object.is(a[i], b[i])) return true;"
+    ],
+    [
+      "r3-plot-na-left-without-a-colour",
+      "src/pinets/series.ts",
+      "colors[i] = barColor(bo.color, 'color' in bo, null);",
+      "colors[i] = barColor(bo.color, false, null);"
+    ],
+    [
+      "r3-marker-nan-not-na",
+      "src/pinets/series.ts",
+      "const na = value === null || Number.isNaN(value) || (explicit && value === undefined);",
+      "const na = value === null || (explicit && value === undefined);"
+    ],
+    [
+      "r3-na-painted-black",
+      "src/pinets/series.ts",
+      "const INVISIBLE = 0x0000_0000;",
+      "const INVISIBLE = 0x0000_00ff;"
+    ],
+    [
+      "r5-page-past-the-cap",
+      "src/data/security.ts",
+      "const limit = Math.min(pageLimit, MAX_INTRABAR_CANDLES - held);",
+      "const limit = pageLimit;"
+    ],
+    [
+      "r5-one-page-only",
+      "src/data/security.ts",
+      "if (page.length < limit) break;",
+      "if (page.length <= limit) break;"
+    ],
+    [
+      "r5-repeated-candle-kept",
+      "src/data/security.ts",
+      "candle.openTime >= startMs && candle.openTime < before",
+      "candle.openTime >= startMs && candle.openTime <= before"
+    ],
+    [
+      "r5-next-page-overlaps",
+      "src/data/security.ts",
+      "before = first.openTime;",
+      "before = first.openTime + 1;"
+    ],
+    [
+      "r5-short-series-unsaid",
+      "src/data/security.ts",
+      "onError?.(new IncompleteCoverageError(request.symbol, startMs, oldest.openTime), request);",
+      "onError?.(null, request);"
+    ],
+    [
+      "r5-short-series-kept",
+      "src/data/security.ts",
+      "const keep = outcome.ok && outcome.complete;",
+      "const keep = outcome.ok;"
+    ],
+    [
+      "r6-first-realtime-never-kept",
+      "src/pinets/hook.ts",
+      "cached.length === bars.length &&",
+      "cached.length === bars.length + 1 &&"
+    ],
+    ["r6-new-bars-read-as-old", "src/pinets/hook.ts", "cached.bars === bars &&", "true &&"],
+    [
+      "r6-longer-bars-read-as-old",
+      "src/pinets/hook.ts",
+      "cached.length === bars.length &&",
+      "true &&"
+    ],
+    [
+      "r7-tail-reallocated",
+      "src/output-store/index.ts",
+      "if (buffer instanceof ArrayBuffer && existing.byteOffset === 0 && length <= room) {",
+      "if (buffer instanceof ArrayBuffer && existing.byteOffset === 0 && length < 0) {"
+    ],
+    [
+      "r7-growth-by-one",
+      "src/output-store/index.ts",
+      "const grown = new type(Math.max(length, room * 2));",
+      "const grown = new type(length);"
+    ],
+    [
+      "r7-view-keeps-its-length",
+      "src/output-store/index.ts",
+      "const view = length === existing.length ? existing : new type(buffer, 0, length);",
+      "const view = existing;"
+    ]
+  ]
+}

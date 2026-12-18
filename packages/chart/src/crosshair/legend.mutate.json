@@ -1,0 +1,282 @@
+{
+  "cwd": "packages/chart",
+  "test": "pnpm exec vitest run src/crosshair/legend.test.ts src/engine/dom.test.ts src/theme/theme.test.ts src/render/countdown.test.ts",
+  "mutations": [
+    [
+      "control: a comment reworded changes nothing",
+      "src/crosshair/legend.ts",
+      "/** Between the market, its exchange and its timeframe. */",
+      "/** (control) Between the market, the exchange and the timeframe. */"
+    ],
+    [
+      "the page's chart has no legend",
+      "src/engine/dom.ts",
+      "attachCrosshair(engine, interaction, { now, legend: true });",
+      "attachCrosshair(engine, interaction, { now });"
+    ],
+    [
+      "every chart has the legend",
+      "src/crosshair/index.ts",
+      "const legend = options.legend === true && frame.theme.ohlcReadout;",
+      "const legend = frame.theme.ohlcReadout;"
+    ],
+    [
+      "the legend ignores the readout's setting",
+      "src/crosshair/index.ts",
+      "const legend = options.legend === true && frame.theme.ohlcReadout;",
+      "const legend = options.legend === true;"
+    ],
+    [
+      "the eraser names the bar under it",
+      "src/crosshair/index.ts",
+      "const named = caps.readout ? barIndex : null;",
+      "const named = barIndex;"
+    ],
+    [
+      "the legend stays on the newest bar under the crosshair",
+      "src/crosshair/index.ts",
+      "const named = caps.readout ? barIndex : null;",
+      "const named = null;"
+    ],
+    [
+      "the box shows beside the legend",
+      "src/crosshair/index.ts",
+      "              } else if (theme.ohlcReadout && caps.readout) {",
+      "              }\n              if (theme.ohlcReadout && caps.readout) {"
+    ],
+    [
+      "the timeframe before the exchange",
+      "src/crosshair/legend.ts",
+      "    SOURCE_DISPLAY_NAMES[market.source],\n    timeframeLabel(timeframe),",
+      "    timeframeLabel(timeframe),\n    SOURCE_DISPLAY_NAMES[market.source],"
+    ],
+    [
+      "the title is never the market's own",
+      "src/crosshair/legend.ts",
+      "title ?? displaySymbol(market.source, market.symbol)",
+      "displaySymbol(market.source, market.symbol)"
+    ],
+    [
+      "the change is measured from the open",
+      "src/crosshair/legend.ts",
+      "const from = previousClose ?? candle.open;",
+      "const from = candle.open;"
+    ],
+    [
+      "the change is in price, not per cent",
+      "src/crosshair/legend.ts",
+      "((candle.close - from) / Math.abs(from)) * 100",
+      "(candle.close - from) * 100"
+    ],
+    [
+      "a fall is written as a rise",
+      "src/crosshair/legend.ts",
+      "const sign = Number(shown) === 0 ? '' : change < 0 ? '−' : '+';",
+      "const sign = Number(shown) === 0 ? '' : '+';"
+    ],
+    [
+      "nothing has a sign",
+      "src/crosshair/legend.ts",
+      "const sign = Number(shown) === 0 ? '' : change < 0 ? '−' : '+';",
+      "const sign = change < 0 ? '−' : '+';"
+    ],
+    [
+      "a fall is coloured as a rise",
+      "src/crosshair/legend.ts",
+      "rising: change >= 0 };",
+      "rising: true };"
+    ],
+    [
+      "a change from nothing is written",
+      "src/crosshair/legend.ts",
+      "if (!Number.isFinite(from) || from === 0 || !Number.isFinite(candle.close)) return null;",
+      "if (!Number.isFinite(from) || !Number.isFinite(candle.close)) return null;"
+    ],
+    [
+      "a column past the bars names none",
+      "src/crosshair/legend.ts",
+      "  if (candle !== null) return { index, candle };\n  const newest = barCount(frame.bars) - 1;\n  const last = barAt(frame.bars, newest);\n  return last === null ? null : { index: newest, candle: last };",
+      "  return candle === null ? null : { index, candle };"
+    ],
+    [
+      "the legend has no title",
+      "src/crosshair/legend.ts",
+      "  if (title !== null) items.push({ label: '', value: title, tone: 'title' });\n",
+      ""
+    ],
+    [
+      "the legend has no change",
+      "src/crosshair/legend.ts",
+      "  if (change !== null) {\n    items.push({",
+      "  if (false) {\n    items.push({"
+    ],
+    [
+      "the change is in the bar's tone",
+      "src/crosshair/legend.ts",
+      "tone: change.rising ? 'up' : 'down' });",
+      "tone: 'bar' });"
+    ],
+    [
+      "values in the candles' own colour",
+      "src/crosshair/legend.ts",
+      "const readable = (color: CssColor): CssColor => readableOn(color, top, bottom);",
+      "const readable = (color: CssColor): CssColor => color;"
+    ],
+    [
+      "names in the text's ink",
+      "src/crosshair/legend.ts",
+      "    label: theme.scaleText,",
+      "    label: theme.palette.text,"
+    ],
+    [
+      "the wash is the palette's surface, whatever the chart's background",
+      "src/crosshair/legend.ts",
+      "withOpacity(frame.theme.background.top, LEGEND_WASH_OPACITY)",
+      "withOpacity(frame.theme.palette.surface, LEGEND_WASH_OPACITY)"
+    ],
+    [
+      "the legend does not wrap",
+      "src/crosshair/legend.ts",
+      "row.width + LEGEND_GAP + part.width > maxWidth;",
+      "false;"
+    ],
+    [
+      "the title is no heavier",
+      "src/crosshair/legend.ts",
+      "const weight = tone === 'title' ? '600 ' : '';",
+      "const weight = '';"
+    ],
+    [
+      "the rows have no wash",
+      "src/crosshair/legend.ts",
+      "    ctx.fillStyle = wash;\n    ctx.fillRect(",
+      "    ctx.fillStyle = 'transparent';\n    ctx.fillRect("
+    ],
+    [
+      "a colour that reads is still shaded",
+      "src/theme/index.ts",
+      "  if (reads(ink)) return color;\n",
+      ""
+    ],
+    [
+      "text need only reach 3:1",
+      "src/theme/index.ts",
+      "export const TEXT_CONTRAST = 4.5;",
+      "export const TEXT_CONTRAST = 3;"
+    ],
+    [
+      "always towards black",
+      "src/theme/index.ts",
+      "const pole = backs.every((back) => contrast(back, 0) >= contrast(back, 1)) ? 0 : 255;",
+      "const pole = 0;"
+    ],
+    [
+      "only the first surface is read",
+      "src/theme/index.ts",
+      "    backs.every((back) => contrast(back, luminance(shade)) >= TEXT_CONTRAST);",
+      "    backs.slice(0, 1).every((back) => contrast(back, luminance(shade)) >= TEXT_CONTRAST);"
+    ],
+    [
+      "the shade skips a step",
+      "src/theme/index.ts",
+      "  for (let step = 1; step < INK_STEPS; step += 1) {",
+      "  for (let step = 2; step < INK_STEPS; step += 2) {"
+    ],
+    [
+      "a surface it cannot read is taken for black",
+      "src/theme/index.ts",
+      "  if (ink === null || behind.length === 0 || behind.some((surface) => surface === null)) {",
+      "  if (ink === null || behind.length === 0) {"
+    ],
+    [
+      "the countdown in the tag's own colour",
+      "src/render/countdown.ts",
+      "const tint = readableOn(packedCss(rising ? up : down), background.top, background.bottom);",
+      "const tint = packedCss(rising ? up : down);"
+    ],
+    [
+      "the countdown reads on the top of the axis only",
+      "src/render/countdown.ts",
+      "const tint = readableOn(packedCss(rising ? up : down), background.top, background.bottom);",
+      "const tint = readableOn(packedCss(rising ? up : down), background.top);"
+    ],
+    [
+      "the hovered legend wraps past its kept rows",
+      "src/crosshair/index.ts",
+      "const rows = kept?.rows ?? Infinity;",
+      "const rows = Infinity;"
+    ],
+    [
+      "the legend under the header again",
+      "src/crosshair/index.ts",
+      "const bottom = paintLegend(ctx, plot, frame, named, syntheticCache, rows);",
+      "const bottom = paintLegend(ctx, below, frame, named, syntheticCache, rows);"
+    ],
+    [
+      "no row cap",
+      "src/crosshair/legend.ts",
+      "(row.parts.length > 0 && full && rows.length < maxRows)",
+      "(row.parts.length > 0 && full)"
+    ],
+    [
+      "the kept place a row short",
+      "src/crosshair/legend.ts",
+      "        rows.length * (rowHeight + LEGEND_ROW_GAP) -\n",
+      "        (rows.length - 1) * (rowHeight + LEGEND_ROW_GAP) -\n"
+    ],
+    [
+      "a place ending mid-pixel",
+      "src/engine/engine.ts",
+      "Math.max(Math.ceil(bottom), 0)",
+      "Math.max(bottom, 0)"
+    ],
+    [
+      "a legendChanged for every paint",
+      "src/engine/engine.ts",
+      "    if (next === this.#legendBottom) return;\n    this.#legendBottom = next;",
+      "    this.#legendBottom = next;"
+    ],
+    [
+      "the legend not there at rest",
+      "src/crosshair/index.ts",
+      "      if (kept !== null && !legendPainted) {",
+      "      if (false) {"
+    ],
+    [
+      "the newest bar painted under the hovered one too",
+      "src/crosshair/index.ts",
+      "                legendPainted = true;\n",
+      ""
+    ],
+    [
+      "the legend at rest under the header",
+      "src/crosshair/index.ts",
+      "paintLegend(ctx, frame.plot, frame, null, syntheticCache, kept.rows);",
+      "paintLegend(ctx, belowHeader(frame), frame, null, syntheticCache, kept.rows);"
+    ],
+    [
+      "the legend keeps no place",
+      "src/crosshair/index.ts",
+      "if (options.legend === true) engine.setLegendBottom(kept === null ? 0 : kept.bottom);",
+      "void kept;"
+    ],
+    [
+      "a hidden legend keeps its place",
+      "src/crosshair/index.ts",
+      "engine.setLegendBottom(kept === null ? 0 : kept.bottom);",
+      "if (kept !== null) engine.setLegendBottom(kept.bottom);"
+    ],
+    [
+      "the card starts over the legend",
+      "src/crosshair/index.ts",
+      "                readoutBottom = Math.max(bottom, readoutBottom);",
+      "                void bottom;"
+    ],
+    [
+      "the compare card under the legend over the header",
+      "src/crosshair/index.ts",
+      "readoutBottom = Math.max(bottom, readoutBottom);",
+      "readoutBottom = bottom;"
+    ]
+  ]
+}

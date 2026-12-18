@@ -1,0 +1,42 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/market",
+  "mutations": [
+    [
+      "candles ignore disabled",
+      "src/market/candles/service.ts",
+      "if (options.isEnabled !== undefined && !options.isEnabled(query.source)) {",
+      "if (false) {"
+    ],
+    [
+      "search ignores disabled",
+      "src/market/search/service.ts",
+      "          isEnabled(source) &&",
+      "          true &&"
+    ],
+    [
+      "toggle not persisted",
+      "src/market/connectors/controller.ts",
+      "      if (wasEnabled !== enabled) {\n        persistDisabled();",
+      "      if (wasEnabled !== enabled) {\n"
+    ],
+    [
+      "toggle listeners not told",
+      "src/market/connectors/controller.ts",
+      "          listener(source, enabled);",
+      "          listener(source, !enabled);"
+    ],
+    [
+      "key state always unset",
+      "src/market/connectors/keys.ts",
+      "    isSet: settings.providerKey(provider) !== undefined,",
+      "    isSet: false,"
+    ],
+    [
+      "kalshi cache kept on remove",
+      "src/market/connectors/keys.ts",
+      "      kalshiCache = undefined;\n      kalshiCacheLoaded = true;\n      options.onKalshiChanged?.();",
+      "      kalshiCacheLoaded = true;\n      options.onKalshiChanged?.();"
+    ]
+  ]
+}

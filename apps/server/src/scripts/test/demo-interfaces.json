@@ -1,0 +1,356 @@
+{
+  "Bollinger Squeeze": {
+    "kind": "indicator",
+    "title": "Bollinger Squeeze",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 20,
+        "title": "Length",
+        "group": "Bands",
+        "minval": 2
+      },
+      {
+        "id": "mult",
+        "type": "float",
+        "default": 2,
+        "title": "Multiplier",
+        "group": "Bands",
+        "minval": 0.1,
+        "step": 0.1
+      },
+      {
+        "id": "lookback",
+        "type": "int",
+        "default": 100,
+        "title": "Squeeze lookback",
+        "group": "Squeeze",
+        "minval": 10
+      }
+    ],
+    "outputs": ["background:", "fill:Band fill", "plot:Basis", "plot:Lower", "plot:Upper"]
+  },
+  "EMA Cross Strategy": {
+    "kind": "strategy",
+    "title": "EMA Cross Strategy",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "fastLength",
+        "type": "int",
+        "default": 12,
+        "title": "Fast length",
+        "group": "Entry",
+        "minval": 1
+      },
+      {
+        "id": "slowLength",
+        "type": "int",
+        "default": 26,
+        "title": "Slow length",
+        "group": "Entry",
+        "minval": 2
+      },
+      {
+        "id": "atrLength",
+        "type": "int",
+        "default": 14,
+        "title": "ATR length",
+        "group": "Exit",
+        "minval": 1
+      },
+      {
+        "id": "stopMultiple",
+        "type": "float",
+        "default": 2,
+        "title": "Stop distance (ATR x)",
+        "group": "Exit",
+        "minval": 0.5,
+        "step": 0.5
+      },
+      {
+        "id": "targetMultiple",
+        "type": "float",
+        "default": 4,
+        "title": "Target distance (ATR x)",
+        "group": "Exit",
+        "minval": 0.5,
+        "step": 0.5
+      }
+    ],
+    "outputs": ["plot:Fast EMA", "plot:Slow EMA"]
+  },
+  "EMA Cross": {
+    "kind": "indicator",
+    "title": "EMA Cross",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "fastLength",
+        "type": "int",
+        "default": 12,
+        "title": "Fast length",
+        "group": "Moving averages",
+        "minval": 1
+      },
+      {
+        "id": "slowLength",
+        "type": "int",
+        "default": 26,
+        "title": "Slow length",
+        "group": "Moving averages",
+        "minval": 2
+      },
+      {
+        "id": "source",
+        "type": "source",
+        "default": "close",
+        "title": "Source",
+        "group": "Moving averages",
+        "options": ["open", "high", "low", "close", "hl2", "hlc3", "hlcc4", "ohlc4"]
+      }
+    ],
+    "outputs": ["marker:Bearish cross", "marker:Bullish cross", "plot:Fast EMA", "plot:Slow EMA"]
+  },
+  "Higher Timeframe Trend": {
+    "kind": "indicator",
+    "title": "Higher Timeframe Trend",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "higherTimeframe",
+        "type": "string",
+        "default": "D",
+        "title": "Higher timeframe",
+        "group": "Trend",
+        "options": ["60", "D", "W", "M"]
+      },
+      {
+        "id": "length",
+        "type": "int",
+        "default": 20,
+        "title": "EMA length",
+        "group": "Trend",
+        "minval": 1
+      }
+    ],
+    "outputs": ["background:", "plot:Higher-timeframe EMA"]
+  },
+  "MACD Histogram": {
+    "kind": "indicator",
+    "title": "MACD Histogram",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "fastLength",
+        "type": "int",
+        "default": 12,
+        "title": "Fast length",
+        "group": "MACD",
+        "minval": 1
+      },
+      {
+        "id": "slowLength",
+        "type": "int",
+        "default": 26,
+        "title": "Slow length",
+        "group": "MACD",
+        "minval": 2
+      },
+      {
+        "id": "signalLength",
+        "type": "int",
+        "default": 9,
+        "title": "Signal length",
+        "group": "MACD",
+        "minval": 1
+      },
+      {
+        "id": "risingUp",
+        "type": "color",
+        "default": "#089981FF",
+        "title": "Above zero, rising",
+        "group": "Colors"
+      },
+      {
+        "id": "fadingUp",
+        "type": "color",
+        "default": "#08998166",
+        "title": "Above zero, fading",
+        "group": "Colors"
+      },
+      {
+        "id": "risingDown",
+        "type": "color",
+        "default": "#F23645FF",
+        "title": "Below zero, falling",
+        "group": "Colors"
+      },
+      {
+        "id": "fadingDown",
+        "type": "color",
+        "default": "#F2364566",
+        "title": "Below zero, fading",
+        "group": "Colors"
+      }
+    ],
+    "outputs": ["hline:Zero", "plot:Histogram", "plot:MACD", "plot:Signal"]
+  },
+  "Pivot Levels": {
+    "kind": "indicator",
+    "title": "Pivot Levels",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "leftBars",
+        "type": "int",
+        "default": 10,
+        "title": "Left bars",
+        "group": "Pivots",
+        "minval": 1
+      },
+      {
+        "id": "rightBars",
+        "type": "int",
+        "default": 10,
+        "title": "Right bars",
+        "group": "Pivots",
+        "minval": 1
+      },
+      {
+        "id": "keep",
+        "type": "int",
+        "default": 5,
+        "title": "Levels to keep per side",
+        "group": "Display",
+        "minval": 1,
+        "maxval": 20
+      },
+      {
+        "id": "resistanceColor",
+        "type": "color",
+        "default": "#F23645FF",
+        "title": "Resistance",
+        "group": "Display"
+      },
+      {
+        "id": "supportColor",
+        "type": "color",
+        "default": "#4CAF50FF",
+        "title": "Support",
+        "group": "Display"
+      }
+    ],
+    "outputs": []
+  },
+  "RSI Zones": {
+    "kind": "indicator",
+    "title": "RSI Zones",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 14,
+        "title": "Length",
+        "minval": 2
+      },
+      {
+        "id": "source",
+        "type": "source",
+        "default": "close",
+        "title": "Source",
+        "options": ["open", "high", "low", "close", "hl2", "hlc3", "hlcc4", "ohlc4"]
+      },
+      {
+        "id": "overbought",
+        "type": "int",
+        "default": 70,
+        "title": "Overbought level",
+        "group": "Zones",
+        "minval": 50,
+        "maxval": 100
+      },
+      {
+        "id": "oversold",
+        "type": "int",
+        "default": 30,
+        "title": "Oversold level",
+        "group": "Zones",
+        "minval": 0,
+        "maxval": 50
+      }
+    ],
+    "outputs": ["background:", "hline:Midline", "hline:Overbought", "hline:Oversold", "plot:RSI"]
+  },
+  "Stats Table": {
+    "kind": "indicator",
+    "title": "Stats Table",
+    "shorttitle": "",
+    "overlay": true,
+    "inputs": [
+      {
+        "id": "atrLength",
+        "type": "int",
+        "default": 14,
+        "title": "ATR length",
+        "minval": 1
+      },
+      {
+        "id": "rangeBars",
+        "type": "int",
+        "default": 24,
+        "title": "Range bars",
+        "minval": 2
+      },
+      {
+        "id": "volumeLength",
+        "type": "int",
+        "default": 20,
+        "title": "Volume average length",
+        "minval": 2
+      },
+      {
+        "id": "trendLength",
+        "type": "int",
+        "default": 200,
+        "title": "Trend EMA length",
+        "minval": 2
+      }
+    ],
+    "outputs": []
+  },
+  "Volume Spike Alert": {
+    "kind": "indicator",
+    "title": "Volume Spike Alert",
+    "shorttitle": "",
+    "overlay": false,
+    "inputs": [
+      {
+        "id": "length",
+        "type": "int",
+        "default": 20,
+        "title": "Average length",
+        "minval": 2
+      },
+      {
+        "id": "multiplier",
+        "type": "float",
+        "default": 3,
+        "title": "Spike multiplier",
+        "minval": 1,
+        "step": 0.5
+      }
+    ],
+    "outputs": ["plot:Threshold", "plot:Volume"]
+  }
+}

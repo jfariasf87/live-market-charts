@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Market Dashboard</title>
+  <rect width="512" height="512" fill="#121619" />
+  <rect x="160" y="176" width="20" height="176" rx="10" fill="#17c972" />
+  <rect x="138" y="210" width="64" height="104" rx="12" fill="#17c972" />
+  <rect x="246" y="144" width="20" height="164" rx="10" fill="#f5484c" />
+  <rect x="224" y="168" width="64" height="96" rx="12" fill="#f5484c" />
+  <rect x="332" y="132" width="20" height="192" rx="10" fill="#17c972" />
+  <rect x="310" y="156" width="64" height="128" rx="12" fill="#17c972" />
+</svg>

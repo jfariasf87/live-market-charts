@@ -1,0 +1,43 @@
+{
+  "cwd": "apps/web",
+  "filters": ["src/i18n/i18n.test.tsx"],
+  "mutations": [
+    [
+      "traditional-chinese-accepted",
+      "src/i18n/core.ts",
+      "['hant', 'tw', 'hk', 'mo'].includes(part)",
+      "false"
+    ],
+    [
+      "duplicate-import",
+      "src/i18n/catalogs.ts",
+      "if (existing !== undefined) return existing;",
+      "void existing;"
+    ],
+    ["catalog-is-not-cached", "src/i18n/catalogs.ts", "loaded.set(code, messages);", "void code;"],
+    [
+      "document-language-uses-code",
+      "src/i18n/index.ts",
+      "document.documentElement.lang = tag;",
+      "document.documentElement.lang = language;"
+    ],
+    [
+      "document-stays-ltr",
+      "src/i18n/index.ts",
+      "document.documentElement.dir = direction;",
+      "document.documentElement.dir = 'ltr';"
+    ],
+    [
+      "select-is-not-busy",
+      "src/features/settings/fields.tsx",
+      "aria-busy={loading || undefined}",
+      "aria-busy={undefined}"
+    ],
+    [
+      "select-saves-on-load-failure",
+      "src/features/settings/fields.tsx",
+      "setFailed(true);\n        return;",
+      "setFailed(true);"
+    ]
+  ]
+}

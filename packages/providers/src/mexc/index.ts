@@ -1,0 +1,42 @@
+// @md/providers/mexc: MEXC Spot MarketProvider, pure REST/protobuf parsers and stream spec.
+export {
+  classifyMexcKlineStatus,
+  classifyMexcStatus,
+  MEXC_EARLIEST_MS,
+  MEXC_REST_BASE_URL,
+  mexcExchangeInfoUrl,
+  mexcInterval,
+  mexcKlinesUrl,
+  mexcSocketInterval,
+  mexcSymbolId,
+  mexcTickerUrl,
+  mexcTimeframeFromSocketInterval,
+  mexcWindowBefore,
+  parseMexcExchangeInfo,
+  parseMexcKlines,
+  parseMexcQuotes,
+  parseMexcRow,
+} from './parse.ts';
+export {
+  createMexcProvider,
+  MEXC_LIMITS,
+  MEXC_MAX_QUOTE_SYMBOLS,
+  MEXC_NATIVES,
+  MEXC_PAGING,
+  MexcProvider,
+  type MexcProviderOptions,
+} from './provider.ts';
+export {
+  createMexcCandleStreamSpec,
+  MEXC_CANDLE_STREAM_SPEC,
+  MEXC_KLINE_CHANNEL,
+  MEXC_MAX_TOPICS_PER_CONNECTION,
+  MEXC_STREAM_HOST,
+  MEXC_STREAM_KEEPALIVE,
+  MEXC_STREAM_MAX_SILENCE_MS,
+  MEXC_STREAM_URL,
+  type MexcStreamOptions,
+  mexcKlineTopic,
+  mexcSubscribeFrames,
+  parseMexcKlineFrame,
+} from './stream.ts';

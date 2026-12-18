@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# sh reads a CR as part of the line, on Linux and macOS alike.
+*.sh text eol=lf
+# cmd.exe misreads batch files with LF line ends.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.ico binary

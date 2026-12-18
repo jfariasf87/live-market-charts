@@ -1,0 +1,36 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/config.test.ts src/http/http.test.ts",
+  "mutations": [
+    [
+      "data: not in the home folder",
+      "src/config.ts",
+      "? resolve(cwd, home, DEFAULT_DATA_FOLDER)",
+      "? resolve(cwd, DEFAULT_DATA_FOLDER)"
+    ],
+    [
+      "data: another folder name",
+      "src/config.ts",
+      "export const DEFAULT_DATA_FOLDER = 'md-data';",
+      "export const DEFAULT_DATA_FOLDER = 'data';"
+    ],
+    [
+      "data: home is not the system's",
+      "src/config.ts",
+      "  home: string = homedir(),",
+      "  home: string = process.cwd(),"
+    ],
+    [
+      "data: relative from home",
+      "src/config.ts",
+      ": resolve(cwd, data.MD_DATA_DIR),",
+      ": resolve(home, data.MD_DATA_DIR),"
+    ],
+    [
+      "data: MD_DATA_DIR ignored",
+      "src/config.ts",
+      "data.MD_DATA_DIR === undefined",
+      "data.MD_DATA_DIR !== null"
+    ]
+  ]
+}

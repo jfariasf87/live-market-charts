@@ -1,0 +1,103 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/pine-runtime src/ws",
+  "mutations": [
+    [
+      "control-no-op",
+      "src/features/pine-runtime/runtime.ts",
+      "  #construction = 'null';",
+      "  #construction = 'null' ;"
+    ],
+    [
+      "r10-new-output-asks-no-frame",
+      "src/features/pine-runtime/runtime.ts",
+      "    if (slot.placed) this.#options.chart.pineChanged();",
+      ""
+    ],
+    [
+      "r16-first-bar-moved-by-a-run-that-changed-nothing",
+      "src/features/pine-runtime/runtime.ts",
+      "    if (applied.kind === 'needs_snapshot' || applied.changed) slot.liveFirst = first;",
+      "    slot.liveFirst = first;"
+    ],
+    [
+      "r12-new-brick-size-keeps-the-scripts",
+      "src/features/pine-runtime/runtime.ts",
+      "      construction !== this.#construction ||\n      context.cap !== this.#context?.cap ||",
+      "      context.cap !== this.#context?.cap ||"
+    ],
+    [
+      "r12-scripts-on-default-bricks",
+      "src/features/pine-runtime/bars.ts",
+      "    const update = this.#constructedBars.update(this.#candles, from, constructed, style, nowMs);",
+      "    const update = this.#constructedBars.update(this.#candles, from, constructed, undefined, nowMs);"
+    ],
+    [
+      "r15-missed-live-bars-unsaid",
+      "src/features/pine-runtime/engine.ts",
+      "      reset: () => handlers.reset(),",
+      "      reset: () => {},"
+    ],
+    [
+      "r15-ended-live-bars-unsaid",
+      "src/features/pine-runtime/engine.ts",
+      "      error: () => handlers.end(),",
+      "      error: () => {},"
+    ],
+    [
+      "r13-offset-from-any-pong",
+      "src/ws/socket.ts",
+      "        if (value.nonce === `n${this.#nonce}`) {\n          this.#clockOffset",
+      "        if (true) {\n          this.#clockOffset"
+    ],
+    [
+      "r13-offset-ignores-the-round-trip",
+      "src/ws/socket.ts",
+      "          this.#clockOffset = value.serverTime - (this.#pingSentAt + this.#now()) / 2;",
+      "          this.#clockOffset = value.serverTime - this.#now();"
+    ],
+    ["r13-ping-time-not-kept", "src/ws/socket.ts", "      this.#pingSentAt = this.#now();", ""],
+    [
+      "r17-context-change-keeps-outputs",
+      "src/features/pine-runtime/runtime.ts",
+      "    if (moved) this.#forgetOutputs();",
+      ""
+    ],
+    [
+      "r17-market-change-keeps-outputs",
+      "src/features/pine-runtime/runtime.ts",
+      "    if (change.kind === 'market' && !this.#disposed) this.#forgetOutputs();",
+      ""
+    ],
+    [
+      "r17-outputs-left-placed",
+      "src/features/pine-runtime/runtime.ts",
+      "      if (slot.view === null && slot.live.output === null && slot.frozen === null) continue;\n      this.#unplace(slot);",
+      "      if (slot.view === null && slot.live.output === null && slot.frozen === null) continue;"
+    ],
+    [
+      "r17-kept-output-survives",
+      "src/features/pine-runtime/runtime.ts",
+      "      slot.frozen = null;\n      slot.frozenFirst = null;\n    }\n  }",
+      "    }\n  }"
+    ],
+    [
+      "r17-forgets-nothing",
+      "src/features/pine-runtime/runtime.ts",
+      "      if (slot.view === null && slot.live.output === null && slot.frozen === null) continue;",
+      "      continue;"
+    ],
+    [
+      "r17-type-change-keeps-outputs",
+      "src/features/pine-runtime/runtime.ts",
+      "    const moved =\n      !sameSymbol(this.#symbol, symbol) ||\n      constructed !== this.#constructed ||",
+      "    const moved =\n      !sameSymbol(this.#symbol, symbol) ||"
+    ],
+    [
+      "r17-construction-change-keeps-outputs",
+      "src/features/pine-runtime/runtime.ts",
+      "      construction !== this.#construction ||\n      context.takesIndicators !== this.#context?.takesIndicators;",
+      "      context.takesIndicators !== this.#context?.takesIndicators;"
+    ]
+  ]
+}

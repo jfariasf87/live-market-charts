@@ -1,0 +1,30 @@
+{
+  "cwd": "packages/providers",
+  "filters": ["src/binance/binance.test.ts"],
+  "mutations": [
+    [
+      "acknowledgement-not-filtered",
+      "src/binance/stream.ts",
+      "value.result === null",
+      "value.result === false"
+    ],
+    [
+      "binance-batch-omits-topics",
+      "src/binance/stream.ts",
+      "      params.push(topic);",
+      "      if (params.length === 0) params.push(topic);"
+    ],
+    [
+      "no-stream-cap",
+      "src/binance/stream.ts",
+      "params.length === BINANCE_MAX_STREAMS_PER_FRAME ||",
+      "false ||"
+    ],
+    [
+      "no-byte-cap",
+      "src/binance/stream.ts",
+      "(params.length > 0 && bytes + size > BINANCE_MAX_FRAME_PARAM_BYTES)",
+      "false"
+    ]
+  ]
+}

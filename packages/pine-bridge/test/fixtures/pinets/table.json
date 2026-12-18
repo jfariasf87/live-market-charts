@@ -1,0 +1,259 @@
+{
+  "script": "table",
+  "pinets": "0.13.1",
+  "bars": { "count": 152, "spacingMs": 3600000, "walk": "syntheticBars" },
+  "declarationType": "indicator",
+  "inputsMeta": [],
+  "steps": [
+    { "label": "history", "bars": 150, "nowMs": 1700540000000, "error": null, "alerts": [] },
+    { "label": "tick 1", "bars": 151, "nowMs": 1700540060000, "error": null, "alerts": [] },
+    { "label": "tick 2", "bars": 151, "nowMs": 1700540120000, "error": null, "alerts": [] },
+    { "label": "tick 2 again", "bars": 151, "nowMs": 1700540120001, "error": null, "alerts": [] },
+    { "label": "tick 3", "bars": 151, "nowMs": 1700540180000, "error": null, "alerts": [] },
+    { "label": "close", "bars": 151, "nowMs": 1700543600000, "error": null, "alerts": [] },
+    { "label": "next bar", "bars": 152, "nowMs": 1700547200000, "error": null, "alerts": [] }
+  ],
+  "final": {
+    "pineVersion": 6,
+    "length": 152,
+    "indicator": {
+      "title": "Stats table",
+      "shorttitle": "",
+      "overlay": true,
+      "format": "inherit",
+      "precision": 10,
+      "scale": "points",
+      "max_bars_back": 0,
+      "timeframe": "",
+      "timeframe_gaps": true,
+      "explicit_plot_zorder": false,
+      "max_lines_count": 50,
+      "max_labels_count": 50,
+      "max_boxes_count": 50,
+      "calc_bars_count": 0,
+      "max_polylines_count": 50,
+      "dynamic_requests": false,
+      "behind_chart": true
+    },
+    "plots": {
+      "__labels__": {
+        "title": "__labels__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "label" } }],
+        "options": { "style": "label", "overlay": true }
+      },
+      "__lines__": {
+        "title": "__lines__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_line" } }],
+        "options": { "style": "drawing_line", "overlay": true }
+      },
+      "__boxes__": {
+        "title": "__boxes__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_box" } }],
+        "options": { "style": "drawing_box", "overlay": true }
+      },
+      "__linefills__": {
+        "title": "__linefills__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "linefill" } }],
+        "options": { "style": "linefill", "overlay": true }
+      },
+      "__polylines__": {
+        "title": "__polylines__",
+        "data": [
+          { "time": 1700000000000, "value": [], "options": { "style": "drawing_polyline" } }
+        ],
+        "options": { "style": "drawing_polyline", "overlay": true }
+      },
+      "__tables__": {
+        "title": "__tables__",
+        "data": [
+          {
+            "time": 1700000000000,
+            "value": [
+              {
+                "id": 6,
+                "position": "top_right",
+                "columns": 3,
+                "rows": 4,
+                "bgcolor": "#363A4533",
+                "frame_color": "#787B86",
+                "frame_width": 1,
+                "border_color": "#787B8680",
+                "border_width": 1,
+                "force_overlay": false,
+                "_deleted": false,
+                "cells": [
+                  [
+                    {
+                      "text": "Market stats",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "normal",
+                      "bgcolor": "",
+                      "tooltip": "",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#000000",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "normal",
+                      "bgcolor": "",
+                      "tooltip": "",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": true,
+                      "_merge_parent": [0, 0]
+                    },
+                    {
+                      "text": "",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#000000",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "normal",
+                      "bgcolor": "",
+                      "tooltip": "",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": true,
+                      "_merge_parent": [0, 0]
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Close",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#B2B5BE",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "normal",
+                      "bgcolor": "",
+                      "tooltip": "",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "107.03",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "normal",
+                      "bgcolor": "#F2364566",
+                      "tooltip": "Last price",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "151",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#787B86",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": 10,
+                      "bgcolor": "",
+                      "tooltip": "",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    }
+                  ],
+                  [
+                    {
+                      "text": "RSI 14",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#B2B5BE",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "normal",
+                      "bgcolor": "",
+                      "tooltip": "",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "59.5",
+                      "width": 8,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "right",
+                      "text_valign": "center",
+                      "text_size": "normal",
+                      "bgcolor": "",
+                      "tooltip": "",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    null
+                  ],
+                  [
+                    {
+                      "text": "ATR 14",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#B2B5BE",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "normal",
+                      "bgcolor": "",
+                      "tooltip": "",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "2.085",
+                      "width": 0,
+                      "height": 4,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "bottom",
+                      "text_size": "normal",
+                      "bgcolor": "",
+                      "tooltip": "",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    null
+                  ]
+                ],
+                "merges": [{ "startCol": 0, "startRow": 0, "endCol": 2, "endRow": 0 }]
+              }
+            ],
+            "options": { "style": "table" }
+          }
+        ],
+        "options": { "style": "table", "overlay": true }
+      }
+    },
+    "strategy": null,
+    "alerts": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/pine-settings/confirm.test.ts src/features/indicators/placing.test.ts src/features/indicators/placement.test.tsx",
+  "mutations": [
+    [
+      "a confirm input is asked whatever it holds",
+      "src/features/pine-settings/confirm.ts",
+      "return input.confirm && active[input.id] !== false && !Object.hasOwn(values, input.id);",
+      "return input.confirm && active[input.id] !== false;"
+    ],
+    [
+      "an inactive confirm input is asked",
+      "src/features/pine-settings/confirm.ts",
+      "return input.confirm && active[input.id] !== false && !Object.hasOwn(values, input.id);",
+      "return input.confirm && !Object.hasOwn(values, input.id);"
+    ],
+    [
+      "an input with no activity reading is skipped",
+      "src/features/pine-settings/confirm.ts",
+      "return input.confirm && active[input.id] !== false && !Object.hasOwn(values, input.id);",
+      "return input.confirm && active[input.id] === true && !Object.hasOwn(values, input.id);"
+    ],
+    [
+      "every input is asked",
+      "src/features/pine-settings/confirm.ts",
+      "return input.confirm && active[input.id] !== false && !Object.hasOwn(values, input.id);",
+      "return active[input.id] !== false && !Object.hasOwn(values, input.id);"
+    ],
+    [
+      "any float is placed as a price",
+      "src/features/pine-settings/confirm.ts",
+      "return input.kind === 'time' || input.control === 'price';",
+      "return input.kind === 'time' || input.kind === 'float';"
+    ],
+    [
+      "a pick takes an input no click can set",
+      "src/features/pine-settings/confirm.ts",
+      ": inputs.filter((input) => input.id === only && placeable(input));",
+      ": inputs.filter((input) => input.id === only);"
+    ],
+    [
+      "a row's second time joins its first",
+      "src/features/pine-settings/confirm.ts",
+      "return step[slot] === null && other?.inline === input.inline;",
+      "return other?.inline === input.inline;"
+    ],
+    [
+      "inputs on different rows pair up",
+      "src/features/pine-settings/confirm.ts",
+      "return step[slot] === null && other?.inline === input.inline;",
+      "return step[slot] === null;"
+    ],
+    [
+      "a price keeps nine significant digits",
+      "src/features/pine-settings/confirm.ts",
+      "const scale = 10 ** (7 - Math.floor(Math.log10(Math.abs(price))));",
+      "const scale = 10 ** (8 - Math.floor(Math.log10(Math.abs(price))));"
+    ],
+    [
+      "a time rounds to the nearest millisecond",
+      "src/features/pine-settings/confirm.ts",
+      "next[step.time.id] = { kind: 'int', value: Math.trunc(point.time) };",
+      "next[step.time.id] = { kind: 'int', value: Math.round(point.time) };"
+    ],
+    [
+      "a click over a pane completes a priced step",
+      "src/features/pine-settings/confirm.ts",
+      "return step.price === null || point.price !== null;",
+      "return true;"
+    ],
+    [
+      "a tap may not slide at all",
+      "src/features/indicators/placing.ts",
+      "return Math.hypot(up.x - down.x, up.y - down.y) <= TAP_SLOP && up.at - down.at <= TAP_MS;",
+      "return Math.hypot(up.x - down.x, up.y - down.y) < TAP_SLOP && up.at - down.at <= TAP_MS;"
+    ],
+    [
+      "a press and hold is a tap",
+      "src/features/indicators/placing.ts",
+      "return Math.hypot(up.x - down.x, up.y - down.y) <= TAP_SLOP && up.at - down.at <= TAP_MS;",
+      "return Math.hypot(up.x - down.x, up.y - down.y) <= TAP_SLOP;"
+    ],
+    [
+      "a pan is a tap",
+      "src/features/indicators/placing.ts",
+      "return Math.hypot(up.x - down.x, up.y - down.y) <= TAP_SLOP && up.at - down.at <= TAP_MS;",
+      "return up.at - down.at <= TAP_MS;"
+    ],
+    [
+      "a point takes the bar to its left",
+      "src/features/indicators/placing.ts",
+      "const index = Math.min(count - 1, Math.max(0, Math.round(frame.projection.indexAt(x))));",
+      "const index = Math.min(count - 1, Math.max(0, Math.floor(frame.projection.indexAt(x))));"
+    ],
+    [
+      "a point past the end reads past the bars",
+      "src/features/indicators/placing.ts",
+      "const index = Math.min(count - 1, Math.max(0, Math.round(frame.projection.indexAt(x))));",
+      "const index = Math.min(count, Math.max(0, Math.round(frame.projection.indexAt(x))));"
+    ],
+    [
+      "a point left of the plot counts",
+      "src/features/indicators/placing.ts",
+      "if (count === 0 || x < plot.x || x > plot.x + plot.width) return null;",
+      "if (count === 0 || x > plot.x + plot.width) return null;"
+    ],
+    [
+      "a point over a pane reads a price",
+      "src/features/indicators/placing.ts",
+      "const overPrice = y <= plot.y + plot.height;",
+      "const overPrice = true;"
+    ],
+    [
+      "a new request keeps the old one",
+      "src/features/indicators/placing.ts",
+      "requests: [...requests.filter((each) => each.instanceId !== request.instanceId), request],",
+      "requests: [...requests, request],"
+    ],
+    [
+      "the bar ignores whether it was a tap",
+      "src/features/indicators/Placement.tsx",
+      "if (from === null || !isTap(from, markOf(event))) return;",
+      "if (from === null) return;"
+    ],
+    [
+      "Escape does not cancel",
+      "src/features/indicators/Placement.tsx",
+      "if (event.key === 'Escape') latest.current.onCancel();",
+      "if (event.key === 'Esc') latest.current.onCancel();"
+    ],
+    [
+      "a typed time that is no time is taken",
+      "src/features/indicators/Placement.tsx",
+      "if (step.time !== null && typedTime === null) {",
+      "if (step.time !== null && typedTime === null && step.price !== null) {"
+    ],
+    [
+      "cancelling a just-added script keeps it",
+      "src/features/indicators/ChartIndicators.tsx",
+      "placing.request.origin === 'add'\n                ? latest.current.instances.filter((each) => each.id !== placed.id)\n                : null,",
+      "placing.request.origin === 'none'\n                ? latest.current.instances.filter((each) => each.id !== placed.id)\n                : null,"
+    ],
+    [
+      "applying settings asks for nothing",
+      "src/features/indicators/ChartIndicators.tsx",
+      "requestPlacing({ instanceId: next.id, origin: 'settings', only: null });",
+      "finish(next.id);"
+    ],
+    [
+      "a pick from the settings asks for every confirm input",
+      "src/features/indicators/ChartIndicators.tsx",
+      "requestPlacing({ instanceId: next.id, origin: 'settings', only: inputId });",
+      "requestPlacing({ instanceId: next.id, origin: 'settings', only: null });"
+    ],
+    [
+      "a script added from the picker asks for nothing",
+      "src/features/indicators/IndicatorsButton.tsx",
+      "requestPlacing({ instanceId: instance.id, origin: 'add', only: null });",
+      "requestPlacing({ instanceId: instance.id, origin: 'settings', only: 'none' });"
+    ],
+    [
+      "an added script keeps its settings closed after the clicks",
+      "src/features/indicators/ChartIndicators.tsx",
+      "if (next !== null && placing.plan.inDialog.length > 0 && placing.request.origin === 'add') {",
+      "if (next !== null && placing.plan.inDialog.length > 1 && placing.request.origin === 'add') {"
+    ],
+    [
+      "applied settings open again",
+      "src/features/indicators/ChartIndicators.tsx",
+      "if (plan.inDialog.length > 0 && request.origin === 'add')",
+      "if (plan.inDialog.length > 0)"
+    ]
+  ]
+}

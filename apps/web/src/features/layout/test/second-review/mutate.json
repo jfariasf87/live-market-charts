@@ -1,0 +1,120 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/layout src/features/chart/chart.test.tsx",
+  "mutations": [
+    [
+      "control-no-op",
+      "src/features/layout/session.ts",
+      "export const VIEW_SAVE_DELAY = 1_000;",
+      "export const VIEW_SAVE_DELAY = 1_000 ;"
+    ],
+    [
+      "r12-view-saved-at-once",
+      "src/features/layout/session.ts",
+      "    this.#cancelViewSave = this.#options.timer(VIEW_SAVE_DELAY, () => {",
+      "    this.#cancelViewSave = this.#options.timer(0, () => {"
+    ],
+    [
+      "r12-view-never-written",
+      "src/features/layout/session.ts",
+      "    this.#active = withContent(this.#active, next);\n    this.#viewDirty = true;\n    return true;",
+      "    this.#active = withContent(this.#active, next);\n    return true;"
+    ],
+    [
+      "r12-view-is-an-edit",
+      "src/features/layout/session.ts",
+      "      if (!this.#takeViews()) return;\n      this.#emit();\n      void this.#saveNow();",
+      "      if (!this.#takeViews()) return;\n      this.#markDirty();\n      this.#emit();\n      void this.#saveNow();"
+    ],
+    [
+      "r12-view-lost-on-a-switch",
+      "src/features/layout/session.ts",
+      "    if ((this.#dirty || this.#viewDirty || this.#pendingViews.size > 0) && this.#active !== null) {",
+      "    if ((this.#dirty || this.#viewDirty) && this.#active !== null) {"
+    ],
+    [
+      "r12-view-conflict-said",
+      "src/features/layout/session.ts",
+      "            const views = quiet ? viewsOf(snapshot) : null;",
+      "            const views = null;"
+    ],
+    [
+      "r12-settings-each-a-step",
+      "src/features/layout/history.ts",
+      "if (step.burst !== undefined && last?.burst === step.burst && this.#redo.length === 0) {",
+      "if (false) {"
+    ],
+    [
+      "r12-new-timeframe-keeps-the-offset",
+      "src/features/layout/views.ts",
+      "  return { visibleBars: viewport.visibleBars };",
+      "  return viewport;"
+    ],
+    [
+      "r12-new-timeframe-forgets-the-zoom",
+      "src/features/layout/views.ts",
+      "  return withViewport(next, zoomOnly(chart.viewport));",
+      "  return withViewport(next, undefined);"
+    ],
+    [
+      "r12-view-not-restored",
+      "src/features/chart/ChartView.tsx",
+      "      if (saved !== undefined) chart.setViewport(saved);",
+      ""
+    ],
+    [
+      "r12-data-moves-saved",
+      "src/features/chart/ChartView.tsx",
+      "      if (cause === 'user') onViewportRef.current?.(chart.getViewport());",
+      "      onViewportRef.current?.(chart.getViewport());"
+    ],
+    [
+      "r12-style-not-applied",
+      "src/features/chart/ChartView.tsx",
+      "    chart.setStyle(style);\n    placeCorner.current();",
+      "    placeCorner.current();"
+    ],
+    [
+      "r12-canvas-not-applied",
+      "src/features/chart/ChartView.tsx",
+      "    chart.setCanvas(canvas);\n    placeCorner.current();",
+      "    placeCorner.current();"
+    ],
+    [
+      "r12-brick-amount-dropped",
+      "src/features/chart/looks.ts",
+      "    amount: unlessDefault(next.amount, defaults.amount),",
+      "    amount: undefined,"
+    ],
+    [
+      "r13-chart-on-the-device-clock",
+      "src/features/chart/ChartView.tsx",
+      "  const serverNow = useCallback(() => now() + socket.clockOffset, [now, socket]);",
+      "  const serverNow = useCallback(() => now(), [now, socket]);"
+    ],
+    [
+      "r17-chips-on-a-line",
+      "src/features/chart/ChartView.tsx",
+      "pine === undefined || feed.phase === 'failed' || isLineChartSource(source) ? null : (",
+      "pine === undefined || feed.phase === 'failed' ? null : ("
+    ],
+    [
+      "r12-autoscale-zoom-ignored",
+      "src/features/layout/views.ts",
+      "    a.autoscaleZoom === b.autoscaleZoom &&",
+      ""
+    ],
+    [
+      "r12-price-top-ignored",
+      "src/features/layout/views.ts",
+      "    a.priceRange?.maximum === b.priceRange?.maximum",
+      "    true"
+    ],
+    [
+      "r12-unmoved-views-copied",
+      "src/features/layout/views.ts",
+      "  return moved ? { ...content, charts } : content;",
+      "  return { ...content, charts };"
+    ]
+  ]
+}

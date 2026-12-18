@@ -1,0 +1,1404 @@
+{
+  "script": "heatmap",
+  "pinets": "0.13.1",
+  "bars": { "count": 152, "spacingMs": 3600000, "walk": "syntheticBars" },
+  "declarationType": "indicator",
+  "inputsMeta": [],
+  "steps": [
+    { "label": "history", "bars": 150, "nowMs": 1700540000000, "error": null, "alerts": [] },
+    { "label": "tick 1", "bars": 151, "nowMs": 1700540060000, "error": null, "alerts": [] },
+    { "label": "tick 2", "bars": 151, "nowMs": 1700540120000, "error": null, "alerts": [] },
+    { "label": "tick 2 again", "bars": 151, "nowMs": 1700540120001, "error": null, "alerts": [] },
+    { "label": "tick 3", "bars": 151, "nowMs": 1700540180000, "error": null, "alerts": [] },
+    { "label": "close", "bars": 151, "nowMs": 1700543600000, "error": null, "alerts": [] },
+    { "label": "next bar", "bars": 152, "nowMs": 1700547200000, "error": null, "alerts": [] }
+  ],
+  "final": {
+    "pineVersion": 6,
+    "length": 152,
+    "indicator": {
+      "title": "Return heatmap",
+      "shorttitle": "",
+      "overlay": false,
+      "format": "inherit",
+      "precision": 10,
+      "scale": "points",
+      "max_bars_back": 0,
+      "timeframe": "",
+      "timeframe_gaps": true,
+      "explicit_plot_zorder": false,
+      "max_lines_count": 50,
+      "max_labels_count": 50,
+      "max_boxes_count": 50,
+      "calc_bars_count": 0,
+      "max_polylines_count": 50,
+      "dynamic_requests": false,
+      "behind_chart": true
+    },
+    "plots": {
+      "Change %": {
+        "data": [
+          {
+            "title": "Change %",
+            "time": 1700000000000,
+            "value": -0.11153470423191436,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700003600000,
+            "value": 1.5152264626545167,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700007200000,
+            "value": 1.559903976580107,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700010800000,
+            "value": -0.5957121203258137,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700014400000,
+            "value": 1.051346652901409,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700018000000,
+            "value": 1.771563732857186,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700021600000,
+            "value": -0.14765564344205492,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700025200000,
+            "value": -0.4973490057979916,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700028800000,
+            "value": 0.49419046126399296,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700032400000,
+            "value": 1.8461729305514925,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700036000000,
+            "value": 1.1201945211320086,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700039600000,
+            "value": 0.32905494107131306,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700043200000,
+            "value": -0.8064550454263405,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700046800000,
+            "value": -1.7098255120104773,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700050400000,
+            "value": 0.13610239837715582,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700054000000,
+            "value": -1.241428743619002,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700057600000,
+            "value": -1.1067686079692152,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700061200000,
+            "value": 0.2617136501131169,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700064800000,
+            "value": -1.9708843197496502,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700068400000,
+            "value": 0.4793403641446264,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700072000000,
+            "value": 1.2823224866901133,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700075600000,
+            "value": 1.7958620252199715,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700079200000,
+            "value": -1.1291401164972796,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700082800000,
+            "value": -1.748035654342751,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700086400000,
+            "value": 1.370050754297149,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700090000000,
+            "value": -1.3648369045800537,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700093600000,
+            "value": 1.4704343416535919,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700097200000,
+            "value": -1.2480997019753768,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700100800000,
+            "value": 0.5790751292233781,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700104400000,
+            "value": -0.8338661469040292,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700108000000,
+            "value": 0.5383476021018546,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700111600000,
+            "value": -0.8369316354277989,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700115200000,
+            "value": -1.7440213478583222,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700118800000,
+            "value": -0.07797198428370793,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700122400000,
+            "value": -1.7918629332922205,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700126000000,
+            "value": -1.5791767877650138,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700129600000,
+            "value": 1.730197304591869,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700133200000,
+            "value": -1.1398326300226045,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700136800000,
+            "value": -1.6062261090639265,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700140400000,
+            "value": 0.471630235911576,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700144000000,
+            "value": -1.4477098514065678,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700147600000,
+            "value": -0.9843432926096867,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700151200000,
+            "value": 0.42404314590923115,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700154800000,
+            "value": 0.937738087148651,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700158400000,
+            "value": 1.9220538249705659,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700162000000,
+            "value": 1.984814537055632,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700165600000,
+            "value": 0.6443110494774232,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700169200000,
+            "value": 0.9603472544054805,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700172800000,
+            "value": 1.388960172062871,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700176400000,
+            "value": -0.18632370249525462,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700180000000,
+            "value": -0.9760543133303048,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700183600000,
+            "value": -0.44325963547021585,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700187200000,
+            "value": -0.5157457529979782,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700190800000,
+            "value": 0.07195913811890822,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700194400000,
+            "value": 0.06664506664808192,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700198000000,
+            "value": -0.6219363700398041,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700201600000,
+            "value": 0.8382913647434196,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700205200000,
+            "value": 0.9934175017692216,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700208800000,
+            "value": 1.3035466025453721,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700212400000,
+            "value": 1.1074304335527025,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700216000000,
+            "value": 1.3608159155488193,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700219600000,
+            "value": -1.6279332860456852,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700223200000,
+            "value": -1.8322548476763612,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700226800000,
+            "value": -0.29474257718841856,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700230400000,
+            "value": -0.9716083203753324,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700234000000,
+            "value": 0.23280756984491371,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700237600000,
+            "value": 0.916232623049744,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700241200000,
+            "value": 0.1027406776878493,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700244800000,
+            "value": 0.5445831281276008,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700248400000,
+            "value": -0.04295149072254436,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700252000000,
+            "value": 1.293790817740833,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700255600000,
+            "value": 1.5776345209914504,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700259200000,
+            "value": -0.5727402172424864,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700262800000,
+            "value": 0.35149338087170173,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700266400000,
+            "value": -0.3644793068086684,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700270000000,
+            "value": -0.26849164215412363,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700273600000,
+            "value": 0.7460511016654742,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700277200000,
+            "value": 0.9138420200800242,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700280800000,
+            "value": -1.107024501049598,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700284400000,
+            "value": -0.46307243950304694,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700288000000,
+            "value": -0.40598243258790545,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700291600000,
+            "value": 1.0852379021089311,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700295200000,
+            "value": -1.5442176181232878,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700298800000,
+            "value": -0.8509671428298112,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700302400000,
+            "value": -1.7564753267803874,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700306000000,
+            "value": 0.3983919792862581,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700309600000,
+            "value": 1.4386869674553981,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700313200000,
+            "value": 0.8912789385539827,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700316800000,
+            "value": 0.6196103367689382,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700320400000,
+            "value": -1.0550855264198795,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700324000000,
+            "value": 0.12563816831947347,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700327600000,
+            "value": 1.842137062868756,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700331200000,
+            "value": -1.962677083699765,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700334800000,
+            "value": 1.307996868608668,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700338400000,
+            "value": 1.3203460221760976,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700342000000,
+            "value": 0.5808683203649755,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700345600000,
+            "value": -1.0949235382158145,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700349200000,
+            "value": -1.1502953683876391,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700352800000,
+            "value": 0.2591937255959771,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700356400000,
+            "value": 1.708533910475605,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700360000000,
+            "value": -0.8934778955619301,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700363600000,
+            "value": -0.18173270550636436,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700367200000,
+            "value": 0.3099662068815474,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700370800000,
+            "value": -1.4422737102681509,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700374400000,
+            "value": 0.851269570869341,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700378000000,
+            "value": 0.9623864341609301,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700381600000,
+            "value": 1.7210715704880684,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700385200000,
+            "value": -0.14641963406704359,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700388800000,
+            "value": -0.25748929636341056,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700392400000,
+            "value": -0.9807761839522076,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700396000000,
+            "value": -1.9867214527712007,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700399600000,
+            "value": -1.1980429560551522,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700403200000,
+            "value": -1.5403024219738697,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700406800000,
+            "value": 0.39288150080984946,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700410400000,
+            "value": -0.9680273012460834,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700414000000,
+            "value": -0.02921762911584565,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700417600000,
+            "value": 0.6094113253497797,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700421200000,
+            "value": 1.3733430628354817,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700424800000,
+            "value": 1.0150465515503115,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700428400000,
+            "value": 1.209874283327441,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700432000000,
+            "value": -0.2300758939226045,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700435600000,
+            "value": -1.8254897696609758,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700439200000,
+            "value": -1.907715925032874,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700442800000,
+            "value": -0.46430447343152387,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700446400000,
+            "value": 0.3572058216260437,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700450000000,
+            "value": 0.706642230438011,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700453600000,
+            "value": 0.22897796953010346,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700457200000,
+            "value": 0.20283569582854752,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700460800000,
+            "value": -1.5152408883657806,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700464400000,
+            "value": 1.1556859087484312,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700468000000,
+            "value": 1.5720290960650887,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700471600000,
+            "value": 1.906147541708274,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700475200000,
+            "value": -1.7108190459410373,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700478800000,
+            "value": -1.06782670833438,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700482400000,
+            "value": -1.7365789470906334,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700486000000,
+            "value": 1.018842687052145,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700489600000,
+            "value": 0.06024676844021274,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700493200000,
+            "value": -1.8119403293698166,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700496800000,
+            "value": 1.8662393977469753,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700500400000,
+            "value": 0.7849897197788734,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700504000000,
+            "value": 0.7610933181852403,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700507600000,
+            "value": -0.30642048868779165,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700511200000,
+            "value": 1.4148143123620511,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700514800000,
+            "value": 0.2622532561152646,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700518400000,
+            "value": 0.9632399157335707,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700522000000,
+            "value": 0.23040952677888063,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700525600000,
+            "value": 1.5656076228621765,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700529200000,
+            "value": 1.3648660110521036,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700532800000,
+            "value": 0.6652334549708279,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700536400000,
+            "value": 0.6046481023440606,
+            "options": { "color": "#4CAF50" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700540000000,
+            "value": -1.7983599853187637,
+            "options": { "color": "#F23645" }
+          },
+          {
+            "title": "Change %",
+            "time": 1700543600000,
+            "value": -0.5997628322751586,
+            "options": { "color": "#F23645" }
+          }
+        ],
+        "options": { "color": "#F23645", "style": "style_columns", "overlay": false },
+        "title": "Change %",
+        "_plotKey": "Change %",
+        "_callsiteId": "#0"
+      },
+      "__labels__": {
+        "title": "__labels__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "label" } }],
+        "options": { "style": "label", "overlay": false }
+      },
+      "__lines__": {
+        "title": "__lines__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_line" } }],
+        "options": { "style": "drawing_line", "overlay": false }
+      },
+      "__boxes__": {
+        "title": "__boxes__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_box" } }],
+        "options": { "style": "drawing_box", "overlay": false }
+      },
+      "__linefills__": {
+        "title": "__linefills__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "linefill" } }],
+        "options": { "style": "linefill", "overlay": false }
+      },
+      "__polylines__": {
+        "title": "__polylines__",
+        "data": [
+          { "time": 1700000000000, "value": [], "options": { "style": "drawing_polyline" } }
+        ],
+        "options": { "style": "drawing_polyline", "overlay": false }
+      },
+      "__tables__": {
+        "title": "__tables__",
+        "data": [
+          {
+            "time": 1700000000000,
+            "value": [
+              {
+                "id": 13,
+                "position": "bottom_left",
+                "columns": 5,
+                "rows": 5,
+                "bgcolor": "",
+                "frame_color": "",
+                "frame_width": 0,
+                "border_color": "#363A45B3",
+                "border_width": 1,
+                "force_overlay": false,
+                "_deleted": false,
+                "cells": [
+                  [
+                    {
+                      "text": "-0.6%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#F2364557",
+                      "tooltip": "0 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "-1.8%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#F23645D1",
+                      "tooltip": "1 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "0.6%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF5059",
+                      "tooltip": "2 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "0.67%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF505E",
+                      "tooltip": "3 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "1.36%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF50A6",
+                      "tooltip": "4 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    }
+                  ],
+                  [
+                    {
+                      "text": "1.57%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF50BA",
+                      "tooltip": "5 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "0.23%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF5033",
+                      "tooltip": "6 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "0.96%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF507D",
+                      "tooltip": "7 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "0.26%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF5036",
+                      "tooltip": "8 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "1.41%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF50AB",
+                      "tooltip": "9 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    }
+                  ],
+                  [
+                    {
+                      "text": "-0.31%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#F236453B",
+                      "tooltip": "10 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "0.76%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF5069",
+                      "tooltip": "11 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "0.78%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF506B",
+                      "tooltip": "12 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "1.87%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF50D9",
+                      "tooltip": "13 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "-1.81%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#F23645D4",
+                      "tooltip": "14 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    }
+                  ],
+                  [
+                    {
+                      "text": "0.06%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF5021",
+                      "tooltip": "15 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "1.02%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF5082",
+                      "tooltip": "16 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "-1.74%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#F23645CC",
+                      "tooltip": "17 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "-1.07%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#F2364587",
+                      "tooltip": "18 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "-1.71%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#F23645C9",
+                      "tooltip": "19 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    }
+                  ],
+                  [
+                    {
+                      "text": "1.91%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF50DE",
+                      "tooltip": "20 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "1.57%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF50BA",
+                      "tooltip": "21 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "1.16%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF5091",
+                      "tooltip": "22 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "-1.52%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#F23645B5",
+                      "tooltip": "23 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    },
+                    {
+                      "text": "0.2%",
+                      "width": 0,
+                      "height": 0,
+                      "text_color": "#FFFFFF",
+                      "text_halign": "center",
+                      "text_valign": "center",
+                      "text_size": "tiny",
+                      "bgcolor": "#4CAF5030",
+                      "tooltip": "24 bars ago",
+                      "text_font_family": "default",
+                      "text_formatting": "none",
+                      "_merged": false,
+                      "_merge_parent": null
+                    }
+                  ]
+                ],
+                "merges": []
+              }
+            ],
+            "options": { "style": "table" }
+          }
+        ],
+        "options": { "style": "table", "overlay": true }
+      }
+    },
+    "strategy": null,
+    "alerts": [],
+    "warnings": []
+  }
+}

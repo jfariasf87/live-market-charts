@@ -1,0 +1,362 @@
+/*
+ * The app's look: DegenView's palettes (src/ui/theme/mod.rs, `DARK` and `LIGHT`) and UI style
+ * as CSS variables, which Tailwind's colours read. `data-theme` on
+ * <html> is the choice: `light`, `dark`, `system`, which follows the operating system, or `vhs`,
+ * the tape's look (below).
+ * Flat: faint fills and hairlines; shadows only on what floats (menus, dialogs). Never blue.
+ */
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@custom-variant coarse (@media (pointer: coarse));
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --md-background: rgb(246 246 247);
+  --md-chrome: rgb(236 236 238);
+  --md-surface: rgb(255 255 255);
+  --md-surface-selected: rgb(226 228 232);
+  --md-border: rgb(208 209 213);
+  --md-grid: rgb(236 237 240);
+  --md-text: rgb(29 29 31);
+  --md-text-secondary: rgb(110 110 115);
+  --md-text-tertiary: rgb(170 170 175);
+  --md-separator: rgb(218 219 222);
+  /* `ink`: the label colour every wash and hairline is a few alpha steps of. */
+  --md-ink: 0 0 0;
+  --md-card-fill: rgb(var(--md-ink) / 0.027);
+  --md-card-fill-hover: rgb(var(--md-ink) / 0.043);
+  --md-control-fill: rgb(255 255 255);
+  --md-selected-stroke: rgb(var(--md-ink) / 0.22);
+  --md-shadow: 0 8px 28px rgb(0 0 0 / 0.14), 0 0 0 1px rgb(var(--md-ink) / 0.06);
+  /*
+   * Up and down as text (`text-up`, `text-down`). DegenView's pair is chosen for a dark surface:
+   * on white its green is 2:1 and its red 3.6:1. Light writes them in a deep green and a deep red,
+   * 4.5:1 or better on every surface of its own, a selected row's too; fills keep the bright pair.
+   */
+  --md-up-ink: rgb(10 104 58);
+  --md-down-ink: rgb(176 28 36);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --md-background: rgb(18 22 25);
+  --md-chrome: rgb(24 29 32);
+  --md-surface: rgb(20 26 28);
+  --md-surface-selected: rgb(34 41 44);
+  --md-border: rgb(44 53 57);
+  --md-grid: rgb(36 44 48);
+  --md-text: rgb(235 235 240);
+  --md-text-secondary: rgb(152 152 157);
+  --md-text-tertiary: rgb(98 98 102);
+  --md-separator: rgb(44 53 57);
+  --md-ink: 255 255 255;
+  --md-card-fill: rgb(var(--md-ink) / 0.043);
+  --md-card-fill-hover: rgb(var(--md-ink) / 0.059);
+  --md-control-fill: rgb(49 56 60);
+  --md-selected-stroke: rgb(var(--md-ink) / 0.275);
+  --md-shadow: 0 10px 32px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(var(--md-ink) / 0.08);
+  --md-up-ink: var(--md-up);
+  --md-down-ink: var(--md-down);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    color-scheme: dark;
+    --md-background: rgb(18 22 25);
+    --md-chrome: rgb(24 29 32);
+    --md-surface: rgb(20 26 28);
+    --md-surface-selected: rgb(34 41 44);
+    --md-border: rgb(44 53 57);
+    --md-grid: rgb(36 44 48);
+    --md-text: rgb(235 235 240);
+    --md-text-secondary: rgb(152 152 157);
+    --md-text-tertiary: rgb(98 98 102);
+    --md-separator: rgb(44 53 57);
+    --md-ink: 255 255 255;
+    --md-card-fill: rgb(var(--md-ink) / 0.043);
+    --md-card-fill-hover: rgb(var(--md-ink) / 0.059);
+    --md-control-fill: rgb(49 56 60);
+    --md-selected-stroke: rgb(var(--md-ink) / 0.275);
+    --md-shadow: 0 10px 32px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(var(--md-ink) / 0.08);
+    --md-up-ink: var(--md-up);
+    --md-down-ink: var(--md-down);
+  }
+}
+
+:root {
+  /*
+   * State and data colours (`theme::UP`, `DOWN`, `ORANGE`): DegenView's up and down, Dark's and
+   * Light's, which the landing keeps in every theme; VHS has its own.
+   */
+  --dv-up: rgb(23 201 114);
+  --dv-down: rgb(245 72 76);
+  --md-up: var(--dv-up);
+  --md-down: var(--dv-down);
+  --md-caution: rgb(255 159 10);
+  /* Selected rows and switched-on surfaces: grey, where a system blue would be. */
+  --md-selected-tint: rgb(var(--md-ink) / 0.11);
+  --md-selected-tint-hover: rgb(var(--md-ink) / 0.149);
+  --md-hover: rgb(var(--md-ink) / 0.06);
+  --md-card-border: rgb(var(--md-ink) / 0.118);
+  --md-card-border-hover: rgb(var(--md-ink) / 0.157);
+  --md-well: rgb(var(--md-ink) / 0.1);
+}
+
+/*
+ * The tape's look, from Chartrooms' landing (a VHS tape found in a low-poly hallway), and its one
+ * definition: the VHS theme applies it to the page, the landing to itself in every theme. Warm dark
+ * surfaces and cream ink, the recorder's lettering, the red and yellow fringes a worn tape gives
+ * it, scanlines and grain. The one exception to flat surfaces; never blue. The
+ * tokens made from the ink are set again: a token made from another is fixed where it is declared.
+ */
+@utility tape-look {
+  color-scheme: dark;
+  --md-background: #0c0a06;
+  --md-chrome: #120f08;
+  --md-surface: #16130b;
+  --md-surface-selected: #2a2414;
+  --md-border: #3b3321;
+  --md-grid: #241f13;
+  --md-text: #f1ecd4;
+  --md-text-secondary: #b8ae88;
+  --md-text-tertiary: #7d7457;
+  --md-separator: #322b1b;
+  --md-ink: 255 244 205;
+  --md-card-fill: rgb(255 244 205 / 0.035);
+  --md-card-fill-hover: rgb(255 244 205 / 0.06);
+  --md-card-border: rgb(255 244 205 / 0.12);
+  --md-card-border-hover: rgb(255 244 205 / 0.2);
+  --md-control-fill: #1d190f;
+  --md-hover: rgb(255 244 205 / 0.06);
+  --md-well: rgb(255 244 205 / 0.08);
+  --md-selected-tint: rgb(255 244 205 / 0.11);
+  --md-selected-tint-hover: rgb(255 244 205 / 0.149);
+  --md-selected-stroke: rgb(255 244 205 / 0.28);
+  /* What floats glows a little in the hallway's light. */
+  --md-shadow:
+    0 10px 32px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 244 205 / 0.1), 0 0 28px rgb(255 236 170 / 0.07);
+  --tape-font:
+    ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --tape-red: 255 48 48;
+  --tape-yellow: 255 214 0;
+  --tape-fringe: 2px 0 rgb(var(--tape-red) / 0.5), -2px 0 rgb(var(--tape-yellow) / 0.38);
+  --tape-scanlines: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.14) 0 1px,
+    transparent 1px 3px
+  );
+  --tape-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.8  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/*
+ * The VHS theme: the tape over the whole app. Up and down are the chart's (`seriesColors` in
+ * app/theme.ts): the recorder's yellow and red.
+ */
+[data-theme="vhs"] {
+  @apply tape-look;
+  --md-up: rgb(250 220 100);
+  --md-down: rgb(255 96 64);
+  --md-up-ink: var(--md-up);
+  --md-down-ink: var(--md-down);
+  scrollbar-color: var(--md-border) transparent;
+}
+
+[data-theme="vhs"] ::selection {
+  background-color: rgb(250 220 100 / 0.3);
+}
+
+/*
+ * The recorder's lettering: page titles, section and dialog headings and the app's name, in
+ * capitals; the fringes on titles only. A number in them keeps the page's face. Arabic, Persian and
+ * Hindi keep the page's face and spacing: a monospace face and letter spacing pull their joined
+ * letters apart. Kept weak (`:where`): the landing's own lettering wins on the landing.
+ */
+[data-theme="vhs"] :where(h1, h2, .app-name) {
+  font-family: var(--tape-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme="vhs"] :where(h1, .app-name) {
+  text-shadow: var(--tape-fringe);
+}
+
+[data-theme="vhs"] :where(h1, h2, .app-name):where(.tabular-nums, :lang(ar), :lang(fa), :lang(hi)),
+[data-theme="vhs"] :where(h1, h2, .app-name) :where(.tabular-nums) {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+}
+
+/*
+ * The tape over the app (`app/TapeLayers.tsx`): its scanlines and grain, still, in one fixed layer
+ * over the pages and under every menu, dialog and what floats over a chart (z-index 20 and up),
+ * never in the way of a tap; faint enough that text and values keep their contrast
+ * (`styles/themes.test.ts`). Now and then, while nothing is being dragged, zoomed or typed, a
+ * tracking band runs down the screen once; never under reduced motion.
+ */
+.tape-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.tape-screen {
+  background: var(--tape-scanlines), var(--tape-grain);
+  opacity: 0.6;
+  /* On a layer of its own: a chart repainting under it does not repaint it. */
+  will-change: transform;
+}
+
+.tape-band {
+  inset-block-end: auto;
+  block-size: 16vh;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(255 250 220 / 0.05) 35%,
+    rgb(255 250 220 / 0.1) 50%,
+    rgb(255 250 220 / 0.04) 65%,
+    transparent
+  );
+  transform: translateY(-100%);
+  visibility: hidden;
+}
+
+.tape-band[data-passing] {
+  visibility: visible;
+  animation: tape-band 2.4s linear forwards;
+}
+
+@keyframes tape-band {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tape-band {
+    display: none;
+  }
+}
+
+@theme inline {
+  --font-sans:
+    "Inter Variable", system-ui, "Noto Sans", "Segoe UI", "Microsoft YaHei", "Nirmala UI", "Tahoma",
+    sans-serif;
+  --color-background: var(--md-background);
+  --color-chrome: var(--md-chrome);
+  --color-surface: var(--md-surface);
+  --color-surface-selected: var(--md-surface-selected);
+  --color-border: var(--md-border);
+  --color-separator: var(--md-separator);
+  --color-text: var(--md-text);
+  --color-text-secondary: var(--md-text-secondary);
+  --color-text-tertiary: var(--md-text-tertiary);
+  --color-card: var(--md-card-fill);
+  --color-card-hover: var(--md-card-fill-hover);
+  --color-card-border: var(--md-card-border);
+  --color-card-border-hover: var(--md-card-border-hover);
+  --color-control: var(--md-control-fill);
+  --color-selected: var(--md-selected-tint);
+  --color-selected-hover: var(--md-selected-tint-hover);
+  --color-selected-stroke: var(--md-selected-stroke);
+  --color-hover: var(--md-hover);
+  --color-well: var(--md-well);
+  --color-up: var(--md-up);
+  --color-down: var(--md-down);
+  /* As text, each theme's ink for them: Light's is darker than its fills. */
+  --text-color-up: var(--md-up-ink);
+  --text-color-down: var(--md-down-ink);
+  --color-caution: var(--md-caution);
+  --shadow-float: var(--md-shadow);
+  /* `kit::size`: page title 20 (TITLE2 + 3), heading and body 13, caption 11. */
+  --text-title: 20px;
+  --text-title--line-height: 26px;
+  --text-body: 13px;
+  --text-body--line-height: 18px;
+  --text-caption: 11px;
+  --text-caption--line-height: 14px;
+  /* `kit::CARD_RADIUS`. */
+  --radius-card: 10px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--md-background);
+    color: var(--md-text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* An input under 16 px makes iOS zoom the page in when it takes focus. */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--md-selected-stroke);
+    outline-offset: 2px;
+  }
+
+  pre,
+  code {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  /*
+   * A number reads left to right in a right-to-left page too (-2.33% keeps its sign in front): its
+   * text takes its own direction, which a number's is left to right, while the element keeps the
+   * page's direction, so the logical alignments in and around it still follow the page.
+   */
+  .tabular-nums,
+  .tabular-nums * {
+    unicode-bidi: plaintext;
+  }
+}
+
+.mirror-inline:dir(rtl) {
+  scale: -1 1;
+}
+
+/* The busy indicator's candles scroll left one slot at a time (`kit::loading`); still when the
+ * system asks for less motion. */
+.md-candles {
+  animation: md-candles 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-candles {
+    animation: none;
+  }
+}
+
+@keyframes md-candles {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--md-candle-step));
+  }
+}

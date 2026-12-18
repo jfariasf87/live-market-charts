@@ -1,0 +1,147 @@
+name: Image
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      push:
+        description: "Push the multi-arch image to vars.IMAGE_REGISTRY"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and push multi-arch image
+    runs-on: ubuntu-24.04
+    env:
+      REGISTRY: ${{ vars.IMAGE_REGISTRY }}
+      IMAGE_NAME: ${{ vars.IMAGE_NAME || github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Decide whether to push
+        id: target
+        shell: bash
+        run: |
+          SHOULD_PUSH=false
+          if [[ "${GITHUB_REF}" == refs/tags/* ]] || [[ "${{ inputs.push }}" == "true" ]]; then
+            if [[ -n "${REGISTRY}" ]]; then
+              SHOULD_PUSH=true
+            elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+              echo "::error::Repository variable IMAGE_REGISTRY must be set to publish tagged images."
+              exit 1
+            fi
+          fi
+          echo "push=${SHOULD_PUSH}" >> "$GITHUB_OUTPUT"
+          echo "image=${REGISTRY:+${REGISTRY}/}${IMAGE_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build single-arch image for verification
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          load: true
+          tags: market-dashboard:ci-verify
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Verify runtime image has no .node files, carries source.tgz, and answers /api/health
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --entrypoint sh market-dashboard:ci-verify -c '
+            if find /app /data -name "*.node" | grep -q .; then
+              echo "Unexpected .node native addon found in runtime image" >&2
+              exit 1
+            fi
+            test -s /app/web/source.tgz
+            test -s /app/server.mjs
+            test -s /app/pine-child.mjs
+            test "$(id -u)" -ne 0
+          '
+
+          cid=$(docker run -d --rm --read-only --tmpfs /tmp:noexec,nosuid,size=64m \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            -e MD_MARKET_FIXTURE=1 \
+            -v md-ci-verify-data:/data \
+            market-dashboard:ci-verify)
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true; docker volume rm md-ci-verify-data >/dev/null 2>&1 || true' EXIT
+
+          for i in $(seq 1 30); do
+            if docker exec "$cid" node -e "fetch('http://127.0.0.1:8080/api/health').then((r)=>r.json()).then((d)=>process.exit(d.ok===true?0:1),()=>process.exit(1))"; then
+              echo "Container /api/health check passed."
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs "$cid" >&2
+          exit 1
+
+      - name: Start the image from compose.yaml, as a user does
+        shell: bash
+        env:
+          MD_IMAGE: market-dashboard:ci-verify
+          MD_BIND: 127.0.0.1:18080
+        run: |
+          set -euo pipefail
+          trap 'docker compose down -v > /dev/null 2>&1 || true' EXIT
+          docker compose up -d --no-build app
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/api/health; then
+              echo
+              echo "compose.yaml: /api/health answered."
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs app >&2
+          exit 1
+
+      - name: Log in to container registry
+        if: steps.target.outputs.push == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.REGISTRY_USERNAME || github.actor }}
+          password: ${{ secrets.REGISTRY_PASSWORD || secrets.GITHUB_TOKEN }}
+
+      - name: Extract image metadata
+        id: meta
+        if: steps.target.outputs.push == 'true'
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.target.outputs.image }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=ref,event=tag
+            type=sha
+
+      - name: Build and push amd64 + arm64 image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: ${{ steps.target.outputs.push == 'true' }}
+          tags: ${{ steps.target.outputs.push == 'true' && steps.meta.outputs.tags || 'market-dashboard:multiarch-dryrun' }}
+          labels: ${{ steps.target.outputs.push == 'true' && steps.meta.outputs.labels || '' }}
+          provenance: true
+          sbom: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

@@ -1,0 +1,36 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/pwa/update.test.ts",
+  "mutations": [
+    [
+      "update never takes over",
+      "src/pwa/update.ts",
+      "worker.addEventListener('waiting', () => worker.messageSkipWaiting());",
+      "worker.addEventListener('waiting', () => undefined);"
+    ],
+    [
+      "first install reloads",
+      "src/pwa/update.ts",
+      "if (event.isUpdate !== true || reloading) return;",
+      "if (reloading) return;"
+    ],
+    [
+      "reloads on every take-over",
+      "src/pwa/update.ts",
+      "if (event.isUpdate !== true || reloading) return;",
+      "if (event.isUpdate !== true) return;"
+    ],
+    [
+      "never looks for a build",
+      "src/pwa/update.ts",
+      "    worker.update().catch(() => undefined);\n",
+      ""
+    ],
+    [
+      "a failed look escapes",
+      "src/pwa/update.ts",
+      "worker.update().catch(() => undefined);",
+      "void worker.update();"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/ws src/compose src/main.test.ts",
+  "mutations": [
+    [
+      "held quotes not sent",
+      "src/ws/hub.ts",
+      "          if (quote.freshness !== 'unavailable' || quote.note !== undefined) coalescer.push(quote);\n",
+      ""
+    ],
+    [
+      "nothing-yet sent too",
+      "src/ws/hub.ts",
+      "if (quote.freshness !== 'unavailable' || quote.note !== undefined) coalescer.push(quote);",
+      "coalescer.push(quote);"
+    ],
+    [
+      "a refusal's note dropped",
+      "src/ws/hub.ts",
+      "if (quote.freshness !== 'unavailable' || quote.note !== undefined) coalescer.push(quote);",
+      "if (quote.freshness !== 'unavailable' && quote.freshness !== 'unsupported') coalescer.push(quote);"
+    ],
+    [
+      "hub not given the quotes",
+      "src/compose/data.ts",
+      "    streams,\n    quotes,\n    clock,\n    logger,\n    ...(options.socketLimits",
+      "    streams,\n    clock,\n    logger,\n    ...(options.socketLimits"
+    ]
+  ]
+}

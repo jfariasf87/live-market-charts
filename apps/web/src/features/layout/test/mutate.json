@@ -1,0 +1,216 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/layout src/features/indicators/store.test.ts",
+  "mutations": [
+    [
+      "grid-preset-cap",
+      "src/features/layout/grid.ts",
+      "const targetCount = Math.min(Math.max(1, preset.chartCount), MAX_CHARTS_PER_LAYOUT);",
+      "const targetCount = Math.min(Math.max(1, preset.chartCount - 1), MAX_CHARTS_PER_LAYOUT);"
+    ],
+    [
+      "grid-add-limit",
+      "src/features/layout/grid.ts",
+      "if (content.charts.length >= MAX_CHARTS_PER_LAYOUT) {",
+      "if (content.charts.length > MAX_CHARTS_PER_LAYOUT) {"
+    ],
+    [
+      "grid-remove-last-guard",
+      "src/features/layout/grid.ts",
+      "if (content.charts.length <= 1) return { content, removed: false };",
+      "if (content.charts.length < 1) return { content, removed: false };"
+    ],
+    [
+      "grid-drop-empty-column",
+      "src/features/layout/grid.ts",
+      ".filter((column) => column.length > 0);",
+      ".filter((column) => column.length >= 0);"
+    ],
+    [
+      "grid-active-fallback",
+      "src/features/layout/grid.ts",
+      "if (found !== undefined) return found;",
+      "if (found === undefined) return found;"
+    ],
+    [
+      "grid-name-length-limit",
+      "src/features/layout/grid.ts",
+      "if (trimmed.length > 48) return { ok: false, message: 'Use at most 48 characters.' };",
+      "if (trimmed.length > 48) return { ok: true, value: trimmed };"
+    ],
+    [
+      "grid-fingerprint-excludes-viewport",
+      "src/features/layout/grid.ts",
+      "charts: content.charts.map(({ viewport: _viewport, ...rest }) => rest),",
+      "charts: content.charts,"
+    ],
+    [
+      "linking-symbol-broadcast",
+      "src/features/layout/linking.ts",
+      "if (content.linking.symbol) {",
+      "if (!content.linking.symbol) {"
+    ],
+    [
+      "linking-interval-broadcast",
+      "src/features/layout/linking.ts",
+      "if (content.linking.interval) {",
+      "if (!content.linking.interval) {"
+    ],
+    [
+      "linking-adopt-on-enable-symbol",
+      "src/features/layout/linking.ts",
+      "const syncSymbol = !content.linking.symbol && nextLinking.symbol;",
+      "const syncSymbol = false;"
+    ],
+    [
+      "linking-adopt-on-enable-interval",
+      "src/features/layout/linking.ts",
+      "const syncInterval = !content.linking.interval && nextLinking.interval;",
+      "const syncInterval = false;"
+    ],
+    [
+      "linking-price-based-exclusion",
+      "src/features/layout/linking.ts",
+      "if (isSyntheticChartType(effective)) {",
+      "if (!isSyntheticChartType(effective)) {"
+    ],
+    [
+      "overlays-auto-scale-add",
+      "src/features/layout/overlays.ts",
+      "const nextScale = modeAfterAdding(target.overlays, target.scaleMode);",
+      "const nextScale = target.scaleMode;"
+    ],
+    [
+      "overlays-auto-scale-edit",
+      "src/features/layout/overlays.ts",
+      "const nextScale = modeAfterEditing(result.overlays, target.scaleMode);",
+      "const nextScale = target.scaleMode;"
+    ],
+    [
+      "overlays-reject-non-added",
+      "src/features/layout/overlays.ts",
+      "if (result.outcome.kind !== 'added') {",
+      "if (result.outcome.kind === 'main_market') {"
+    ],
+    [
+      "history-ignore-noop",
+      "src/features/layout/history.ts",
+      "if (sameLayoutContent(whole.before, whole.after)) {",
+      "if (false && sameLayoutContent(whole.before, whole.after)) {"
+    ],
+    [
+      "history-clear-redo-on-record",
+      "src/features/layout/history.ts",
+      "    this.#redo = [];\n    this.#timeline.took(this);\n    return true;",
+      "    this.#timeline.took(this);\n    return true;"
+    ],
+    [
+      "history-cap-limit",
+      "src/features/layout/history.ts",
+      "if (this.#undo.length > this.#limit) {",
+      "if (this.#undo.length > this.#limit + 10) {"
+    ],
+    [
+      "shortcuts-ctrl-y-redo",
+      "src/features/layout/shortcuts.ts",
+      "if (letter === 'Y' && !press.shiftKey) return 'redo';",
+      "if (letter === 'Y' && press.shiftKey) return 'redo';"
+    ],
+    [
+      "shortcuts-reject-alt",
+      "src/features/layout/shortcuts.ts",
+      "if (press.altKey) return null;",
+      "if (false && press.altKey) return null;"
+    ],
+    [
+      "session-legacy-pine-bootstrap",
+      "src/features/layout/session.ts",
+      "const legacyInstances = this.#options.readLegacyPineInstances();",
+      "const legacyInstances: readonly PineInstanceConfig[] = [];"
+    ],
+    [
+      "session-rename-updates-revision",
+      "src/features/layout/session.ts",
+      "this.#confirmedRevision = summary.revision;",
+      "this.#confirmedRevision = summary.revision - 1;"
+    ],
+    [
+      "session-conflict-reload-branch",
+      "src/features/layout/session.ts",
+      "if (isApiFailure(error, 'revision_conflict')) {",
+      "if (false && isApiFailure(error, 'revision_conflict')) {"
+    ],
+    [
+      "session-debounce-reschedules",
+      "src/features/layout/session.ts",
+      "  #scheduleSave(): void {\n    this.#cancelSave?.();\n    this.#cancelSave = this.#options.timer(LAYOUT_SAVE_DELAY, () => {",
+      "  #scheduleSave(): void {\n    this.#cancelSave = this.#options.timer(LAYOUT_SAVE_DELAY, () => {"
+    ],
+    [
+      "revision not kept",
+      "src/features/layout/session.ts",
+      "          this.#confirmedRevision = saved.revision;\n          this.#active = {",
+      "          this.#active = {"
+    ],
+    [
+      "failed save forgotten",
+      "src/features/layout/session.ts",
+      "          this.#dirty = true;\n          this.#save = 'failed';\n          this.#saveError = messageOf(error);\n          if (!this.#disposed) this.#emit();\n          return;",
+      "          this.#save = 'failed';\n          this.#saveError = messageOf(error);\n          if (!this.#disposed) this.#emit();\n          return;"
+    ],
+    [
+      "conflict keeps undo",
+      "src/features/layout/session.ts",
+      "      if (views === null || elsewhere) {\n        this.#history.clear();",
+      "      if (views === null || elsewhere) {"
+    ],
+    [
+      "conflict silent",
+      "src/features/layout/session.ts",
+      "      this.#conflictNotice = 'This layout changed elsewhere, so it was reloaded.';",
+      "      this.#conflictNotice = null;"
+    ],
+    [
+      "conflict drops active chart",
+      "src/features/layout/session.ts",
+      "      this.#focus(keepActive);",
+      "      this.#focus(fresh.charts[0]?.id ?? null);"
+    ],
+    [
+      "no debounce",
+      "src/features/layout/session.ts",
+      "this.#cancelSave = this.#options.timer(LAYOUT_SAVE_DELAY, () => {",
+      "this.#cancelSave = this.#options.timer(0, () => {"
+    ],
+    [
+      "flush skips dirty",
+      "src/features/layout/session.ts",
+      "    if (this.#dirty || this.#viewDirty) {\n      await this.#saveNow(options.leaving === true);\n    }\n  }",
+      "  }"
+    ],
+    [
+      "retry ignored",
+      "src/features/layout/session.ts",
+      "    if (this.#disposed || this.#active === null || !this.#dirty) return;\n    void this.#saveNow();",
+      "    if (this.#disposed || this.#active === null || !this.#dirty) return;"
+    ],
+    [
+      "undo takes oldest",
+      "src/features/layout/history.ts",
+      "    const entry = this.#undo.pop();",
+      "    const entry = this.#undo.shift();"
+    ],
+    [
+      "redo kept after record",
+      "src/features/layout/history.ts",
+      "    this.#redo = [];\n    this.#timeline.took(this);\n    return true;",
+      "    this.#timeline.took(this);\n    return true;"
+    ],
+    [
+      "redo loses step",
+      "src/features/layout/history.ts",
+      "    const entry = this.#redo.pop();\n    if (entry === undefined) return null;\n    this.#undo.push(entry);",
+      "    const entry = this.#redo.pop();\n    if (entry === undefined) return null;"
+    ]
+  ]
+}

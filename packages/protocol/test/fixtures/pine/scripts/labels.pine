@@ -1,0 +1,22 @@
+//@version=6
+// Pivot labels in several styles and sizes, a label made with no coordinates that follows the close
+// on every tick, and one that never gets any. The cap pushes the oldest pivots out.
+indicator("Pivot labels", overlay = true, max_labels_count = 30)
+
+length = 5
+pivotHigh = ta.pivothigh(high, length, length)
+pivotLow = ta.pivotlow(low, length, length)
+
+if not na(pivotHigh)
+    label.new(bar_index - length, pivotHigh, str.tostring(pivotHigh, "#.##"), style = label.style_label_down, color = color.new(color.red, 20), textcolor = color.white, size = size.small, tooltip = "Pivot high")
+if not na(pivotLow)
+    label.new(bar_index - length, pivotLow, str.tostring(pivotLow, "#.##"), style = label.style_label_up, color = color.new(color.green, 20), textcolor = color.white, size = 12, textalign = text.align_left)
+
+var parked = label.new(na, na, "Not placed", tooltip = "Its coordinates are na")
+var follower = label.new(na, na, "", style = label.style_label_left, textcolor = color.white)
+label.set_xy(follower, bar_index, close)
+label.set_text(follower, "Close " + str.tostring(close, "#.##") + (barstate.isconfirmed ? "" : " (forming)"))
+label.set_color(follower, close >= open ? color.teal : color.maroon)
+
+if bar_index % 25 == 0
+    label.new(bar_index, na, "Every 25", yloc = yloc.abovebar, style = label.style_arrowdown, color = color.orange, size = size.large)

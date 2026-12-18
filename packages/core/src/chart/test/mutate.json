@@ -1,0 +1,108 @@
+{
+  "cwd": "packages/core",
+  "test": "pnpm exec vitest run src/chart/overlay src/chart/synthetic src/market/line",
+  "mutations": [
+    [
+      "control-no-op",
+      "src/chart/synthetic/constructed.ts",
+      "const VOLUME = 6;",
+      "const VOLUME = 6 ;"
+    ],
+    [
+      "r8-line-point-by-midpoint",
+      "src/chart/overlay/align.ts",
+      "    const point = kind === 'line' && candle.closeTime === candle.openTime;",
+      "    const point = false;"
+    ],
+    [
+      "r8-any-line-candle-a-point",
+      "src/chart/overlay/align.ts",
+      "    const point = kind === 'line' && candle.closeTime === candle.openTime;",
+      "    const point = kind === 'line';"
+    ],
+    [
+      "r8-point-on-an-open-is-that-bar",
+      "src/chart/overlay/align.ts",
+      "(closing ? bar.openTime < at : bar.openTime <= at)",
+      "(bar.openTime <= at)"
+    ],
+    [
+      "r8-point-at-a-close-dropped",
+      "src/chart/overlay/align.ts",
+      "return (closing ? at <= end : at < end) ? index : null;",
+      "return at < end ? index : null;"
+    ],
+    [
+      "r8-point-at-the-last-close-dropped",
+      "src/chart/overlay/align.ts",
+      "    if (point ? at > after : at >= after) {",
+      "    if (at >= after) {"
+    ],
+    [
+      "r9-line-asked-every-point-under-a-minute",
+      "src/market/line/index.ts",
+      "  return Math.max(lineWindow(timeframe).stepMs, LINE_REFRESH_FLOOR_MS);",
+      "  return lineWindow(timeframe).stepMs;"
+    ],
+    [
+      "r9-line-asked-every-minute",
+      "src/market/line/index.ts",
+      "  return Math.max(lineWindow(timeframe).stepMs, LINE_REFRESH_FLOOR_MS);",
+      "  return LINE_REFRESH_FLOOR_MS;"
+    ],
+    [
+      "r14-forgets-the-forming-bar-it-held",
+      "src/chart/synthetic/constructed.ts",
+      "      key === this.#key ? Math.min(changed, this.#forming ?? count, forming ?? count) : 0;",
+      "      key === this.#key ? Math.min(changed, forming ?? count) : 0;"
+    ],
+    [
+      "r14-new-style-keeps-bars",
+      "src/chart/synthetic/constructed.ts",
+      "      key === this.#key ? Math.min(changed, this.#forming ?? count, forming ?? count) : 0;",
+      "      Math.min(changed, this.#forming ?? count, forming ?? count);"
+    ],
+    [
+      "r14-keeps-the-brick-the-change-made",
+      "src/chart/synthetic/constructed.ts",
+      "    bars.length = barsBefore(bars, stands);",
+      "    bars.length = barsBefore(bars, stands + 1);"
+    ],
+    [
+      "r14-brick-search-off-by-one",
+      "src/chart/synthetic/constructed.ts",
+      "    if ((bars[middle]?.lastSource ?? candle) < candle) low = middle + 1;",
+      "    if ((bars[middle]?.lastSource ?? candle) <= candle) low = middle + 1;"
+    ],
+    [
+      "r14-resumes-on-the-kept-brick",
+      "src/chart/synthetic/constructed.ts",
+      "    return { bars, from: last === undefined ? 0 : last.lastSource + 1 };",
+      "    return { bars, from: last === undefined ? 0 : last.lastSource };"
+    ],
+    [
+      "r14-heikin-ashi-keeps-the-changed-bar",
+      "src/chart/synthetic/constructed.ts",
+      "        bars.length = Math.min(stands, bars.length);",
+      "        bars.length = Math.min(stands + 1, bars.length);"
+    ],
+    [
+      "r14-a-new-close-not-written",
+      "src/chart/synthetic/constructed.ts",
+      "          !Object.is(buffer[at + CLOSE], bar.close) ||",
+      ""
+    ],
+    [
+      "r14-unchanged-from-the-start",
+      "src/chart/synthetic/constructed.ts",
+      "    const from = first < 0 ? Math.min(bars.length, held) : first;",
+      "    const from = first < 0 ? 0 : first;"
+    ],
+    [
+      "r14-a-tick-makes-a-new-buffer",
+      "src/chart/synthetic/constructed.ts",
+      "      grown.set(this.#buffer.subarray(0, held * BAR_STRIDE));\n      this.#buffer = grown;\n    }",
+      "      grown.set(this.#buffer.subarray(0, held * BAR_STRIDE));\n      this.#buffer = grown;\n    }\n    this.#buffer = this.#buffer.slice();"
+    ]
+  ]
+}

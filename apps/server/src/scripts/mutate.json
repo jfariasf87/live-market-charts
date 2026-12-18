@@ -1,0 +1,49 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/scripts/migrate.test.ts",
+  "mutations": [
+    ["unchanged written", "src/scripts/migrate.ts", "    if (next === document) continue;\n", ""],
+    [
+      "stale revision",
+      "src/scripts/migrate.ts",
+      "const written = store.update(unrevisioned, revision);",
+      "const written = store.update(unrevisioned, revision + 1);"
+    ],
+    [
+      "refusal not logged",
+      "src/scripts/migrate.ts",
+      "    else\n      logger?.warn({ id: document.id, code: written.error.code }, 'Could not move a Pine source');",
+      "    else void written;"
+    ],
+    [
+      "silent",
+      "src/scripts/migrate.ts",
+      "    logger?.info(moved, 'Moved saved Pine scripts to PineTS');",
+      "    void moved;"
+    ],
+    [
+      "always logs",
+      "src/scripts/migrate.ts",
+      "if (moved.scripts + moved.pineAlerts + moved.layouts > 0) {",
+      "if (moved.scripts + moved.pineAlerts + moved.layouts >= 0) {"
+    ],
+    [
+      "layouts always changed",
+      "src/scripts/migrate.ts",
+      "    return changed ? { ...document, charts } : document;",
+      "    return { ...document, charts };"
+    ],
+    [
+      "alerts skipped",
+      "src/scripts/migrate.ts",
+      "    pineAlerts: moveAll(saved.pineAlerts, source, logger),",
+      "    pineAlerts: 0,"
+    ],
+    [
+      "sources never change",
+      "src/scripts/migrate.ts",
+      "    return next === document.source ? document : { ...document, source: next };",
+      "    return document;"
+    ]
+  ]
+}

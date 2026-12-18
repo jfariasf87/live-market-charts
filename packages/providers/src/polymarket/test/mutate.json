@@ -1,0 +1,18 @@
+{
+  "cwd": "packages/providers",
+  "test": "pnpm exec vitest run src/polymarket",
+  "mutations": [
+    [
+      "polymarket window off by one",
+      "src/polymarket/parse.ts",
+      "allowed.find(([, minutes]) => minutes >= line.spanMs / MINUTE_MS)",
+      "allowed.find(([, minutes]) => minutes > line.spanMs / MINUTE_MS)"
+    ],
+    [
+      "polymarket fidelity floor",
+      "src/polymarket/parse.ts",
+      "POLYMARKET_WINDOWS.filter(([, , floor]) => floor <= step)",
+      "POLYMARKET_WINDOWS.filter(([, , floor]) => floor < step)"
+    ]
+  ]
+}

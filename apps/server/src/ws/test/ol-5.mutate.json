@@ -1,0 +1,84 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/ws src/market/quotes src/market/stream",
+  "mutations": [
+    [
+      "control: a comment reworded",
+      "src/ws/hub.ts",
+      "// A message the server fails on costs its own socket, never the process (F6).",
+      "// A message the server fails on costs its socket alone, never the process (F6)."
+    ],
+    [
+      "a failing message ends the process",
+      "src/ws/hub.ts",
+      "      try {\n        this.#handleMessage(conn, raw);\n      } catch (error) {",
+      "      this.#handleMessage(conn, raw);\n      if (Math.random() > 2) try {} catch (error) {"
+    ],
+    [
+      "a failing message leaves its socket open",
+      "src/ws/hub.ts",
+      "        conn.closeWith(CLOSE_INTERNAL_ERROR, 'Internal error');\n",
+      ""
+    ],
+    [
+      "a failing frame ends the session",
+      "src/market/stream/socket.ts",
+      "      try {\n        keepListening = this.#onFrame(frame);\n      } catch (error) {",
+      "      keepListening = this.#onFrame(frame);\n      if (Math.random() > 2) try {} catch (error) {"
+    ],
+    [
+      "a failing frame said nowhere",
+      "src/market/stream/socket.ts",
+      "          this.#onError(error);\n",
+      ""
+    ],
+    [
+      "a failing frame not logged without onError",
+      "src/market/stream/socket.ts",
+      "          this.#logger?.error({ url: this.#url, err: String(error) }, 'Dropped an upstream frame');\n",
+      ""
+    ],
+    [
+      "the address key ignored",
+      "src/ws/routes.ts",
+      "const address = addressKey(request.ip);",
+      "const address = request.ip;"
+    ],
+    [
+      "a refused symbol asked again",
+      "src/market/quotes/service.ts",
+      "      if (engine.isRejected(key, now)) continue;\n",
+      ""
+    ],
+    [
+      "a refusal kept forever",
+      "src/market/quotes/engine.ts",
+      "return until !== undefined && until > now;",
+      "return until !== undefined;"
+    ],
+    [
+      "pages counted per market",
+      "src/market/quotes/service.ts",
+      "pages.set(source, Math.ceil(wanted.size / Math.max(quotes.maxSymbols, 1)));",
+      "pages.set(source, wanted.size);"
+    ],
+    [
+      "a source without quotes charged",
+      "src/market/quotes/service.ts",
+      "        if (quotes !== undefined) {\n          pages.set(",
+      "        if (quotes !== undefined || quotes === undefined) {\n          pages.set("
+    ],
+    [
+      "the isolation budget not passed",
+      "src/market/quotes/service.ts",
+      "            fetchOptions,\n            isolationBudget,\n          );",
+      "            fetchOptions,\n          );"
+    ],
+    [
+      "the isolation budget ignored",
+      "src/market/quotes/fetch.ts",
+      "const budget = { left: isolationBudget };",
+      "const budget = { left: ISOLATION_BUDGET };"
+    ]
+  ]
+}

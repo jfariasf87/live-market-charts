@@ -1,0 +1,23 @@
+//@version=6
+// Drawings anchored to bar times rather than indexes: a label on the bar with the most volume of
+// each 48-bar stretch, a line from that bar to now, and a box over the last twelve bars.
+indicator("Time anchored", overlay = true)
+
+var label peak = na
+var line since = na
+var float peakVolume = na
+var int peakTime = na
+
+if bar_index % 48 == 0 or na(peakVolume) or volume > peakVolume
+    peakVolume := volume
+    peakTime := time
+    label.delete(peak)
+    peak := label.new(time, high, "Volume " + str.tostring(volume, "#"), xloc = xloc.bar_time, style = label.style_circle, color = color.new(color.blue, 40), size = size.tiny, tooltip = "Largest volume of the stretch")
+    line.delete(since)
+    since := line.new(time, high, time, high, xloc = xloc.bar_time, color = color.blue, style = line.style_arrow_both)
+
+line.set_xy2(since, time, close)
+
+var window = box.new(time, high, time, low, xloc = xloc.bar_time, border_color = color.purple, bgcolor = color(na), border_width = 2)
+box.set_lefttop(window, time[12], ta.highest(high, 12))
+box.set_rightbottom(window, time, ta.lowest(low, 12))

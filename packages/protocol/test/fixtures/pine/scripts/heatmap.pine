@@ -1,0 +1,18 @@
+//@version=6
+// A five-by-five heatmap table of the last 25 bars' returns, darker the larger the move, filled in
+// on the last bar so every tick shifts it.
+indicator("Return heatmap")
+
+var grid = table.new(position.bottom_left, 5, 5, border_width = 1, border_color = color.new(color.black, 30))
+change = (close - open) / open * 100
+
+if barstate.islast
+    for row = 0 to 4
+        for column = 0 to 4
+            age = row * 5 + column
+            move = change[age]
+            shade = math.max(0, 90 - math.abs(move) * 40)
+            tint = move >= 0 ? color.new(color.green, shade) : color.new(color.red, shade)
+            table.cell(grid, column, row, str.tostring(move, "#.##") + "%", bgcolor = tint, text_color = color.white, text_size = size.tiny, tooltip = str.tostring(age) + " bars ago")
+
+plot(change, "Change %", color = change >= 0 ? color.green : color.red, style = plot.style_columns)

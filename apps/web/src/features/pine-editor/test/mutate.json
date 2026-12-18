@@ -1,0 +1,258 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/pine-editor",
+  "mutations": [
+    [
+      "diff-identical-fastpath",
+      "src/features/pine-editor/diff.ts",
+      "if (saved === current) {",
+      "if (saved !== current) {"
+    ],
+    [
+      "diff-normalize-crlf",
+      "src/features/pine-editor/diff.ts",
+      "return text.replaceAll('\\r\\n', '\\n').replaceAll('\\r', '\\n');",
+      "return text;"
+    ],
+    [
+      "diff-dirty-check",
+      "src/features/pine-editor/diff.ts",
+      "return normalizeLf(saved) !== normalizeLf(draft);",
+      "return normalizeLf(saved) === normalizeLf(draft);"
+    ],
+    [
+      "diff-added-count",
+      "src/features/pine-editor/diff.ts",
+      "added += hunk.newEnd - hunk.newStart;",
+      "added += hunk.oldEnd - hunk.oldStart;"
+    ],
+    [
+      "diff-removed-count",
+      "src/features/pine-editor/diff.ts",
+      "removed += hunk.oldEnd - hunk.oldStart;",
+      "removed += hunk.newEnd - hunk.newStart;"
+    ],
+    [
+      "diff-hunk-kind",
+      "src/features/pine-editor/diff.ts",
+      "const kind: ChangeKind = oLen === 0 ? 'added' : nLen === 0 ? 'deleted' : 'modified';",
+      "const kind: ChangeKind = oLen === 0 ? 'deleted' : nLen === 0 ? 'added' : 'modified';"
+    ],
+    [
+      "drafts-clear-when-clean",
+      "src/features/pine-editor/drafts.ts",
+      "if (!isDraftDirty(savedSource, normalized)) {\n      return this.clear(scriptId);\n    }",
+      "if (false && !isDraftDirty(savedSource, normalized)) {\n      return this.clear(scriptId);\n    }"
+    ],
+    [
+      "drafts-persist-write",
+      "src/features/pine-editor/drafts.ts",
+      "this.#storage?.setItem(DRAFTS_STORAGE_KEY, JSON.stringify(this.#drafts));",
+      "void this.#drafts;"
+    ],
+    [
+      "drafts-prune-deleted",
+      "src/features/pine-editor/drafts.ts",
+      "if (!validIds.has(id)) {",
+      "if (validIds.has(id)) {"
+    ],
+    [
+      "drafts-open-id-save",
+      "src/features/pine-editor/drafts.ts",
+      "this.#storage?.setItem(OPEN_SCRIPT_STORAGE_KEY, id);",
+      "void id;"
+    ],
+    [
+      "drafts-clear-removes",
+      "src/features/pine-editor/drafts.ts",
+      "delete this.#drafts[scriptId];",
+      "void scriptId;"
+    ],
+    [
+      "problems-hide-runtime-on-compile-error",
+      "src/features/pine-editor/problems.ts",
+      "if (compile.some((diagnostic) => diagnostic.severity === 'error')) {",
+      "if (compile.some((diagnostic) => diagnostic.severity === 'warning')) {"
+    ],
+    [
+      "problems-dedupe-runtime",
+      "src/features/pine-editor/problems.ts",
+      "if (!seen.has(key)) {",
+      "if (true || !seen.has(key)) {"
+    ],
+    [
+      "problems-order-compile-first",
+      "src/features/pine-editor/problems.ts",
+      "return [...compile, ...runtime];",
+      "return [...runtime, ...compile];"
+    ],
+    [
+      "problems-relocate-oob",
+      "src/features/pine-editor/problems.ts",
+      "if (!outOfBounds) return diagnostic;",
+      "if (true || !outOfBounds) return diagnostic;"
+    ],
+    [
+      "problems-offset-line-col",
+      "src/features/pine-editor/problems.ts",
+      "const colOffset = Math.max(0, column - 1);",
+      "const colOffset = Math.max(0, column);"
+    ],
+    [
+      "problems-count-severity",
+      "src/features/pine-editor/problems.ts",
+      "if (problem.severity === 'error') errors += 1;",
+      "if (problem.severity !== 'error') errors += 1;"
+    ],
+    [
+      "add-refuse-library",
+      "src/features/pine-editor/addToChart.ts",
+      "if (options.kind === 'library') {",
+      "if (false && options.kind === 'library') {"
+    ],
+    [
+      "add-refuse-no-chart",
+      "src/features/pine-editor/addToChart.ts",
+      "if (options.activeChart === null) {",
+      "if (false && options.activeChart === null) {"
+    ],
+    [
+      "add-flush-after-set",
+      "src/features/pine-editor/addToChart.ts",
+      "await options.session.flush();",
+      "void options.session;"
+    ],
+    [
+      "add-append-instance",
+      "src/features/pine-editor/addToChart.ts",
+      "options.session.setPineInstances(chart.id, [...chart.pineInstances, instance]);",
+      "options.session.setPineInstances(chart.id, [...chart.pineInstances]);"
+    ],
+    [
+      "report-net-profit",
+      "src/features/pine-editor/strategyReport.ts",
+      "netProfit += trade.profit;",
+      "netProfit -= trade.profit;"
+    ],
+    [
+      "report-profit-factor",
+      "src/features/pine-editor/strategyReport.ts",
+      "const profitFactor = grossLoss > 0 ? grossProfit / grossLoss : null;",
+      "const profitFactor = grossLoss > 0 ? grossLoss / grossProfit : null;"
+    ],
+    [
+      "report-final-equity",
+      "src/features/pine-editor/strategyReport.ts",
+      "finalEquity = running + report.openProfit;",
+      "finalEquity = running;"
+    ],
+    [
+      "report-max-drawdown",
+      "src/features/pine-editor/strategyReport.ts",
+      "const drop = peak - running;",
+      "const drop = running - peak;"
+    ],
+    [
+      "report-held-singular",
+      "src/features/pine-editor/strategyReport.ts",
+      "return `${bars} bar${bars === 1 ? '' : 's'}`;",
+      "return `${bars} bar${bars === 2 ? '' : 's'}`;"
+    ],
+    [
+      "report-trades-newest-first",
+      "src/features/pine-editor/strategyReport.ts",
+      "const reversed = [...trades].reverse();",
+      "const reversed = [...trades];"
+    ],
+    [
+      "report-trade-limit",
+      "src/features/pine-editor/strategyReport.ts",
+      "const shown = reversed.slice(0, TRADE_LIMIT);",
+      "const shown = reversed.slice(0, TRADE_LIMIT - 1);"
+    ],
+    [
+      "report-signed-money-zero",
+      "src/features/pine-editor/strategyReport.ts",
+      "return value >= 0 ? `+${body}` : `-${body}`;",
+      "return value > 0 ? `+${body}` : `-${body}`;"
+    ],
+    [
+      "report-excursion-short",
+      "src/features/pine-editor/strategyReport.ts",
+      "const favourable = trade.isLong\n    ? trade.highestPrice - trade.entryPrice\n    : trade.entryPrice - trade.lowestPrice;",
+      "const favourable = trade.highestPrice - trade.entryPrice;"
+    ],
+    [
+      "templates-duplicate-case-insensitive",
+      "src/features/pine-editor/templates.ts",
+      "(item) => item.id !== renamingId && item.name.toLowerCase() === lower,",
+      "(item) => item.id !== renamingId && item.name === clean,"
+    ],
+    [
+      "errors-save-conflict-kind",
+      "src/features/pine-editor/errors.ts",
+      "        case 'revision_conflict':\n          return {\n            kind: 'conflict',\n            message:\n              'This script was updated elsewhere. Reload the saved version or discard your draft before saving.',\n          };",
+      "        case 'revision_conflict':\n          return {\n            kind: 'server',\n            message:\n              'This script was updated elsewhere. Reload the saved version or discard your draft before saving.',\n          };"
+    ],
+    [
+      "save drops newer edits",
+      "src/features/pine-editor/PineEditorPage.tsx",
+      "if (currentDraft === null || !isDraftDirty(saved.source, currentDraft)) {",
+      "if (true) {"
+    ],
+    [
+      "saved text not shown",
+      "src/features/pine-editor/PineEditorPage.tsx",
+      "      queryClient.setQueryData(scriptDetailKey(saved.id), saved);\n",
+      ""
+    ],
+    [
+      "clean script saved",
+      "src/features/pine-editor/PineEditorPage.tsx",
+      "    if (!isDraftDirty(openScript.source, displayedSource)) return;\n",
+      ""
+    ],
+    [
+      "stale revision sent",
+      "src/features/pine-editor/PineEditorPage.tsx",
+      "        body: { revision: script.revision, source },",
+      "        body: { revision: 0, source },"
+    ],
+    [
+      "refused save silent",
+      "src/features/pine-editor/PineEditorPage.tsx",
+      "      setSaveError(classifySaveError(error));",
+      "      setSaveError(null);"
+    ],
+    [
+      "discard keeps draft",
+      "src/features/pine-editor/PineEditorPage.tsx",
+      "  const handleDiscard = useCallback(() => {\n    if (openScript === null) return;\n    draftStore.clear(openScript.id);\n",
+      "  const handleDiscard = useCallback(() => {\n    if (openScript === null) return;\n"
+    ],
+    [
+      "problem jump lands at start",
+      "src/features/pine-editor/PineCodeEditor.tsx",
+      "            selection: { anchor: offset, head: offset },",
+      "            selection: { anchor: 0, head: 0 },"
+    ],
+    [
+      "run leaks its instance",
+      "src/features/pine-editor/strategyRunner.ts",
+      "      await input.engine.dropInstance(instanceId).catch(() => {});\n",
+      ""
+    ],
+    [
+      "no candles not refused",
+      "src/features/pine-editor/strategyRunner.ts",
+      "  if (candles.length === 0) {",
+      "  if (false) {"
+    ],
+    [
+      "run failure hidden",
+      "src/features/pine-editor/strategyRunner.ts",
+      "    if (result.kind === 'failed') {\n      return { kind: 'error', error: classifyRunFailure(result.failure.code) };\n    }\n",
+      ""
+    ]
+  ]
+}

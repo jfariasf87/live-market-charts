@@ -1,0 +1,651 @@
+{
+  "cwd": "packages/pine-bridge",
+  "test": "pnpm exec vitest run src/pinets/alerts.test.ts src/pinets/strategy.test.ts src/pinets/style.test.ts",
+  "mutations": [
+    [
+      "alerts: no cursor",
+      "src/pinets/alerts.ts",
+      "input.alerts.slice(state.cursor)",
+      "input.alerts.slice(0)"
+    ],
+    ["alerts: cursor kept", "src/pinets/alerts.ts", "  state.cursor = input.alerts.length;\n", ""],
+    ["alerts: startOver keeps cursor", "src/pinets/alerts.ts", "  state.cursor = 0;\n", ""],
+    [
+      "alerts: rebuild keeps ledger",
+      "src/pinets/alerts.ts",
+      "if (rebuild) state.ledger.clear();",
+      ""
+    ],
+    [
+      "alerts: every start clears ledger",
+      "src/pinets/alerts.ts",
+      "if (rebuild) state.ledger.clear();",
+      "state.ledger.clear();"
+    ],
+    [
+      "alerts: no emit filter",
+      "src/pinets/alerts.ts",
+      "if (!input.emit.has(alert.bar_index)) continue;",
+      ""
+    ],
+    [
+      "alerts: unknown site kept",
+      "src/pinets/alerts.ts",
+      "if (site === undefined) continue;",
+      "if (site === undefined) {}"
+    ],
+    [
+      "alerts: site off by one",
+      "src/pinets/alerts.ts",
+      "[site.pinetsId, index]",
+      "[site.pinetsId, index + 1]"
+    ],
+    [
+      "alerts: condition frequency from freq",
+      "src/pinets/alerts.ts",
+      "isCondition ? 'all' : alertFrequency(alert.freq)",
+      "alertFrequency(alert.freq)"
+    ],
+    [
+      "alerts: default frequency all",
+      "src/pinets/alerts.ts",
+      "(freq as AlertFrequency) : 'once_per_bar'",
+      "(freq as AlertFrequency) : 'all'"
+    ],
+    [
+      "alerts: unknown freq passed through",
+      "src/pinets/alerts.ts",
+      "freq !== undefined && FREQUENCIES.has(freq)",
+      "freq !== undefined"
+    ],
+    ["alerts: ledger dedupes all", "src/pinets/alerts.ts", "if (frequency !== 'all') {", "{"],
+    [
+      "alerts: ledger key without bar",
+      "src/pinets/alerts.ts",
+      "`${site}|${bar.openTime}|${frequency}`",
+      "`${site}|${frequency}`"
+    ],
+    [
+      "alerts: ledger key without frequency",
+      "src/pinets/alerts.ts",
+      "`${site}|${bar.openTime}|${frequency}`",
+      "`${site}|${bar.openTime}`"
+    ],
+    [
+      "alerts: ledger key without site",
+      "src/pinets/alerts.ts",
+      "`${site}|${bar.openTime}|${frequency}`",
+      "`${bar.openTime}|${frequency}`"
+    ],
+    ["alerts: ledger never written", "src/pinets/alerts.ts", "      state.ledger.add(key);\n", ""],
+    [
+      "alerts: condition not rendered",
+      "src/pinets/alerts.ts",
+      "renderAlertMessage(conditionTemplate(alert), messageContext(input, bar))",
+      "conditionTemplate(alert)"
+    ],
+    [
+      "alerts: alert message rendered",
+      "src/pinets/alerts.ts",
+      ": (alert.message ?? '');",
+      ": renderAlertMessage(alert.message ?? '', messageContext(input, bar));"
+    ],
+    [
+      "alerts: empty message kept",
+      "src/pinets/alerts.ts",
+      "alert.message !== undefined && alert.message !== ''",
+      "alert.message !== undefined"
+    ],
+    ["alerts: no title fallback", "src/pinets/alerts.ts", ": (alert.title ?? '');\n}", ": '';\n}"],
+    ["alerts: time from event", "src/pinets/alerts.ts", "time: bar.openTime,", "time: alert.time,"],
+    [
+      "alerts: confirmed strictly before",
+      "src/pinets/alerts.ts",
+      "bar.closeTime <= input.nowMs",
+      "bar.closeTime < input.nowMs"
+    ],
+    ["alerts: counter not advanced", "src/pinets/alerts.ts", "    state.nextId += 1;\n", ""],
+    [
+      "alerts: counter reset on start",
+      "src/pinets/alerts.ts",
+      "  if (rebuild) state.ledger.clear();\n",
+      "  if (rebuild) state.ledger.clear();\n  state.nextId = 0;\n"
+    ],
+    [
+      "alerts: exchange as written",
+      "src/pinets/alerts.ts",
+      "exchangePrefixOf(input.symbol.tickerId).toUpperCase()",
+      "exchangePrefixOf(input.symbol.tickerId)"
+    ],
+    [
+      "alerts: now is bar time",
+      "src/pinets/alerts.ts",
+      "    nowMs: input.nowMs,\n  };",
+      "    nowMs: bar.openTime,\n  };"
+    ],
+    ["alerts: close is open", "src/pinets/alerts.ts", "close: bar.close,", "close: bar.open,"],
+    [
+      "interval: minute edge",
+      "src/pinets/alerts.ts",
+      "if (barSeconds < 60) return null;",
+      "if (barSeconds <= 60) return null;"
+    ],
+    [
+      "interval: minutes rounded",
+      "src/pinets/alerts.ts",
+      "String(Math.trunc(barSeconds / 60))",
+      "String(Math.round(barSeconds / 60))"
+    ],
+    [
+      "interval: days truncated",
+      "src/pinets/alerts.ts",
+      "Math.round(barSeconds / DAY_SECONDS)",
+      "Math.trunc(barSeconds / DAY_SECONDS)"
+    ],
+    [
+      "interval: month from 29",
+      "src/pinets/alerts.ts",
+      "days >= 28 && days <= 31",
+      "days >= 29 && days <= 31"
+    ],
+    [
+      "interval: month to 30",
+      "src/pinets/alerts.ts",
+      "days >= 28 && days <= 31",
+      "days >= 28 && days <= 30"
+    ],
+    [
+      "interval: quarter from 89",
+      "src/pinets/alerts.ts",
+      "days >= 88 && days <= 93",
+      "days >= 89 && days <= 93"
+    ],
+    [
+      "interval: quarter to 92",
+      "src/pinets/alerts.ts",
+      "days >= 88 && days <= 93",
+      "days >= 88 && days <= 92"
+    ],
+    [
+      "interval: year from 361",
+      "src/pinets/alerts.ts",
+      "days >= 360 && days <= 370",
+      "days >= 361 && days <= 370"
+    ],
+    [
+      "interval: year to 369",
+      "src/pinets/alerts.ts",
+      "days >= 360 && days <= 370",
+      "days >= 360 && days <= 369"
+    ],
+    [
+      "interval: null bar length labelled",
+      "src/pinets/alerts.ts",
+      "input.barSeconds === null ? null : intervalLabel(input.barSeconds)",
+      "intervalLabel(input.barSeconds ?? 0) ?? 'na'"
+    ],
+
+    [
+      "strategy: indicator reported",
+      "src/pinets/strategy.ts",
+      "if (settings === null || s === null || s === undefined) return null;",
+      "if (s === null || s === undefined) return null;"
+    ],
+    [
+      "strategy: gross open profit",
+      "src/pinets/strategy.ts",
+      "openProfit: s.openprofit - openCommission,",
+      "openProfit: s.openprofit,"
+    ],
+    [
+      "strategy: first open commission only",
+      "src/pinets/strategy.ts",
+      "s.opentrades.reduce((sum, trade) => sum + trade.commission, 0)",
+      "(s.opentrades[0]?.commission ?? 0)"
+    ],
+    ["strategy: ids from 0", "src/pinets/strategy.ts", "id: index + 1,", "id: index,"],
+    [
+      "strategy: long when not negative",
+      "src/pinets/strategy.ts",
+      "isLong: t.size > 0,",
+      "isLong: t.size !== 0,"
+    ],
+    [
+      "strategy: signed quantity",
+      "src/pinets/strategy.ts",
+      "quantity: Math.abs(t.size),",
+      "quantity: t.size,"
+    ],
+    [
+      "strategy: signed run-up",
+      "src/pinets/strategy.ts",
+      "maxRunup: Math.abs(t.max_runup),",
+      "maxRunup: t.max_runup,"
+    ],
+    [
+      "strategy: signed drawdown",
+      "src/pinets/strategy.ts",
+      "maxDrawdown: Math.abs(t.max_drawdown),",
+      "maxDrawdown: t.max_drawdown,"
+    ],
+    [
+      "strategy: exit id undefined",
+      "src/pinets/strategy.ts",
+      "exitId: t.exit_id ?? '',",
+      "exitId: t.exit_id ?? 'exit',"
+    ],
+    [
+      "strategy: entry comment undefined",
+      "src/pinets/strategy.ts",
+      "entryComment: t.entry_comment ?? '',",
+      "entryComment: t.entry_comment ?? '-',"
+    ],
+    [
+      "strategy: highs from bar 0",
+      "src/pinets/strategy.ts",
+      "bars.slice(t.entry_bar_index)",
+      "bars"
+    ],
+    [
+      "strategy: highs from the next bar",
+      "src/pinets/strategy.ts",
+      "bars.slice(t.entry_bar_index)",
+      "bars.slice(t.entry_bar_index + 1)"
+    ],
+    [
+      "strategy: high seeded with -inf",
+      "src/pinets/strategy.ts",
+      "let highestPrice = t.entry_price;",
+      "let highestPrice = -Infinity;"
+    ],
+    [
+      "strategy: low seeded with +inf",
+      "src/pinets/strategy.ts",
+      "let lowestPrice = t.entry_price;",
+      "let lowestPrice = Infinity;"
+    ],
+    [
+      "strategy: highest from closes",
+      "src/pinets/strategy.ts",
+      "Math.max(highestPrice, bar.high)",
+      "Math.max(highestPrice, bar.close)"
+    ],
+    [
+      "strategy: lowest from opens",
+      "src/pinets/strategy.ts",
+      "Math.min(lowestPrice, bar.low)",
+      "Math.min(lowestPrice, bar.open)"
+    ],
+    [
+      "strategy: equity filled",
+      "src/pinets/strategy.ts",
+      "equity: [],",
+      "equity: input.bars.map(() => null),"
+    ],
+    [
+      "strategy: chart fixed",
+      "src/pinets/strategy.ts",
+      "chart: input.symbol.chart,",
+      "chart: 'standard',"
+    ],
+
+    [
+      "style: empty copies",
+      "src/pinets/style.ts",
+      "if (Object.keys(overrides).length === 0) return snapshot;",
+      "if (Object.keys(overrides).length === 0) return structuredClone(snapshot);"
+    ],
+    [
+      "style: visible any value",
+      "src/pinets/style.ts",
+      "overrides[styleKey(kind, id, 'visible')] === 'false'",
+      "overrides[styleKey(kind, id, 'visible')] !== undefined"
+    ],
+    [
+      "style: colour without plus",
+      "src/pinets/style.ts",
+      "/^\\+?[0-9a-fA-F]+$/",
+      "/^[0-9a-fA-F]+$/"
+    ],
+    [
+      "style: colour any length",
+      "src/pinets/style.ts",
+      "return color <= 0xffff_ffff ? color : null;",
+      "return color;"
+    ],
+    [
+      "style: colour upper only",
+      "src/pinets/style.ts",
+      "/^\\+?[0-9a-fA-F]+$/",
+      "/^\\+?[0-9A-F]+$/"
+    ],
+    [
+      "style: colour unanchored",
+      "src/pinets/style.ts",
+      "/^\\+?[0-9a-fA-F]+$/",
+      "/\\+?[0-9a-fA-F]+/"
+    ],
+    [
+      "style: width no floor",
+      "src/pinets/style.ts",
+      "Math.min(Math.max(Number(value), 1), 20)",
+      "Math.min(Number(value), 20)"
+    ],
+    [
+      "style: width no ceiling",
+      "src/pinets/style.ts",
+      "Math.min(Math.max(Number(value), 1), 20)",
+      "Math.max(Number(value), 1)"
+    ],
+    ["style: width decimals", "src/pinets/style.ts", "/^\\+?\\d+$/", "/^\\+?[\\d.]+$/"],
+    [
+      "style: setting null keeps",
+      "src/pinets/style.ts",
+      "return value === null ? rest : { ...rest, [key]: value };",
+      "return value === null ? overrides : { ...rest, [key]: value };"
+    ],
+    [
+      "style: row prefix without dot",
+      "src/pinets/style.ts",
+      "  const prefix = `${styleRowId(row)}.`;\n  return Object.keys",
+      "  const prefix = styleRowId(row);\n  return Object.keys"
+    ],
+    [
+      "style: clear keeps the row",
+      "src/pinets/style.ts",
+      "filter(([key]) => !key.startsWith(prefix))",
+      "filter(([key]) => key.startsWith(prefix))"
+    ],
+    [
+      "style: prune keeps all",
+      "src/pinets/style.ts",
+      "filter(([key]) => prefixes.some((prefix) => key.startsWith(prefix)))",
+      "filter(() => true)"
+    ],
+    [
+      "style: hex lower case",
+      "src/pinets/style.ts",
+      "rgba.toString(16).toUpperCase().padStart(8, '0')",
+      "rgba.toString(16).padStart(8, '0')"
+    ],
+    [
+      "style: hex unpadded",
+      "src/pinets/style.ts",
+      "rgba.toString(16).toUpperCase().padStart(8, '0')",
+      "rgba.toString(16).toUpperCase()"
+    ],
+    [
+      "style: plot pane kept",
+      "src/pinets/style.ts",
+      "display: isHidden(overrides, 'plot', plot.id) ? withoutPane(plot.display) : plot.display,",
+      "display: plot.display,"
+    ],
+    [
+      "style: pane signed",
+      "src/pinets/style.ts",
+      "return (display & ~DISPLAY.pane) >>> 0;",
+      "return display & ~DISPLAY.pane;"
+    ],
+    [
+      "style: hidden plot display zero",
+      "src/pinets/style.ts",
+      "return (display & ~DISPLAY.pane) >>> 0;",
+      "return display & 0;"
+    ],
+    [
+      "style: plot colour unconditional",
+      "src/pinets/style.ts",
+      "color: color === null ? plot.color : recolored(plot.color, color),",
+      "color: color === null ? plot.color : color,"
+    ],
+    [
+      "style: plot colours kept",
+      "src/pinets/style.ts",
+      "colors: color === null ? plot.colors : recoloredAll(plot.colors, color),",
+      "colors: plot.colors,"
+    ],
+    [
+      "style: plot width kept",
+      "src/pinets/style.ts",
+      "lineWidth: width ?? plot.lineWidth,",
+      "lineWidth: plot.lineWidth,"
+    ],
+    [
+      "style: hidden levels kept",
+      "src/pinets/style.ts",
+      ".filter((line) => !isHidden(overrides, 'hline', line.id))",
+      ".filter(() => true)"
+    ],
+    [
+      "style: level colour kept",
+      "src/pinets/style.ts",
+      "color: overrideColor(overrides, 'hline', line.id) ?? line.color",
+      "color: line.color"
+    ],
+    [
+      "style: level colour as plot's",
+      "src/pinets/style.ts",
+      "color: overrideColor(overrides, 'hline', line.id) ?? line.color",
+      "color: overrideColor(overrides, 'plot', line.id) ?? line.color"
+    ],
+    [
+      "style: hidden fills kept",
+      "src/pinets/style.ts",
+      ".filter((fill) => !isHidden(overrides, 'fill', fill.id))",
+      ".filter(() => true)"
+    ],
+    [
+      "style: fill colours kept",
+      "src/pinets/style.ts",
+      "color === null ? fill : { ...fill, colors: recoloredAll(fill.colors, color) }",
+      "fill"
+    ],
+    [
+      "style: marker pane kept",
+      "src/pinets/style.ts",
+      "display: isHidden(overrides, 'marker', marker.id)",
+      "display: isHidden(overrides, 'plot', marker.id)"
+    ],
+    [
+      "style: marker colour unconditional",
+      "src/pinets/style.ts",
+      "color: color === null ? marker.color : recolored(marker.color, color),",
+      "color: color ?? marker.color,"
+    ],
+    [
+      "style: marker colours kept",
+      "src/pinets/style.ts",
+      "colors: color === null ? marker.colors : recoloredAll(marker.colors, color),",
+      "colors: marker.colors,"
+    ],
+    [
+      "style: na recoloured",
+      "src/pinets/style.ts",
+      "return color !== null && (color & 0xff) !== 0 ? to : color;",
+      "return color !== null ? to : color;"
+    ],
+    [
+      "style: transparent recoloured",
+      "src/pinets/style.ts",
+      "return (color & 0xff) !== 0 ? to : color;",
+      "return to;"
+    ],
+    [
+      "style: candle pane kept",
+      "src/pinets/style.ts",
+      "display: isHidden(overrides, 'candle', candle.id)",
+      "display: isHidden(overrides, 'candlewick', candle.id)"
+    ],
+    [
+      "style: bar wick own colour",
+      "src/pinets/style.ts",
+      "const wick = candle.barStyle ? body : overrideColor(overrides, 'candlewick', candle.id);",
+      "const wick = overrideColor(overrides, 'candlewick', candle.id);"
+    ],
+    [
+      "style: bar border own colour",
+      "src/pinets/style.ts",
+      "const border = candle.barStyle ? body : overrideColor(overrides, 'candleborder', candle.id);",
+      "const border = overrideColor(overrides, 'candleborder', candle.id);"
+    ],
+    [
+      "style: bar wick hidden",
+      "src/pinets/style.ts",
+      "const hideWick = !candle.barStyle && isHidden(overrides, 'candlewick', candle.id);",
+      "const hideWick = isHidden(overrides, 'candlewick', candle.id);"
+    ],
+    [
+      "style: bar border hidden",
+      "src/pinets/style.ts",
+      "const hideBorder = !candle.barStyle && isHidden(overrides, 'candleborder', candle.id);",
+      "const hideBorder = isHidden(overrides, 'candleborder', candle.id);"
+    ],
+    [
+      "style: candle body kept",
+      "src/pinets/style.ts",
+      "colors: body === null ? candle.colors : recoloredAll(candle.colors, body),",
+      "colors: candle.colors,"
+    ],
+    [
+      "style: wick border swapped",
+      "src/pinets/style.ts",
+      "const border = candle.barStyle ? body : overrideColor(overrides, 'candleborder', candle.id);",
+      "const border = candle.barStyle ? body : overrideColor(overrides, 'candlewick', candle.id);"
+    ],
+    [
+      "style: hidden backgrounds kept",
+      "src/pinets/style.ts",
+      ".filter((output) => !isHidden(overrides, kind, output.id))",
+      ".filter(() => true)"
+    ],
+    [
+      "style: background colours kept",
+      "src/pinets/style.ts",
+      "color === null ? output : { ...output, colors: recoloredAll(output.colors, color) }",
+      "output"
+    ],
+    [
+      "style: bar colours as backgrounds",
+      "src/pinets/style.ts",
+      "barColors: styled(snapshot.barColors, 'barcolor', overrides),",
+      "barColors: styled(snapshot.barColors, 'bgcolor', overrides),"
+    ],
+
+    [
+      "rows: hidden plots listed",
+      "src/pinets/style.ts",
+      "if ((plot.display & DISPLAY.pane) !== 0) {",
+      "{"
+    ],
+    [
+      "rows: hidden markers listed",
+      "src/pinets/style.ts",
+      "if ((marker.display & DISPLAY.pane) !== 0) {",
+      "{"
+    ],
+    [
+      "rows: candles not editable listed",
+      "src/pinets/style.ts",
+      "if ((candle.display & DISPLAY.pane) !== 0 && candle.editable) {",
+      "if ((candle.display & DISPLAY.pane) !== 0) {"
+    ],
+    [
+      "rows: hidden candles listed",
+      "src/pinets/style.ts",
+      "if ((candle.display & DISPLAY.pane) !== 0 && candle.editable) {",
+      "if (candle.editable) {"
+    ],
+    ["rows: bars get parts", "src/pinets/style.ts", "if (!candle.barStyle) {", "{"],
+    [
+      "rows: width for every style",
+      "src/pinets/style.ts",
+      "WIDTH_STYLES.has(plot.style) ? plot.lineWidth : null",
+      "plot.lineWidth"
+    ],
+    ["rows: no width for circles", "src/pinets/style.ts", "  'circles',\n", ""],
+    [
+      "rows: count from 0",
+      "src/pinets/style.ts",
+      "const count = (counts.get(kind) ?? 0) + 1;",
+      "const count = counts.get(kind) ?? 0;"
+    ],
+    [
+      "rows: one count for all kinds",
+      "src/pinets/style.ts",
+      "counts.set(kind, count);",
+      "counts.set('plot', count);"
+    ],
+    [
+      "rows: empty title kept",
+      "src/pinets/style.ts",
+      "title: title !== null && title !== '' ? title : `${fallback} ${count}`,",
+      "title: title !== null ? title : `${fallback} ${count}`,"
+    ],
+    [
+      "rows: shape fallback swapped",
+      "src/pinets/style.ts",
+      "marker.markerKind === 'shape' ? 'Shape' : 'Character'",
+      "marker.markerKind === 'shape' ? 'Character' : 'Shape'"
+    ],
+    [
+      "rows: bars named candles",
+      "src/pinets/style.ts",
+      "candle.barStyle ? 'Bars' : 'Candles'",
+      "'Candles'"
+    ],
+    [
+      "rows: part title from empty",
+      "src/pinets/style.ts",
+      "candle.title !== null && candle.title !== '' ? `${candle.title} ${suffix}` : null",
+      "candle.title !== null ? `${candle.title} ${suffix}` : null"
+    ],
+    [
+      "rows: gradient fill fixed",
+      "src/pinets/style.ts",
+      "gradient ? null : fixedColor(fill.colors)",
+      "fixedColor(fill.colors)"
+    ],
+    [
+      "rows: level colour none",
+      "src/pinets/style.ts",
+      "push('hline', line.id, line.title, 'Level', line.color, null);",
+      "push('hline', line.id, line.title, 'Level', null, null);"
+    ],
+    [
+      "rows: unsorted",
+      "src/pinets/style.ts",
+      "(a, b) => a.outputId - b.outputId || (a.kind < b.kind ? -1 : a.kind > b.kind ? 1 : 0)",
+      "() => 0"
+    ],
+    [
+      "rows: kinds reversed",
+      "src/pinets/style.ts",
+      "(a.kind < b.kind ? -1 : a.kind > b.kind ? 1 : 0)",
+      "(a.kind < b.kind ? 1 : a.kind > b.kind ? -1 : 0)"
+    ],
+    [
+      "rows: kinds unsorted",
+      "src/pinets/style.ts",
+      "a.outputId - b.outputId || (a.kind < b.kind ? -1 : a.kind > b.kind ? 1 : 0)",
+      "a.outputId - b.outputId"
+    ],
+    [
+      "rows: fixed colour counts transparent",
+      "src/pinets/style.ts",
+      "if (color !== null && (color & 0xff) !== 0) visible.add(color);",
+      "if (color !== null) visible.add(color);"
+    ],
+    [
+      "rows: fixed colour any of many",
+      "src/pinets/style.ts",
+      "return visible.size === 1 && only !== undefined ? only : null;",
+      "return only ?? null;"
+    ],
+    [
+      "rows: wick colours from borders",
+      "src/pinets/style.ts",
+      "fixedColor(candle.wickColors),",
+      "fixedColor(candle.borderColors),"
+    ]
+  ]
+}

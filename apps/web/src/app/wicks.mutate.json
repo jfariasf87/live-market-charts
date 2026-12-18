@@ -1,0 +1,206 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/app/shell.test.ts src/features/chart/wicks.test.tsx",
+  "mutations": [
+    [
+      "control: comment reworded in darker",
+      "src/app/theme.ts",
+      "/** `color` (`0xRRGGBBAA`) with red, green and blue `percent` closer to black; its alpha kept. */",
+      "/** `color` (`0xRRGGBBAA`) with RGB `percent` closer to black; alpha kept. */"
+    ],
+    [
+      "darker-drops-clamp-lower",
+      "src/app/theme.ts",
+      "const clamped = Math.min(Math.max(percent, 0), 100);",
+      "const clamped = Math.min(percent, 100);"
+    ],
+    [
+      "darker-drops-clamp-upper",
+      "src/app/theme.ts",
+      "const clamped = Math.min(Math.max(percent, 0), 100);",
+      "const clamped = Math.max(percent, 0);"
+    ],
+    ["darker-drops-alpha", "src/app/theme.ts", "const a = color & 0xff;", "const a = 0xff;"],
+    [
+      "darker-signed-return",
+      "src/app/theme.ts",
+      "return ((r << 24) | (g << 16) | (b << 8) | a) >>> 0;",
+      "return (r << 24) | (g << 16) | (b << 8) | a;"
+    ],
+    [
+      "darker-floors-red-channel",
+      "src/app/theme.ts",
+      "const r = Math.round((((color >>> 24) & 0xff) * keep) / 100);",
+      "const r = Math.floor((((color >>> 24) & 0xff) * keep) / 100);"
+    ],
+    [
+      "default-wicks-ignores-candle-up-body",
+      "src/app/theme.ts",
+      "up: candle?.upBody ?? style.bullish ?? series.up,",
+      "up: style.bullish ?? series.up,"
+    ],
+    [
+      "default-wicks-ignores-style-bullish",
+      "src/app/theme.ts",
+      "up: candle?.upBody ?? style.bullish ?? series.up,",
+      "up: candle?.upBody ?? series.up,"
+    ],
+    [
+      "default-wicks-ignores-style-bearish",
+      "src/app/theme.ts",
+      "down: candle?.downBody ?? style.bearish ?? series.down,",
+      "down: candle?.downBody ?? series.down,"
+    ],
+    [
+      "default-wicks-uses-dark-shade-for-light",
+      "src/app/theme.ts",
+      "export const WICK_SHADE: Readonly<Record<ResolvedTheme, number>> = { dark: 20, light: 30, vhs: 20 };",
+      "export const WICK_SHADE: Readonly<Record<ResolvedTheme, number>> = { dark: 20, light: 20, vhs: 20 };"
+    ],
+    [
+      "themed-style-overwrites-chosen-up-wick",
+      "src/app/theme.ts",
+      "upWick: candle?.upWick ?? defaults.up,",
+      "upWick: defaults.up,"
+    ],
+    [
+      "themed-style-skips-dark-and-light",
+      "src/app/theme.ts",
+      "if (theme !== 'vhs') return { ...style, ...wicks };",
+      "if (theme !== 'vhs') return style;"
+    ],
+    [
+      "themed-style-drops-renko-wicks",
+      "src/app/theme.ts",
+      "renko: { ...style.renko, candle: withDefaultWicks(style, style.renko?.candle, theme) },",
+      "renko: style.renko,"
+    ],
+    [
+      "themed-style-drops-range-fields",
+      "src/app/theme.ts",
+      "range: { ...style.range, candle: withDefaultWicks(style, style.range?.candle, theme) },",
+      "range: { candle: withDefaultWicks(style, style.range?.candle, theme) },"
+    ],
+    [
+      "settings-shows-wick-rows-when-wick-off",
+      "src/features/chart/ChartSettings.tsx",
+      "{wickOn ? (",
+      "{true ? ("
+    ],
+    [
+      "settings-up-wick-uses-down-fallback",
+      "src/features/chart/ChartSettings.tsx",
+      "fallback={wicks.up}",
+      "fallback={wicks.down}"
+    ],
+    [
+      "settings-down-wick-writes-up-wick",
+      "src/features/chart/ChartSettings.tsx",
+      "onChange={(downWick) => onChange(patched(settings, { downWick }))}",
+      "onChange={(downWick) => onChange(patched(settings, { upWick: downWick }))}"
+    ],
+    [
+      "settings-wick-fallback-ignores-style",
+      "src/features/chart/ChartSettings.tsx",
+      "const wicks = defaultWicks(style, settings, theme);",
+      "const wicks = defaultWicks({}, settings, theme);"
+    ],
+    [
+      "themed-style-overwrites-chosen-down-wick",
+      "src/app/theme.ts",
+      "downWick: candle?.downWick ?? defaults.down,",
+      "downWick: defaults.down,"
+    ],
+    [
+      "default-wicks-ignores-candle-down-body",
+      "src/app/theme.ts",
+      "down: candle?.downBody ?? style.bearish ?? series.down,",
+      "down: style.bearish ?? series.down,"
+    ],
+    [
+      "default-wicks-reads-dark-series-in-every-theme",
+      "src/app/theme.ts",
+      "const series = seriesColors(theme);\n  return {",
+      "const series = seriesColors('dark');\n  return {"
+    ],
+    [
+      "default-wicks-vhs-shade",
+      "src/app/theme.ts",
+      "{ dark: 20, light: 30, vhs: 20 };",
+      "{ dark: 20, light: 30, vhs: 25 };"
+    ],
+    [
+      "default-wicks-dark-shade",
+      "src/app/theme.ts",
+      "{ dark: 20, light: 30, vhs: 20 };",
+      "{ dark: 25, light: 30, vhs: 20 };"
+    ],
+    [
+      "darker-blue-from-green",
+      "src/app/theme.ts",
+      "const b = Math.round((((color >>> 8) & 0xff) * keep) / 100);",
+      "const b = Math.round((((color >>> 16) & 0xff) * keep) / 100);"
+    ],
+    [
+      "themed-style-drops-candles-wicks",
+      "src/app/theme.ts",
+      "candles: withDefaultWicks(style, style.candles, theme),",
+      "candles: style.candles,"
+    ],
+    [
+      "themed-style-drops-hollow-wicks",
+      "src/app/theme.ts",
+      "hollow: withDefaultWicks(style, style.hollow, theme),",
+      "hollow: style.hollow,"
+    ],
+    [
+      "themed-style-drops-volume-candles-wicks",
+      "src/app/theme.ts",
+      "volumeCandles: withDefaultWicks(style, style.volumeCandles, theme),",
+      "volumeCandles: style.volumeCandles,"
+    ],
+    [
+      "themed-style-drops-heikin-ashi-wicks",
+      "src/app/theme.ts",
+      "heikinAshi: withDefaultWicks(style, style.heikinAshi, theme),",
+      "heikinAshi: style.heikinAshi,"
+    ],
+    ["themed-style-drops-line-break-fields", "src/app/theme.ts", "      ...style.lineBreak,\n", ""],
+    [
+      "themed-style-vhs-drops-wicks",
+      "src/app/theme.ts",
+      "    ...style,\n    ...wicks,\n    bullish:",
+      "    ...style,\n    bullish:"
+    ],
+    [
+      "settings-up-wick-writes-down-wick",
+      "src/features/chart/ChartSettings.tsx",
+      "onChange={(upWick) => onChange(patched(settings, { upWick }))}",
+      "onChange={(upWick) => onChange(patched(settings, { downWick: upWick }))}"
+    ],
+    [
+      "settings-down-wick-uses-up-fallback",
+      "src/features/chart/ChartSettings.tsx",
+      "fallback={wicks.down}",
+      "fallback={wicks.up}"
+    ],
+    [
+      "settings-up-wick-ignores-own-colour",
+      "src/features/chart/ChartSettings.tsx",
+      "color={settings?.upWick}",
+      "color={undefined}"
+    ],
+    [
+      "settings-wick-fallback-ignores-theme",
+      "src/features/chart/ChartSettings.tsx",
+      "const wicks = defaultWicks(style, settings, theme);",
+      "const wicks = defaultWicks(style, settings, 'dark');"
+    ],
+    [
+      "settings-wick-fallback-ignores-group",
+      "src/features/chart/ChartSettings.tsx",
+      "const wicks = defaultWicks(style, settings, theme);",
+      "const wicks = defaultWicks(style, undefined, theme);"
+    ]
+  ]
+}

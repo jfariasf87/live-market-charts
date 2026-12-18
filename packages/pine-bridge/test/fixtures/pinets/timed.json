@@ -1,0 +1,152 @@
+{
+  "script": "timed",
+  "pinets": "0.13.1",
+  "bars": { "count": 152, "spacingMs": 3600000, "walk": "syntheticBars" },
+  "declarationType": "indicator",
+  "inputsMeta": [],
+  "steps": [
+    { "label": "history", "bars": 150, "nowMs": 1700540000000, "error": null, "alerts": [] },
+    { "label": "tick 1", "bars": 151, "nowMs": 1700540060000, "error": null, "alerts": [] },
+    { "label": "tick 2", "bars": 151, "nowMs": 1700540120000, "error": null, "alerts": [] },
+    { "label": "tick 2 again", "bars": 151, "nowMs": 1700540120001, "error": null, "alerts": [] },
+    { "label": "tick 3", "bars": 151, "nowMs": 1700540180000, "error": null, "alerts": [] },
+    { "label": "close", "bars": 151, "nowMs": 1700543600000, "error": null, "alerts": [] },
+    { "label": "next bar", "bars": 152, "nowMs": 1700547200000, "error": null, "alerts": [] }
+  ],
+  "final": {
+    "pineVersion": 6,
+    "length": 152,
+    "indicator": {
+      "title": "Time anchored",
+      "shorttitle": "",
+      "overlay": true,
+      "format": "inherit",
+      "precision": 10,
+      "scale": "points",
+      "max_bars_back": 0,
+      "timeframe": "",
+      "timeframe_gaps": true,
+      "explicit_plot_zorder": false,
+      "max_lines_count": 50,
+      "max_labels_count": 50,
+      "max_boxes_count": 50,
+      "calc_bars_count": 0,
+      "max_polylines_count": 50,
+      "dynamic_requests": false,
+      "behind_chart": true
+    },
+    "plots": {
+      "__labels__": {
+        "title": "__labels__",
+        "data": [
+          {
+            "time": 1700000000000,
+            "value": [
+              {
+                "id": 7069,
+                "x": 1700518400000,
+                "y": 105.35043856778053,
+                "text": "Volume 930",
+                "xloc": "bt",
+                "yloc": "pr",
+                "color": "#2962FF99",
+                "style": "style_circle",
+                "textcolor": "",
+                "size": "tiny",
+                "textalign": "center",
+                "tooltip": "Largest volume of the stretch",
+                "text_font_family": "default",
+                "force_overlay": false,
+                "text_formatting": "none",
+                "_deleted": false
+              }
+            ],
+            "options": { "style": "label" }
+          }
+        ],
+        "options": { "style": "label", "overlay": true }
+      },
+      "__lines__": {
+        "title": "__lines__",
+        "data": [
+          {
+            "time": 1700000000000,
+            "value": [
+              {
+                "id": 6747,
+                "x1": 1700518400000,
+                "y1": 105.35043856778053,
+                "x2": 1700543600000,
+                "y2": 107.0321762460204,
+                "xloc": "bt",
+                "extend": "none",
+                "color": "#2962FF",
+                "style": "style_arrow_both",
+                "width": 1,
+                "force_overlay": false,
+                "_deleted": false
+              }
+            ],
+            "options": { "style": "drawing_line" }
+          }
+        ],
+        "options": { "style": "drawing_line", "overlay": true }
+      },
+      "__boxes__": {
+        "title": "__boxes__",
+        "data": [
+          {
+            "time": 1700000000000,
+            "value": [
+              {
+                "id": 104,
+                "left": 1700500400000,
+                "top": 110.271753908,
+                "right": 1700543600000,
+                "bottom": 101.2634507391,
+                "xloc": "bt",
+                "extend": "none",
+                "border_color": "#9C27B0",
+                "border_style": "style_solid",
+                "border_width": 2,
+                "bgcolor": null,
+                "text": "",
+                "text_color": "#000000",
+                "text_size": "auto",
+                "text_halign": "center",
+                "text_valign": "center",
+                "text_wrap": "wrap_none",
+                "text_font_family": "default",
+                "text_formatting": "format_none",
+                "force_overlay": false,
+                "_deleted": false
+              }
+            ],
+            "options": { "style": "drawing_box" }
+          }
+        ],
+        "options": { "style": "drawing_box", "overlay": true }
+      },
+      "__linefills__": {
+        "title": "__linefills__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "linefill" } }],
+        "options": { "style": "linefill", "overlay": true }
+      },
+      "__polylines__": {
+        "title": "__polylines__",
+        "data": [
+          { "time": 1700000000000, "value": [], "options": { "style": "drawing_polyline" } }
+        ],
+        "options": { "style": "drawing_polyline", "overlay": true }
+      },
+      "__tables__": {
+        "title": "__tables__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "table" } }],
+        "options": { "style": "table", "overlay": true }
+      }
+    },
+    "strategy": null,
+    "alerts": [],
+    "warnings": []
+  }
+}

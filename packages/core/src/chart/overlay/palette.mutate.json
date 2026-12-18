@@ -1,0 +1,36 @@
+{
+  "cwd": "packages/core",
+  "filters": ["src/chart/overlay/model.test.ts"],
+  "mutations": [
+    [
+      "control: a comment reworded changes nothing",
+      "src/chart/overlay/model.ts",
+      "   * app's theme may have its own. Not in DegenView.",
+      "   * app's theme may have its own colours. Not in DegenView."
+    ],
+    [
+      "the palette given is not passed on",
+      "src/chart/overlay/model.ts",
+      "const color = nextOverlayColor(overlays, options?.palette);",
+      "const color = nextOverlayColor(overlays);"
+    ],
+    [
+      "an empty palette is taken as it is",
+      "src/chart/overlay/model.ts",
+      "const colours = palette.length > 0 ? palette : OVERLAY_PALETTE;",
+      "const colours = palette;"
+    ],
+    [
+      "the palette given is not searched",
+      "src/chart/overlay/model.ts",
+      "const unused = colours.find((color) => !overlays.some((overlay) => overlay.color === color));",
+      "const unused = OVERLAY_PALETTE.find((color) => !overlays.some((overlay) => overlay.color === color));"
+    ],
+    [
+      "a used-up palette cycles through DegenView's",
+      "src/chart/overlay/model.ts",
+      "const fallback = colours[overlays.length % colours.length];",
+      "const fallback = OVERLAY_PALETTE[overlays.length % OVERLAY_PALETTE.length];"
+    ]
+  ]
+}

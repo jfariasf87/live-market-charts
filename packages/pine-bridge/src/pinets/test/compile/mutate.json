@@ -1,0 +1,318 @@
+{
+  "cwd": "packages/pine-bridge",
+  "test": "pnpm exec vitest run src/pinets/compile.test.ts src/pinets/diagnostics.test.ts src/pinets/activity.test.ts src/pinets/catalog.test.ts",
+  "mutations": [
+    [
+      "version-upper-bound",
+      "src/pinets/diagnostics.ts",
+      "if (version < 5 || version > 6) {",
+      "if (version < 5 || version > 7) {"
+    ],
+    [
+      "size-at-limit",
+      "src/pinets/diagnostics.ts",
+      "if (source.length <= MAX_SOURCE_LENGTH) return null;",
+      "if (source.length < MAX_SOURCE_LENGTH) return null;"
+    ],
+    [
+      "transpile-prefix",
+      "src/pinets/diagnostics.ts",
+      "/^Failed to transpile Pine Script version \\d+: /",
+      "/^Failed to transpile Pine Script: /"
+    ],
+    ["hint-prefix", "src/pinets/diagnostics.ts", "tail.slice(' - '.length)", "tail.slice(1)"],
+    [
+      "offset-column",
+      "src/pinets/diagnostics.ts",
+      "Math.min(lineStart + column - 1, source.length)",
+      "Math.min(lineStart + column, source.length)"
+    ],
+    [
+      "offset-clamp",
+      "src/pinets/diagnostics.ts",
+      "Math.min(lineStart + column - 1, source.length)",
+      "lineStart + column - 1"
+    ],
+    [
+      "identifier-after-dot",
+      "src/pinets/diagnostics.ts",
+      "previous?.kind !== 'dot'",
+      "previous?.kind !== 'comma'"
+    ],
+    [
+      "closed-world-name",
+      "src/pinets/diagnostics.ts",
+      "errorName(thrown) === 'ClosedWorldViolation'",
+      "errorName(thrown) === 'ClosedWorld'"
+    ],
+    [
+      "newline-row",
+      "src/pinets/diagnostics.ts",
+      "body.startsWith('Unexpected token NEWLINE')",
+      "body.startsWith('Unexpected token NEWLINEX')"
+    ],
+    [
+      "eof-row",
+      "src/pinets/diagnostics.ts",
+      "body.startsWith('Unexpected token EOF')",
+      "body.startsWith('Unexpected token EOFX')"
+    ],
+    ["but-found", "src/pinets/diagnostics.ts", "body.replaceAll('but got', 'but found')", "body"],
+    [
+      "indented-by-hint",
+      "src/pinets/diagnostics.ts",
+      "(hint?.includes('indented by') ?? false)",
+      "false"
+    ],
+    [
+      "lexical-character",
+      "src/pinets/diagnostics.ts",
+      "|Invalid color literal|Unexpected character)",
+      "|Invalid color literal)"
+    ],
+    ["library-case", "src/pinets/diagnostics.ts", "/import|library/i", "/import|library/"],
+    [
+      "sentence-stop",
+      "src/pinets/diagnostics.ts",
+      "/[.!?]$/.test(capital) ? capital : `${capital}.`",
+      "capital"
+    ],
+    [
+      "sentence-capital",
+      "src/pinets/diagnostics.ts",
+      "text.charAt(0).toUpperCase() + text.slice(1)",
+      "text"
+    ],
+    [
+      "hint-dropped",
+      "src/pinets/diagnostics.ts",
+      "hint === null ? message : `${sentence(message)} ${sentence(hint)}`",
+      "message"
+    ],
+    ["active-severity", "src/pinets/diagnostics.ts", "severity: 'warning',", "severity: 'error',"],
+    [
+      "error-text",
+      "src/pinets/diagnostics.ts",
+      "if (thrown instanceof Error) return thrown.message;\n  return String(thrown);",
+      "if (thrown instanceof Error) return thrown.message;\n  return '';"
+    ],
+    [
+      "not-equal",
+      "src/pinets/activity.ts",
+      "return op === '==' ? left === right : left !== right;",
+      "return left === right;"
+    ],
+    [
+      "equal-kinds",
+      "src/pinets/activity.ts",
+      "if (left === undefined || typeof left !== typeof right) return undefined;",
+      "if (left === undefined) return undefined;"
+    ],
+    [
+      "or-is-and",
+      "src/pinets/activity.ts",
+      "return op === 'and' ? left && right : left || right;",
+      "return left && right;"
+    ],
+    [
+      "string-join",
+      "src/pinets/activity.ts",
+      "if (op === '+' && typeof left === 'string' && typeof right === 'string') return left + right;",
+      ""
+    ],
+    ["division-finite", "src/pinets/activity.ts", "return finite(a / b);", "return a / b;"],
+    ["less-equal", "src/pinets/activity.ts", "return a <= b;", "return a < b;"],
+    ["greater-equal", "src/pinets/activity.ts", "return a >= b;", "return a > b;"],
+    [
+      "ternary-test",
+      "src/pinets/activity.ts",
+      "if (typeof test !== 'boolean') return undefined;",
+      ""
+    ],
+    [
+      "unary-minus",
+      "src/pinets/activity.ts",
+      "typeof operand === 'number' ? -operand : undefined",
+      "typeof operand === 'number' ? operand : undefined"
+    ],
+    [
+      "unknown-false",
+      "src/pinets/activity.ts",
+      "return typeof result === 'boolean' ? result : true;",
+      "return typeof result === 'boolean' ? result : false;"
+    ],
+    [
+      "drop-false",
+      "src/pinets/activity.ts",
+      "active.kind === 'literal' && active.value === true",
+      "active.kind === 'literal' && active.value === false"
+    ],
+    [
+      "keep-non-bool",
+      "src/pinets/activity.ts",
+      "if (typeof evaluateActive(active, defaults) === 'boolean') {",
+      "if (evaluateActive(active, defaults) !== undefined) {"
+    ],
+    ["active-range", "src/pinets/activity.ts", "input.activeRange ?? input.range", "input.range"],
+    [
+      "own-values",
+      "src/pinets/activity.ts",
+      "Object.hasOwn(values, id) ? values[id] : defaults.get(id)?.defaultValue",
+      "values[id] ?? defaults.get(id)?.defaultValue"
+    ],
+    [
+      "defaults-ignored",
+      "src/pinets/activity.ts",
+      "Object.hasOwn(values, id) ? values[id] : defaults.get(id)?.defaultValue",
+      "Object.hasOwn(values, id) ? values[id] : undefined"
+    ],
+    ["no-version-gate", "src/pinets/compile.ts", "if (gate !== null) return stop([gate]);", ""],
+    ["no-size-guard", "src/pinets/compile.ts", "if (size !== null) return stop([size]);", ""],
+    [
+      "no-nesting-guard",
+      "src/pinets/compile.ts",
+      "if (!nesting.ok) return stop([nesting.diagnostic]);",
+      ""
+    ],
+    [
+      "no-lexer-stop",
+      "src/pinets/compile.ts",
+      "const diagnostics = [...lex(source).diagnostics];\n  if (diagnostics.some(isError)) return stop(diagnostics);",
+      "const diagnostics = [...lex(source).diagnostics];"
+    ],
+    [
+      "no-scanner-stop",
+      "src/pinets/compile.ts",
+      "diagnostics.push(...scanned.diagnostics);\n  if (diagnostics.some(isError)) return stop(diagnostics);",
+      "diagnostics.push(...scanned.diagnostics);"
+    ],
+    [
+      "no-known-members",
+      "src/pinets/compile.ts",
+      "scan(source, { knownMembers: knownMembers() })",
+      "scan(source)"
+    ],
+    [
+      "generic-source-kind",
+      "src/pinets/compile.ts",
+      "['source', { kind: 'float', control: 'standard', value: 'source' }],",
+      "['source', { kind: 'string', control: 'standard', value: 'source' }],"
+    ],
+    [
+      "price-control",
+      "src/pinets/compile.ts",
+      "['input.price', { kind: 'float', control: 'price', value: 'float' }],",
+      "['input.price', FLOAT],"
+    ],
+    [
+      "time-kind",
+      "src/pinets/compile.ts",
+      "['input.time', { kind: 'time', control: 'standard', value: 'int' }],",
+      "['input.time', INT],"
+    ],
+    [
+      "whole-float-default",
+      "src/pinets/compile.ts",
+      "return wholeIsInt && Number.isSafeInteger(value)",
+      "return Number.isSafeInteger(value)"
+    ],
+    [
+      "whole-float-option",
+      "src/pinets/compile.ts",
+      "const value = stored(shape.value, option, true);",
+      "const value = stored(shape.value, option, false);"
+    ],
+    [
+      "source-options",
+      "src/pinets/compile.ts",
+      "if (shape.value === 'source' || !Array.isArray(meta.options)) {",
+      "if (!Array.isArray(meta.options)) {"
+    ],
+    [
+      "unreadable-int",
+      "src/pinets/compile.ts",
+      "return Number.isSafeInteger(value) ? { kind: 'int', value: value as number } : null;",
+      "return { kind: 'int', value: Number(value) || 0 };"
+    ],
+    [
+      "color-default",
+      "src/pinets/compile.ts",
+      "return { kind: 'color', value: packColor(value, 0) ?? 0 };",
+      "return { kind: 'color', value: 0 };"
+    ],
+    ["duplicate-name", "src/pinets/compile.ts", "if (listed.has(input.id)) continue;", ""],
+    [
+      "meta-by-name",
+      "src/pinets/compile.ts",
+      "metas.find((entry) => entry.varId === input.id)",
+      "metas.find((entry) => entry.name === input.id)"
+    ],
+    [
+      "enum-title-fallback",
+      "src/pinets/compile.ts",
+      "?.title ?? memberName;",
+      "?.title ?? dotted;"
+    ],
+    [
+      "enum-all-members",
+      "src/pinets/compile.ts",
+      "names = enums.get(enumName)?.map((member) => `${enumName}.${member.name}`) ?? null;",
+      "names = null;"
+    ],
+    [
+      "title-from-name",
+      "src/pinets/compile.ts",
+      "title: text(meta.title),",
+      "title: text(meta.name),"
+    ],
+    [
+      "confirm-dropped",
+      "src/pinets/compile.ts",
+      "confirm: meta.confirm === true,",
+      "confirm: false,"
+    ],
+    ["step-dropped", "src/pinets/compile.ts", "step: finiteNumber(meta.step),", "step: null,"],
+    [
+      "warning-dropped",
+      "src/pinets/compile.ts",
+      "if (check.diagnostic !== null) diagnostics.push(check.diagnostic);",
+      ""
+    ],
+    [
+      "condition-flag",
+      "src/pinets/compile.ts",
+      "definitionOf(input, meta, scanned.enums, check.condition !== null)",
+      "definitionOf(input, meta, scanned.enums, input.active !== null)"
+    ],
+    [
+      "resolver-dropped",
+      "src/pinets/compile.ts",
+      "options.libraries === undefined ? null : createImportResolver(options.libraries)",
+      "null"
+    ],
+    [
+      "not-member-any",
+      "src/pinets/catalog.ts",
+      "new Set(['param', 'any', 'constructor'])",
+      "new Set(['param', 'constructor'])"
+    ],
+    ["underscore-members", "src/pinets/catalog.ts", "!member.startsWith('_') &&", ""],
+    ["reverse-enum-keys", "src/pinets/catalog.ts", "|| /^\\d+$/.test(member)", ""],
+    [
+      "style-hline",
+      "src/pinets/catalog.ts",
+      "const STYLE_NAMESPACES = ['hline', 'line', 'label'] as const;",
+      "const STYLE_NAMESPACES = ['line', 'label'] as const;"
+    ],
+    [
+      "known-own-only",
+      "src/pinets/catalog.ts",
+      "      current = Object.getPrototypeOf(current);\n",
+      "      current = null;\n"
+    ],
+    ["context-functions", "src/pinets/catalog.ts", "    ...CONTEXT_FUNCTIONS,\n", ""],
+    ["alert-frequencies", "src/pinets/catalog.ts", "    ...ALERT_FREQUENCIES,\n", ""],
+    ["not-cached", "src/pinets/catalog.ts", "if (built !== null) return built;", ""],
+    ["not-frozen", "src/pinets/catalog.ts", "return Object.freeze(items) as T[];", "return items;"]
+  ]
+}

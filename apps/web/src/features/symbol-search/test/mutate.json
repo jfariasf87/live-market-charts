@@ -1,0 +1,36 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/symbol-search/picker.test.tsx",
+  "mutations": [
+    [
+      "turned-off connectors keep chips",
+      "src/features/symbol-search/SymbolPicker.tsx",
+      "providersStatus.data?.providers.find((each) => each.source === source)?.state !== 'disabled',",
+      "providersStatus.data?.providers.find((each) => each.source === source)?.state !== 'gone',"
+    ],
+    [
+      "a row of one connector",
+      "src/features/symbol-search/SymbolPicker.tsx",
+      "{rowSources.length > 1 ? (",
+      "{rowSources.length > 0 ? ("
+    ],
+    [
+      "All never pressed",
+      "src/features/symbol-search/parts.tsx",
+      "<ConnectorChip label=\"All\" chosen={venue === null} onPress={() => onPick(null)} />",
+      "<ConnectorChip label=\"All\" chosen={false} onPress={() => onPick(null)} />"
+    ],
+    [
+      "a chip searches everything",
+      "src/features/symbol-search/parts.tsx",
+      "onPress={() => onPick(source)}",
+      "onPress={() => onPick(null)}"
+    ],
+    [
+      "a chip never shows as picked",
+      "src/features/symbol-search/parts.tsx",
+      "chosen={venue === source}",
+      "chosen={false}"
+    ]
+  ]
+}

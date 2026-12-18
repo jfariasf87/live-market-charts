@@ -1,0 +1,150 @@
+{
+  "cwd": "packages/chart",
+  "test": "pnpm exec vitest run src/interaction/look.test.ts src/interaction/dom.test.ts src/engine/dom.test.ts",
+  "mutations": [
+    [
+      "control: a comment reworded changes nothing",
+      "src/interaction/gestures.ts",
+      "  /** Ends a look press: a held one takes its crosshair away, back to a pen's hover if there is one. */",
+      "  /** Ends a look press: a held one takes its crosshair off, back to a pen's hover if there is one. */"
+    ],
+    [
+      "a looked-at chart takes every gesture",
+      "src/interaction/gestures.ts",
+      "    if (this.#look) {\n      this.#lookAt(event);\n      this.#repaint();\n      return;\n    }\n",
+      ""
+    ],
+    [
+      "a looked-at chart zooms under the wheel",
+      "src/interaction/gestures.ts",
+      "    if (this.#disposed || this.#look) return;",
+      "    if (this.#disposed) return;"
+    ],
+    [
+      "a looked-at chart zooms under a trackpad pinch",
+      "src/interaction/gestures.ts",
+      "    if (this.#disposed || this.#look || this.#touches.size > 0) return;",
+      "    if (this.#disposed || this.#touches.size > 0) return;"
+    ],
+    [
+      "a looked-at chart keeps its buttons",
+      "src/interaction/gestures.ts",
+      "    if (!this.#look) for (const layer of this.#buttons.layers) engine.addLayer(layer);",
+      "    for (const layer of this.#buttons.layers) engine.addLayer(layer);"
+    ],
+    [
+      "a mouse press is a look press",
+      "src/interaction/gestures.ts",
+      "        if (event.pointerType === 'mouse' || event.button !== 'primary' || !event.isPrimary) {",
+      "        if (event.button !== 'primary' || !event.isPrimary) {"
+    ],
+    [
+      "a second finger is a look press",
+      "src/interaction/gestures.ts",
+      "event.button !== 'primary' || !event.isPrimary) {",
+      "event.button !== 'primary') {"
+    ],
+    [
+      "a hold never shows the crosshair",
+      "src/interaction/gestures.ts",
+      "          next.holding = true;\n          this.#place(this.#pointerAt(next.x, next.y, next.coarse, true));",
+      "          next.holding = true;"
+    ],
+    [
+      "a held finger that moves leaves the crosshair",
+      "src/interaction/gestures.ts",
+      "          if (press.holding) this.#place(this.#pointerAt(event.x, event.y, press.coarse, true));\n          else if",
+      "          if (press.holding) {\n          } else if"
+    ],
+    [
+      "a swipe still holds",
+      "src/interaction/gestures.ts",
+      "            this.#endLook();\n          }\n          return;",
+      "          }\n          return;"
+    ],
+    [
+      "a finger moves the hover crosshair",
+      "src/interaction/gestures.ts",
+      "        if (event.pointerType === 'touch') return;\n        this.#hover = { x: event.x, y: event.y, coarse: event.coarse };",
+      "        this.#hover = { x: event.x, y: event.y, coarse: event.coarse };"
+    ],
+    [
+      "a lifted finger keeps its crosshair",
+      "src/interaction/gestures.ts",
+      "      case 'up':\n      case 'cancel':\n        if (own) this.#endLook();\n        return;\n      case 'leave':",
+      "      case 'up':\n      case 'cancel':\n        return;\n      case 'leave':"
+    ],
+    [
+      "leaving keeps the crosshair",
+      "src/interaction/gestures.ts",
+      "        if (own) return;\n        this.#hover = null;\n        this.#place(null);\n        return;",
+      "        return;"
+    ],
+    [
+      "a lifted pen leaves nothing, not its hover",
+      "src/interaction/gestures.ts",
+      "    this.#place(hover === null ? null : this.#pointerAt(hover.x, hover.y, hover.coarse, false));",
+      "    this.#place(null);"
+    ],
+    [
+      "a tap's timer still fires",
+      "src/interaction/gestures.ts",
+      "    this.#lookPress = null;\n    press.cancel?.();",
+      "    this.#lookPress = null;"
+    ],
+    [
+      "blur keeps a held finger",
+      "src/interaction/gestures.ts",
+      "    this.#drop('drop');\n    this.#endLook();",
+      "    this.#drop('drop');"
+    ],
+    [
+      "holding forgets the look press",
+      "src/interaction/gestures.ts",
+      "    return this.#lookPress?.holding === true || this.#press?.holding === true;",
+      "    return this.#press?.holding === true;"
+    ],
+    [
+      "a looked-at chart shows drag cursors",
+      "src/interaction/gestures.ts",
+      "      return region === 'plot' || region === 'pane' ? this.#pointerFor(frame, region) : 'default';",
+      "      return this.#cursorAt(hover?.x ?? 0, hover?.y ?? 0, frame);"
+    ],
+    [
+      "the page loses its scroll",
+      "src/interaction/dom.ts",
+      "options.look === true ? 'pan-y' : 'none'",
+      "'none'"
+    ],
+    [
+      "the page loses its wheel",
+      "src/interaction/dom.ts",
+      "      ? [...pointers, ['touchmove', onTouchMove, { passive: false }]]",
+      "      ? [...pointers, ['touchmove', onTouchMove, { passive: false }], ['wheel', onWheel, { passive: false }]]"
+    ],
+    [
+      "a held finger scrolls the page",
+      "src/interaction/dom.ts",
+      "    if (event.cancelable && interaction.holding()) event.preventDefault();",
+      "    if (event.cancelable && interaction.holding()) return;"
+    ],
+    [
+      "every touch move is the chart's",
+      "src/interaction/dom.ts",
+      "    if (event.cancelable && interaction.holding()) event.preventDefault();",
+      "    if (event.cancelable) event.preventDefault();"
+    ],
+    [
+      "createChart forgets look for the listener",
+      "src/engine/dom.ts",
+      "listenForInput(host, interaction, { now, look });",
+      "listenForInput(host, interaction, { now });"
+    ],
+    [
+      "createChart forgets look for the gestures",
+      "src/engine/dom.ts",
+      "new Interaction(engine, { now, look });",
+      "new Interaction(engine, { now });"
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "cwd": "apps/server",
+  "test": "pnpm exec vitest run src/http/address",
+  "mutations": [
+    ["IPv6 counted per address", "src/http/address.ts", "    .slice(0, 4)\n", "    .slice(0, 8)\n"],
+    [
+      "IPv4-mapped not unwrapped",
+      "src/http/address.ts",
+      "  if (!mapped) return bare;",
+      "  if (!mapped || bare !== \"\") return bare;"
+    ],
+    [
+      "mapped prefix not checked",
+      "src/http/address.ts",
+      "groups[5] === 0xffff",
+      "groups[5] !== undefined"
+    ],
+    [
+      "the zone kept",
+      "src/http/address.ts",
+      "const bare = zone < 0 ? address : address.slice(0, zone);",
+      "const bare = address;"
+    ],
+    [
+      "the groups after :: misplaced",
+      "src/http/address.ts",
+      "[...left, ...new Array<number>(8 - left.length - right.length).fill(0), ...right]",
+      "[...left, ...right, ...new Array<number>(8 - left.length - right.length).fill(0)]"
+    ],
+    [
+      "an embedded IPv4 misread",
+      "src/http/address.ts",
+      "groups.push(a * 256 + b, c * 256 + d);",
+      "groups.push(a * 256 + b, d * 256 + c);"
+    ]
+  ]
+}

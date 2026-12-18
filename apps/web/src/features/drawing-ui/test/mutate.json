@@ -1,0 +1,43 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/drawing-ui/saving.test.tsx src/features/drawing-ui/session.test.ts",
+  "mutations": [
+    [
+      "keepalive-not-asked",
+      "src/features/drawing-ui/context.tsx",
+      "{ keepalive: options.leaving }",
+      "{}"
+    ],
+    [
+      "page-leave-not-leaving",
+      "src/features/drawing-ui/context.tsx",
+      "const flush = () => void made.flush({ leaving: true });",
+      "const flush = () => void made.flush();"
+    ],
+    [
+      "session-drops-leaving",
+      "src/features/drawing-ui/session.ts",
+      "          { leaving },",
+      "          { leaving: false },"
+    ],
+    [
+      "every-flush-leaving",
+      "src/features/drawing-ui/session.ts",
+      "await this.#save(options.leaving === true);",
+      "await this.#save(true);"
+    ],
+    ["always-asks", "src/features/drawing-ui/context.tsx", "    if (!unsaved) return;\n", ""],
+    [
+      "never-asks",
+      "src/features/drawing-ui/context.tsx",
+      "      event.preventDefault();\n      // Browsers",
+      "      // Browsers"
+    ],
+    [
+      "failed-counts-as-saved",
+      "src/features/drawing-ui/context.tsx",
+      "const unsaved = state.save !== 'saved';",
+      "const unsaved = state.save === 'waiting' || state.save === 'saving';"
+    ]
+  ]
+}

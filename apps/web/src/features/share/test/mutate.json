@@ -1,0 +1,114 @@
+{
+  "cwd": "apps/web",
+  "test": "pnpm exec vitest run src/features/share/share.test.tsx",
+  "mutations": [
+    [
+      "filename-colon-kept",
+      "src/features/share/filename.ts",
+      "const stamp = zonedTimestamp(nowMs, timeZone).replace(':', '');",
+      "const stamp = zonedTimestamp(nowMs, timeZone);"
+    ],
+    [
+      "filename-forbidden-chars-kept",
+      "src/features/share/filename.ts",
+      "if (code < 0x20 || code === 0x7f || '<>:\"/\\\\|?*'.includes(char)) {",
+      "if (code < 0x20 || code === 0x7f) {"
+    ],
+    [
+      "filename-empty-fallback-dropped",
+      "src/features/share/filename.ts",
+      "return collapsed.length > 0 ? collapsed : FALLBACK_NAME;",
+      "return collapsed;"
+    ],
+    [
+      "filename-trailing-dots-kept",
+      "src/features/share/filename.ts",
+      ".replace(/^[.\\s]+|[.\\s]+$/g, '')",
+      ".trim()"
+    ],
+    [
+      "footer-zone-short-name-dropped",
+      "src/features/share/filename.ts",
+      "return short.length > 0 ? `${stamp} ${short}` : stamp;",
+      "return stamp;"
+    ],
+    [
+      "dpr-min-2-lowered-to-1",
+      "src/features/share/compose.ts",
+      "return Math.max(ratio, MIN_EXPORT_PIXEL_RATIO);",
+      "return ratio;"
+    ],
+    [
+      "header-hidden-indicators-included",
+      "src/features/share/compose.ts",
+      ".filter((instance) => instance.visible)",
+      ".filter(() => true)"
+    ],
+    [
+      "header-line-only-source-ignored",
+      "src/features/share/compose.ts",
+      "const drawnType = isLineChartSource(market.source) ? 'line' : config.chartType;",
+      "const drawnType = config.chartType;"
+    ],
+    [
+      "plan-column-separator-width-omitted",
+      "src/features/share/compose.ts",
+      "SEPARATOR_WIDTH * (nonEmpty.length - 1);",
+      "0;"
+    ],
+    [
+      "plan-chart-y-ignores-header-height",
+      "src/features/share/compose.ts",
+      "y: cellY + HEADER_HEIGHT,",
+      "y: cellY,"
+    ],
+    [
+      "plan-footer-height-omitted",
+      "src/features/share/compose.ts",
+      "const height = gridHeight + SEPARATOR_WIDTH + FOOTER_HEIGHT;",
+      "const height = gridHeight;"
+    ],
+    [
+      "plan-footer-separator-omitted",
+      "src/features/share/compose.ts",
+      "y: gridHeight + SEPARATOR_WIDTH,",
+      "y: gridHeight,"
+    ],
+    [
+      "truncate-never-adds-ellipsis",
+      "src/features/share/compose.ts",
+      "const candidate = `${chars.slice(0, mid).join('')}${ellipsis}`;",
+      "const candidate = chars.slice(0, mid).join('');"
+    ],
+    [
+      "paint-skips-draw-image",
+      "src/features/share/compose.ts",
+      "if (image !== undefined) {",
+      "if (image === undefined) {"
+    ],
+    [
+      "paint-uses-dark-palette-for-light",
+      "src/features/share/palette.ts",
+      "return SHARE_PALETTES[theme];",
+      "return SHARE_PALETTES.dark;"
+    ],
+    [
+      "can-share-ignores-canShare-return",
+      "src/features/share/export.ts",
+      "return nav.canShare({ files: [probe] });",
+      "return true;"
+    ],
+    [
+      "run-share-skips-busy-state",
+      "src/features/share/ShareMenu.tsx",
+      "setBusy(true);",
+      "setBusy(false);"
+    ],
+    [
+      "share-menu-hides-share-row",
+      "src/features/share/ShareMenu.tsx",
+      "{canShare ? (",
+      "{false ? ("
+    ]
+  ]
+}

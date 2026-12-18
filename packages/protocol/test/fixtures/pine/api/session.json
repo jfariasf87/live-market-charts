@@ -1,0 +1,1290 @@
+{
+  "calls": [
+    {
+      "bars": 24,
+      "op": "feed_create",
+      "request": {
+        "barSeconds": null,
+        "feed": "btc-1h",
+        "op": "feed_create",
+        "symbol": {
+          "baseCurrency": "BTC",
+          "chart": "standard",
+          "currency": "USD",
+          "kind": "crypto",
+          "ticker": "BTCUSDT",
+          "tickerId": "BINANCE:BTCUSDT"
+        }
+      },
+      "response": {
+        "length": 24
+      },
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "instance_create",
+      "request": {
+        "alertMode": false,
+        "feed": "btc-1h",
+        "inputs": {},
+        "instance": "session",
+        "libraries": {},
+        "logs": true,
+        "op": "instance_create",
+        "source": "//@version=6\nindicator(\"Session\", overlay = true)\neth = request.security(\"BINANCE:ETHUSDT\", \"D\", close)\nplot(close, \"Close\", color = color.teal)\nplot(eth, \"ETH\")\nhline(100, \"Hundred\")\nif barstate.islast\n    label.new(bar_index, high, \"last \" + str.tostring(close))\n    log.info(\"close {0}\", close)\nalert(\"tick \" + str.tostring(close), alert.freq_all)",
+        "styleOverrides": {
+          "plot.3.width": "3"
+        },
+        "theme": {
+          "background": 320283391,
+          "foreground": 3520388351
+        },
+        "visibleRange": null
+      },
+      "response": {
+        "declaration": {
+          "behindChart": null,
+          "format": null,
+          "maxBarsBack": null,
+          "maxBoxesCount": null,
+          "maxLabelsCount": null,
+          "maxLinesCount": null,
+          "maxPolylinesCount": null,
+          "overlay": true,
+          "pineVersion": 6,
+          "precision": null,
+          "scriptType": "indicator",
+          "shortTitle": null,
+          "strategy": null,
+          "title": "Session"
+        },
+        "kind": "created"
+      },
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "instance_run",
+      "request": {
+        "instance": "session",
+        "nowMs": 1704150600000,
+        "op": "instance_run",
+        "visibleRange": [
+          1704067200000,
+          1704150000000
+        ]
+      },
+      "response": {
+        "kind": "needs_data",
+        "requests": [
+          {
+            "intervalSeconds": 86400.0,
+            "recentBars": 0,
+            "span": {
+              "endMs": 1704153600000,
+              "spacingMs": 3600000,
+              "startMs": 1704067200000
+            },
+            "symbol": "BINANCE:ETHUSDT",
+            "timeframe": "1D"
+          }
+        ]
+      },
+      "status": "ok"
+    },
+    {
+      "bars": 30,
+      "op": "security_provide",
+      "request": {
+        "instance": "session",
+        "op": "security_provide",
+        "series": [
+          {
+            "intervalSeconds": 86400.0,
+            "len": 30,
+            "offset": 0,
+            "recentBars": 0,
+            "span": {
+              "endMs": 1704153600000,
+              "spacingMs": 3600000,
+              "startMs": 1704067200000
+            },
+            "symbol": "BINANCE:ETHUSDT",
+            "timeframe": "1D"
+          }
+        ]
+      },
+      "response": {},
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "instance_run",
+      "request": {
+        "instance": "session",
+        "nowMs": 1704150600000,
+        "op": "instance_run",
+        "visibleRange": [
+          1704067200000,
+          1704150000000
+        ]
+      },
+      "response": {
+        "alerts": [
+          {
+            "bar": 23,
+            "frequency": "all",
+            "id": 25,
+            "isConfirmed": false,
+            "isRealtime": true,
+            "message": "tick 123",
+            "site": 10,
+            "time": 1704150000000
+          }
+        ],
+        "delta": {
+          "base": null,
+          "full": {
+            "arrows": [],
+            "backgrounds": [],
+            "barColors": [],
+            "barCount": 24,
+            "behindChart": false,
+            "boxes": [],
+            "candles": [],
+            "fills": [],
+            "hlines": [
+              {
+                "color": 563540991,
+                "id": 5,
+                "style": "dashed",
+                "title": "Hundred",
+                "value": 100.0
+              }
+            ],
+            "labels": [
+              {
+                "color": 563540991,
+                "forceOverlay": false,
+                "id": 24,
+                "size": "normal",
+                "style": "label_down",
+                "text": "last 123",
+                "textAlign": "center",
+                "textColor": 255,
+                "timeAnchored": false,
+                "tooltip": null,
+                "x": 23,
+                "y": 124.0,
+                "yloc": "price"
+              }
+            ],
+            "linefills": [],
+            "lines": [],
+            "markers": [],
+            "overlay": true,
+            "plots": [
+              {
+                "color": 9010175,
+                "colors": [
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175
+                ],
+                "display": 15,
+                "forceOverlay": false,
+                "histBase": 0.0,
+                "id": 3,
+                "lineWidth": 3,
+                "style": "line",
+                "title": "Close",
+                "values": [
+                  100.0,
+                  101.0,
+                  102.0,
+                  103.0,
+                  104.0,
+                  105.0,
+                  106.0,
+                  107.0,
+                  108.0,
+                  109.0,
+                  110.0,
+                  111.0,
+                  112.0,
+                  113.0,
+                  114.0,
+                  115.0,
+                  116.0,
+                  117.0,
+                  118.0,
+                  119.0,
+                  120.0,
+                  121.0,
+                  122.0,
+                  123.0
+                ]
+              },
+              {
+                "color": 563540991,
+                "colors": [
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991,
+                  563540991
+                ],
+                "display": 15,
+                "forceOverlay": false,
+                "histBase": 0.0,
+                "id": 4,
+                "lineWidth": 1,
+                "style": "line",
+                "title": "ETH",
+                "values": [
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0
+                ]
+              }
+            ],
+            "polylines": [],
+            "strategy": null,
+            "tables": []
+          },
+          "rev": 1
+        },
+        "error": null,
+        "kind": "output",
+        "logs": {
+          "dropped": 0,
+          "events": [
+            {
+              "barIndex": 23,
+              "barTimeMs": 1704150000000,
+              "confirmed": false,
+              "level": "info",
+              "library": null,
+              "message": "close 123",
+              "range": {
+                "end": {
+                  "column": 13,
+                  "line": 9,
+                  "offset": 277
+                },
+                "start": {
+                  "column": 5,
+                  "line": 9,
+                  "offset": 269
+                }
+              },
+              "realtime": true,
+              "request": null,
+              "sequence": 0,
+              "timeMs": 1704150600000
+            }
+          ],
+          "from": 0,
+          "reset": true,
+          "to": 1
+        },
+        "rebuilt": true
+      },
+      "status": "ok"
+    },
+    {
+      "bars": 1,
+      "op": "feed_splice",
+      "request": {
+        "feed": "btc-1h",
+        "from": 23,
+        "op": "feed_splice"
+      },
+      "response": {
+        "length": 24
+      },
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "instance_run",
+      "request": {
+        "instance": "session",
+        "nowMs": 1704150600000,
+        "op": "instance_run",
+        "visibleRange": [
+          1704067200000,
+          1704150000000
+        ]
+      },
+      "response": {
+        "alerts": [
+          {
+            "bar": 23,
+            "frequency": "all",
+            "id": 25,
+            "isConfirmed": false,
+            "isRealtime": true,
+            "message": "tick 123.5",
+            "site": 10,
+            "time": 1704150000000
+          }
+        ],
+        "delta": {
+          "barCount": 24,
+          "base": 1,
+          "drawings": [
+            {
+              "color": 563540991,
+              "forceOverlay": false,
+              "id": 24,
+              "kind": "label",
+              "size": "normal",
+              "style": "label_down",
+              "text": "last 123.5",
+              "textAlign": "center",
+              "textColor": 255,
+              "timeAnchored": false,
+              "tooltip": null,
+              "x": 23,
+              "y": 124.5,
+              "yloc": "price"
+            }
+          ],
+          "removed": [],
+          "rev": 2,
+          "series": [
+            {
+              "color": 9010175,
+              "colors": [
+                9010175
+              ],
+              "display": 15,
+              "forceOverlay": false,
+              "from": 23,
+              "histBase": 0.0,
+              "id": 3,
+              "kind": "plot",
+              "lineWidth": 3,
+              "style": "line",
+              "title": "Close",
+              "values": [
+                123.5
+              ]
+            }
+          ],
+          "strategy": null
+        },
+        "error": null,
+        "kind": "output",
+        "logs": {
+          "dropped": 0,
+          "events": [
+            {
+              "barIndex": 23,
+              "barTimeMs": 1704150000000,
+              "confirmed": false,
+              "level": "info",
+              "library": null,
+              "message": "close 123.5",
+              "range": {
+                "end": {
+                  "column": 13,
+                  "line": 9,
+                  "offset": 277
+                },
+                "start": {
+                  "column": 5,
+                  "line": 9,
+                  "offset": 269
+                }
+              },
+              "realtime": true,
+              "request": null,
+              "sequence": 1,
+              "timeMs": 1704150600000
+            }
+          ],
+          "from": 1,
+          "reset": false,
+          "to": 2
+        },
+        "rebuilt": false
+      },
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "instance_style",
+      "request": {
+        "instance": "session",
+        "op": "instance_style",
+        "overrides": {
+          "hline.5.visible": "false",
+          "plot.4.color": "FF0000FF"
+        }
+      },
+      "response": {
+        "base": null,
+        "full": {
+          "arrows": [],
+          "backgrounds": [],
+          "barColors": [],
+          "barCount": 24,
+          "behindChart": false,
+          "boxes": [],
+          "candles": [],
+          "fills": [],
+          "hlines": [],
+          "labels": [
+            {
+              "color": 563540991,
+              "forceOverlay": false,
+              "id": 24,
+              "size": "normal",
+              "style": "label_down",
+              "text": "last 123.5",
+              "textAlign": "center",
+              "textColor": 255,
+              "timeAnchored": false,
+              "tooltip": null,
+              "x": 23,
+              "y": 124.5,
+              "yloc": "price"
+            }
+          ],
+          "linefills": [],
+          "lines": [],
+          "markers": [],
+          "overlay": true,
+          "plots": [
+            {
+              "color": 9010175,
+              "colors": [
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175
+              ],
+              "display": 15,
+              "forceOverlay": false,
+              "histBase": 0.0,
+              "id": 3,
+              "lineWidth": 1,
+              "style": "line",
+              "title": "Close",
+              "values": [
+                100.0,
+                101.0,
+                102.0,
+                103.0,
+                104.0,
+                105.0,
+                106.0,
+                107.0,
+                108.0,
+                109.0,
+                110.0,
+                111.0,
+                112.0,
+                113.0,
+                114.0,
+                115.0,
+                116.0,
+                117.0,
+                118.0,
+                119.0,
+                120.0,
+                121.0,
+                122.0,
+                123.5
+              ]
+            },
+            {
+              "color": 4278190335,
+              "colors": [
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335
+              ],
+              "display": 15,
+              "forceOverlay": false,
+              "histBase": 0.0,
+              "id": 4,
+              "lineWidth": 1,
+              "style": "line",
+              "title": "ETH",
+              "values": [
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0
+              ]
+            }
+          ],
+          "polylines": [],
+          "strategy": null,
+          "tables": []
+        },
+        "rev": 3
+      },
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "instance_style_rows",
+      "request": {
+        "instance": "session",
+        "op": "instance_style_rows"
+      },
+      "response": {
+        "rows": [
+          {
+            "defaultColor": 9010175,
+            "defaultWidth": 1,
+            "kind": "plot",
+            "outputId": 3,
+            "title": "Close"
+          },
+          {
+            "defaultColor": 563540991,
+            "defaultWidth": 1,
+            "kind": "plot",
+            "outputId": 4,
+            "title": "ETH"
+          },
+          {
+            "defaultColor": 563540991,
+            "defaultWidth": null,
+            "kind": "hline",
+            "outputId": 5,
+            "title": "Hundred"
+          }
+        ]
+      },
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "instance_snapshot",
+      "request": {
+        "instance": "session",
+        "op": "instance_snapshot"
+      },
+      "response": {
+        "base": null,
+        "full": {
+          "arrows": [],
+          "backgrounds": [],
+          "barColors": [],
+          "barCount": 24,
+          "behindChart": false,
+          "boxes": [],
+          "candles": [],
+          "fills": [],
+          "hlines": [],
+          "labels": [
+            {
+              "color": 563540991,
+              "forceOverlay": false,
+              "id": 24,
+              "size": "normal",
+              "style": "label_down",
+              "text": "last 123.5",
+              "textAlign": "center",
+              "textColor": 255,
+              "timeAnchored": false,
+              "tooltip": null,
+              "x": 23,
+              "y": 124.5,
+              "yloc": "price"
+            }
+          ],
+          "linefills": [],
+          "lines": [],
+          "markers": [],
+          "overlay": true,
+          "plots": [
+            {
+              "color": 9010175,
+              "colors": [
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175,
+                9010175
+              ],
+              "display": 15,
+              "forceOverlay": false,
+              "histBase": 0.0,
+              "id": 3,
+              "lineWidth": 1,
+              "style": "line",
+              "title": "Close",
+              "values": [
+                100.0,
+                101.0,
+                102.0,
+                103.0,
+                104.0,
+                105.0,
+                106.0,
+                107.0,
+                108.0,
+                109.0,
+                110.0,
+                111.0,
+                112.0,
+                113.0,
+                114.0,
+                115.0,
+                116.0,
+                117.0,
+                118.0,
+                119.0,
+                120.0,
+                121.0,
+                122.0,
+                123.5
+              ]
+            },
+            {
+              "color": 4278190335,
+              "colors": [
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335,
+                4278190335
+              ],
+              "display": 15,
+              "forceOverlay": false,
+              "histBase": 0.0,
+              "id": 4,
+              "lineWidth": 1,
+              "style": "line",
+              "title": "ETH",
+              "values": [
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0,
+                3029.0
+              ]
+            }
+          ],
+          "polylines": [],
+          "strategy": null,
+          "tables": []
+        },
+        "rev": 3
+      },
+      "status": "ok"
+    },
+    {
+      "bars": 24,
+      "op": "feed_prepend",
+      "request": {
+        "feed": "btc-1h",
+        "op": "feed_prepend"
+      },
+      "response": {
+        "length": 48
+      },
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "instance_run",
+      "request": {
+        "instance": "session",
+        "nowMs": 1704150600000,
+        "op": "instance_run",
+        "visibleRange": [
+          1704067200000,
+          1704150000000
+        ]
+      },
+      "response": {
+        "kind": "needs_data",
+        "requests": [
+          {
+            "intervalSeconds": 86400.0,
+            "recentBars": 0,
+            "span": {
+              "endMs": 1704153600000,
+              "spacingMs": 3600000,
+              "startMs": 1703980800000
+            },
+            "symbol": "BINANCE:ETHUSDT",
+            "timeframe": "1D"
+          }
+        ]
+      },
+      "status": "ok"
+    },
+    {
+      "bars": 30,
+      "op": "security_provide",
+      "request": {
+        "instance": "session",
+        "op": "security_provide",
+        "series": [
+          {
+            "intervalSeconds": 86400.0,
+            "len": 30,
+            "offset": 0,
+            "recentBars": 0,
+            "span": {
+              "endMs": 1704153600000,
+              "spacingMs": 3600000,
+              "startMs": 1703980800000
+            },
+            "symbol": "BINANCE:ETHUSDT",
+            "timeframe": "1D"
+          }
+        ]
+      },
+      "response": {},
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "instance_run",
+      "request": {
+        "instance": "session",
+        "nowMs": 1704150600000,
+        "op": "instance_run",
+        "visibleRange": [
+          1704067200000,
+          1704150000000
+        ]
+      },
+      "response": {
+        "alerts": [
+          {
+            "bar": 47,
+            "frequency": "all",
+            "id": 49,
+            "isConfirmed": false,
+            "isRealtime": true,
+            "message": "tick 123.5",
+            "site": 10,
+            "time": 1704150000000
+          }
+        ],
+        "delta": {
+          "base": null,
+          "full": {
+            "arrows": [],
+            "backgrounds": [],
+            "barColors": [],
+            "barCount": 48,
+            "behindChart": false,
+            "boxes": [],
+            "candles": [],
+            "fills": [],
+            "hlines": [],
+            "labels": [
+              {
+                "color": 563540991,
+                "forceOverlay": false,
+                "id": 48,
+                "size": "normal",
+                "style": "label_down",
+                "text": "last 123.5",
+                "textAlign": "center",
+                "textColor": 255,
+                "timeAnchored": false,
+                "tooltip": null,
+                "x": 47,
+                "y": 124.5,
+                "yloc": "price"
+              }
+            ],
+            "linefills": [],
+            "lines": [],
+            "markers": [],
+            "overlay": true,
+            "plots": [
+              {
+                "color": 9010175,
+                "colors": [
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175,
+                  9010175
+                ],
+                "display": 15,
+                "forceOverlay": false,
+                "histBase": 0.0,
+                "id": 3,
+                "lineWidth": 1,
+                "style": "line",
+                "title": "Close",
+                "values": [
+                  90.0,
+                  91.0,
+                  92.0,
+                  93.0,
+                  94.0,
+                  95.0,
+                  96.0,
+                  97.0,
+                  98.0,
+                  99.0,
+                  100.0,
+                  101.0,
+                  102.0,
+                  103.0,
+                  104.0,
+                  105.0,
+                  106.0,
+                  107.0,
+                  108.0,
+                  109.0,
+                  110.0,
+                  111.0,
+                  112.0,
+                  113.0,
+                  100.0,
+                  101.0,
+                  102.0,
+                  103.0,
+                  104.0,
+                  105.0,
+                  106.0,
+                  107.0,
+                  108.0,
+                  109.0,
+                  110.0,
+                  111.0,
+                  112.0,
+                  113.0,
+                  114.0,
+                  115.0,
+                  116.0,
+                  117.0,
+                  118.0,
+                  119.0,
+                  120.0,
+                  121.0,
+                  122.0,
+                  123.5
+                ]
+              },
+              {
+                "color": 4278190335,
+                "colors": [
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335,
+                  4278190335
+                ],
+                "display": 15,
+                "forceOverlay": false,
+                "histBase": 0.0,
+                "id": 4,
+                "lineWidth": 1,
+                "style": "line",
+                "title": "ETH",
+                "values": [
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3028.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0,
+                  3029.0
+                ]
+              }
+            ],
+            "polylines": [],
+            "strategy": null,
+            "tables": []
+          },
+          "rev": 4
+        },
+        "error": null,
+        "kind": "output",
+        "logs": {
+          "dropped": 0,
+          "events": [
+            {
+              "barIndex": 47,
+              "barTimeMs": 1704150000000,
+              "confirmed": false,
+              "level": "info",
+              "library": null,
+              "message": "close 123.5",
+              "range": {
+                "end": {
+                  "column": 13,
+                  "line": 9,
+                  "offset": 277
+                },
+                "start": {
+                  "column": 5,
+                  "line": 9,
+                  "offset": 269
+                }
+              },
+              "realtime": true,
+              "request": null,
+              "sequence": 0,
+              "timeMs": 1704150600000
+            }
+          ],
+          "from": 0,
+          "reset": true,
+          "to": 1
+        },
+        "rebuilt": true
+      },
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "stats",
+      "request": {
+        "op": "stats"
+      },
+      "response": {
+        "bars": 48,
+        "feeds": 1,
+        "instances": 1,
+        "memoryBytes": 0
+      },
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "instance_drop",
+      "request": {
+        "instance": "session",
+        "op": "instance_drop"
+      },
+      "response": {},
+      "status": "ok"
+    },
+    {
+      "bars": null,
+      "op": "feed_drop",
+      "request": {
+        "feed": "btc-1h",
+        "op": "feed_drop"
+      },
+      "response": {},
+      "status": "ok"
+    }
+  ]
+}

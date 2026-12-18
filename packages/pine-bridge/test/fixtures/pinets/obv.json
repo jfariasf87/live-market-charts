@@ -1,0 +1,1922 @@
+{
+  "script": "obv",
+  "pinets": "0.13.1",
+  "bars": { "count": 152, "spacingMs": 3600000, "walk": "syntheticBars" },
+  "declarationType": "indicator",
+  "inputsMeta": [
+    {
+      "id": "in_0",
+      "name": "Signal length",
+      "type": "int",
+      "defval": 21,
+      "varId": "signalLength",
+      "title": "Signal length",
+      "display": "all",
+      "minval": 1
+    }
+  ],
+  "steps": [
+    { "label": "history", "bars": 150, "nowMs": 1700540000000, "error": null, "alerts": [] },
+    { "label": "tick 1", "bars": 151, "nowMs": 1700540060000, "error": null, "alerts": [] },
+    { "label": "tick 2", "bars": 151, "nowMs": 1700540120000, "error": null, "alerts": [] },
+    { "label": "tick 2 again", "bars": 151, "nowMs": 1700540120001, "error": null, "alerts": [] },
+    { "label": "tick 3", "bars": 151, "nowMs": 1700540180000, "error": null, "alerts": [] },
+    { "label": "close", "bars": 151, "nowMs": 1700543600000, "error": null, "alerts": [] },
+    { "label": "next bar", "bars": 152, "nowMs": 1700547200000, "error": null, "alerts": [] }
+  ],
+  "final": {
+    "pineVersion": 6,
+    "length": 152,
+    "indicator": {
+      "title": "OBV",
+      "shorttitle": "",
+      "overlay": false,
+      "format": "inherit",
+      "precision": 10,
+      "scale": "points",
+      "max_bars_back": 0,
+      "timeframe": "",
+      "timeframe_gaps": true,
+      "explicit_plot_zorder": false,
+      "max_lines_count": 50,
+      "max_labels_count": 50,
+      "max_boxes_count": 50,
+      "calc_bars_count": 0,
+      "max_polylines_count": 50,
+      "dynamic_requests": false,
+      "behind_chart": true
+    },
+    "plots": {
+      "OBV": {
+        "data": [
+          { "title": "OBV", "time": 1700000000000, "value": 0, "options": { "color": "#2962FF" } },
+          {
+            "title": "OBV",
+            "time": 1700003600000,
+            "value": 100.5952886098,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700007200000,
+            "value": 531.3551435436,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700010800000,
+            "value": -361.5959959818,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700014400000,
+            "value": 301.0363602827,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700018000000,
+            "value": 598.7978008975,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700021600000,
+            "value": 120.7956993549,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700025200000,
+            "value": -393.1925399066,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700028800000,
+            "value": -229.4907158462,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700032400000,
+            "value": 350.4922171885,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700036000000,
+            "value": 598.911698579,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700039600000,
+            "value": 1417.4386160922,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700043200000,
+            "value": 982.337019294,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700046800000,
+            "value": 798.8899025613,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700050400000,
+            "value": 1346.6528366738,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700054000000,
+            "value": 831.6652608498,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700057600000,
+            "value": 170.8355152528,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700061200000,
+            "value": 872.7813368179,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700064800000,
+            "value": 754.7522075746,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700068400000,
+            "value": 892.2955651394,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700072000000,
+            "value": 1099.2098971818,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700075600000,
+            "value": 1782.7223601573,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700079200000,
+            "value": 980.745363077,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700082800000,
+            "value": 40.7686215948,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700086400000,
+            "value": 809.6954323848,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700090000000,
+            "value": 144.6106489656,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700093600000,
+            "value": 1141.166925503,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700097200000,
+            "value": 980.7015765494,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700100800000,
+            "value": 1338.3120907483,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700104400000,
+            "value": 470.6641175543,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700108000000,
+            "value": 1178.4503504786,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700111600000,
+            "value": 607.714868674,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700115200000,
+            "value": 150.1447742734,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700118800000,
+            "value": -332.7042890519,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700122400000,
+            "value": -445.6836923463,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700126000000,
+            "value": -775.8867674911,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700129600000,
+            "value": -117.846932538,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700133200000,
+            "value": -803.0122278272,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700136800000,
+            "value": -1327.5204486097,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700140400000,
+            "value": -953.0306172629,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700144000000,
+            "value": -1786.3289372968,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700147600000,
+            "value": -2226.7480858491,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700151200000,
+            "value": -1330.123933661,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700154800000,
+            "value": -763.0041366442,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700158400000,
+            "value": -405.6175726461,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700162000000,
+            "value": 585.2057745184,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700165600000,
+            "value": 1172.427829478,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700169200000,
+            "value": 1994.7588840776,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700172800000,
+            "value": 2182.2377421299,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700176400000,
+            "value": 2064.3647711645,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700180000000,
+            "value": 1820.4054504667,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700183600000,
+            "value": 865.5644263591,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700187200000,
+            "value": 408.9516425658,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700190800000,
+            "value": 1065.2929079113,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700194400000,
+            "value": 1958.145430231,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700198000000,
+            "value": 1840.0008218452,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700201600000,
+            "value": 2033.5703972592,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700205200000,
+            "value": 2428.0137732108,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700208800000,
+            "value": 2559.4599943247,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700212400000,
+            "value": 3305.0245616191,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700216000000,
+            "value": 3454.5953451158,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700219600000,
+            "value": 3068.6248138802,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700223200000,
+            "value": 2736.6829958176,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700226800000,
+            "value": 2539.8074235798,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700230400000,
+            "value": 1867.622920083,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700234000000,
+            "value": 2426.5515763947,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700237600000,
+            "value": 3332.902927419,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700241200000,
+            "value": 3459.8527999845,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700244800000,
+            "value": 3700.3295812449,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700248400000,
+            "value": 3429.3270550141,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700252000000,
+            "value": 3669.1915006526,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700255600000,
+            "value": 4189.7774001926,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700259200000,
+            "value": 3513.7137039669,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700262800000,
+            "value": 3687.7855594312,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700266400000,
+            "value": 3063.5368362741,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700270000000,
+            "value": 2294.9928944827,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700273600000,
+            "value": 2781.3724448125,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700277200000,
+            "value": 3428.4641179745,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700280800000,
+            "value": 2644.1567651732,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700284400000,
+            "value": 2161.2690167041,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700288000000,
+            "value": 1168.0299596386,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700291600000,
+            "value": 1746.0084101957,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700295200000,
+            "value": 1594.7538004876,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700298800000,
+            "value": 1440.673747833,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700302400000,
+            "value": 774.9748171982,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700306000000,
+            "value": 1434.7530449848,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700309600000,
+            "value": 1896.1568070387,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700313200000,
+            "value": 2023.122865053,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700316800000,
+            "value": 2448.5021847476,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700320400000,
+            "value": 1795.1062524156,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700324000000,
+            "value": 2705.9601149442,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700327600000,
+            "value": 3512.8245110896,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700331200000,
+            "value": 3173.9738972779,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700334800000,
+            "value": 4071.5725875789,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700338400000,
+            "value": 4312.5481475647,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700342000000,
+            "value": 4502.0805881786,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700345600000,
+            "value": 3732.5918147545,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700349200000,
+            "value": 3476.6591099158,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700352800000,
+            "value": 4406.1524867176,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700356400000,
+            "value": 5134.9971429993,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700360000000,
+            "value": 4190.5821471513,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700363600000,
+            "value": 3571.9064340596,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700367200000,
+            "value": 4353.8119503165,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700370800000,
+            "value": 3951.1305811303,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700374400000,
+            "value": 4465.9563118073,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700378000000,
+            "value": 4831.0039461508,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700381600000,
+            "value": 5052.9386182343,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700385200000,
+            "value": 4153.1051552712,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700388800000,
+            "value": 3988.8558574841,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700392400000,
+            "value": 3613.1725702837,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700396000000,
+            "value": 3081.4455610561,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700399600000,
+            "value": 2863.6970184619,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700403200000,
+            "value": 2100.5988783708,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700406800000,
+            "value": 2907.4943613986,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700410400000,
+            "value": 2350.8203905639,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700414000000,
+            "value": 2029.0818354502,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700417600000,
+            "value": 2822.465396633,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700421200000,
+            "value": 3558.0522928514,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700424800000,
+            "value": 3988.1376343393,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700428400000,
+            "value": 4648.0378541603,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700432000000,
+            "value": 4159.3526991001,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700435600000,
+            "value": 3963.4853297764,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700439200000,
+            "value": 3809.9307689528,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700442800000,
+            "value": 2966.4003714267,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700446400000,
+            "value": 3531.8829026707,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700450000000,
+            "value": 3726.4451352566,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700453600000,
+            "value": 4680.2362700451,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700457200000,
+            "value": 5359.5474894397,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700460800000,
+            "value": 5182.7226156607,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700464400000,
+            "value": 5534.6419186414,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700468000000,
+            "value": 5924.6545526643,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700471600000,
+            "value": 6390.7114537252,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700475200000,
+            "value": 5778.6146068671,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700478800000,
+            "value": 5073.6146293535,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700482400000,
+            "value": 4501.8619292301,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700486000000,
+            "value": 4936.2801160718,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700489600000,
+            "value": 5147.6799891773,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700493200000,
+            "value": 4374.1442399671,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700496800000,
+            "value": 5003.3584408461,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700500400000,
+            "value": 5405.0522429598,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700504000000,
+            "value": 5678.9206058929,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700507600000,
+            "value": 5218.4125538944,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700511200000,
+            "value": 5439.5532388637,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700514800000,
+            "value": 6264.4168780683,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700518400000,
+            "value": 7194.5604428733,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700522000000,
+            "value": 7975.9895253763,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700525600000,
+            "value": 8108.646610459,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700529200000,
+            "value": 8760.8447739624,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700532800000,
+            "value": 9095.1406107099,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700536400000,
+            "value": 9621.4672633645,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700540000000,
+            "value": 9049.762557435,
+            "options": { "color": "#2962FF" }
+          },
+          {
+            "title": "OBV",
+            "time": 1700543600000,
+            "value": 8363.3873555293,
+            "options": { "color": "#2962FF" }
+          }
+        ],
+        "options": { "color": "#2962FF", "linewidth": 2, "overlay": false },
+        "title": "OBV",
+        "_plotKey": "OBV",
+        "_callsiteId": "#0"
+      },
+      "Signal": {
+        "data": [
+          {
+            "title": "Signal",
+            "time": 1700000000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700003600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700007200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700010800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700014400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700018000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700021600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700025200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700028800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700032400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700036000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700039600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700043200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700046800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700050400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700054000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700057600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700061200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700064800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700068400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700072000000,
+            "value": 513.5506244838,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700075600000,
+            "value": 598.4421654436,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700079200000,
+            "value": 640.3540737516,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700082800000,
+            "value": 616.9928108017,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700086400000,
+            "value": 672.7685931048,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700090000000,
+            "value": 665.3197497088,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700093600000,
+            "value": 691.1468508805,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700097200000,
+            "value": 732.0947497945,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700100800000,
+            "value": 814.5473512542,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700104400000,
+            "value": 847.8880576066,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700108000000,
+            "value": 887.3146353824,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700111600000,
+            "value": 887.7338339583,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700115200000,
+            "value": 827.3865081574,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700118800000,
+            "value": 764.7654934743,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700122400000,
+            "value": 705.500084193,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700126000000,
+            "value": 604.4267697089,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700129600000,
+            "value": 559.2119033571,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700133200000,
+            "value": 512.8382013057,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700136800000,
+            "value": 408.0619258091,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700140400000,
+            "value": 326.7389341502,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700144000000,
+            "value": 199.1853864152,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700147600000,
+            "value": 40.8064348423,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700151200000,
+            "value": -107.4243410538,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700154800000,
+            "value": -190.4600315168,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700158400000,
+            "value": -211.7165169568,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700162000000,
+            "value": -222.4065006647,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700165600000,
+            "value": -173.4628254022,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700169200000,
+            "value": -132.8155892796,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700172800000,
+            "value": -75.5995813948,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700176400000,
+            "value": -41.0256442322,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700180000000,
+            "value": 23.2477525732,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700183600000,
+            "value": 8.3484228532,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700187200000,
+            "value": -1.1164926758,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700190800000,
+            "value": 42.4619898784,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700194400000,
+            "value": 151.550071749,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700198000000,
+            "value": 260.3921914724,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700201600000,
+            "value": 394.1758659844,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700205200000,
+            "value": 515.4073281629,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700208800000,
+            "value": 675.5250530273,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700212400000,
+            "value": 896.1224344667,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700216000000,
+            "value": 1106.0093850562,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700219600000,
+            "value": 1337.1976589218,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700223200000,
+            "value": 1573.5515199535,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700226800000,
+            "value": 1757.8339655364,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700230400000,
+            "value": 1883.1019206186,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700234000000,
+            "value": 2017.967118192,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700237600000,
+            "value": 2148.8098397587,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700241200000,
+            "value": 2257.7348383543,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700244800000,
+            "value": 2338.9524906003,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700248400000,
+            "value": 2398.3376959758,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700252000000,
+            "value": 2474.7580164276,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700255600000,
+            "value": 2587.5852521288,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700259200000,
+            "value": 2713.6875986816,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700262800000,
+            "value": 2869.8225471037,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700266400000,
+            "value": 2964.9770198829,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700270000000,
+            "value": 2981.0173753235,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700273600000,
+            "value": 3025.8445954648,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700277200000,
+            "value": 3092.268105975,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700280800000,
+            "value": 3102.5606294018,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700284400000,
+            "value": 3083.599154277,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700288000000,
+            "value": 2981.8375065636,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700291600000,
+            "value": 2900.4762239484,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700295200000,
+            "value": 2830.2918899773,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700298800000,
+            "value": 2768.5771638828,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700302400000,
+            "value": 2684.5375159599,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700306000000,
+            "value": 2663.9246647647,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700309600000,
+            "value": 2638.6677709859,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700313200000,
+            "value": 2576.2972918256,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700316800000,
+            "value": 2528.1377387191,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700320400000,
+            "value": 2437.4128182986,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700324000000,
+            "value": 2402.9667735334,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700327600000,
+            "value": 2395.5207264114,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700331200000,
+            "value": 2347.1491310345,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700334800000,
+            "value": 2373.7138397779,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700338400000,
+            "value": 2403.4644392128,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700342000000,
+            "value": 2471.9665226368,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700345600000,
+            "value": 2540.4236140784,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700349200000,
+            "value": 2573.5325028928,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700352800000,
+            "value": 2620.0890918806,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700356400000,
+            "value": 2738.7005384437,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700360000000,
+            "value": 2835.3344970364,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700363600000,
+            "value": 2949.8048053422,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700367200000,
+            "value": 3073.9859263003,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700370800000,
+            "value": 3186.1943444262,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700374400000,
+            "value": 3330.2554189011,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700378000000,
+            "value": 3523.399663137,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700381600000,
+            "value": 3695.6942142441,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700385200000,
+            "value": 3803.1679451123,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700388800000,
+            "value": 3896.7742780852,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700392400000,
+            "value": 3952.2347726346,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700396000000,
+            "value": 4013.489025427,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700399600000,
+            "value": 4021.0003065469,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700403200000,
+            "value": 3953.7514668936,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700406800000,
+            "value": 3941.061965185,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700410400000,
+            "value": 3859.1213843748,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700414000000,
+            "value": 3750.3848933217,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700417600000,
+            "value": 3670.4032175338,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700421200000,
+            "value": 3662.0918117289,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700424800000,
+            "value": 3686.4479319396,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700428400000,
+            "value": 3697.9662827702,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700432000000,
+            "value": 3651.5070235369,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700435600000,
+            "value": 3640.6928893762,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700439200000,
+            "value": 3652.027381514,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700442800000,
+            "value": 3585.9601634716,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700446400000,
+            "value": 3565.9959883068,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700450000000,
+            "value": 3530.7811703759,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700453600000,
+            "value": 3523.601757228,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700457200000,
+            "value": 3538.2021796663,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700460800000,
+            "value": 3587.231582542,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700464400000,
+            "value": 3660.8404425971,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700468000000,
+            "value": 3770.9110131867,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700471600000,
+            "value": 3928.4951033138,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700475200000,
+            "value": 4067.3007027616,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700478800000,
+            "value": 4208.8728813799,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700482400000,
+            "value": 4284.7951465147,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700486000000,
+            "value": 4407.9122763008,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700489600000,
+            "value": 4556.4169502878,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700493200000,
+            "value": 4630.306419018,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700496800000,
+            "value": 4699.1305213034,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700500400000,
+            "value": 4766.6026455235,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700504000000,
+            "value": 4815.6923003679,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700507600000,
+            "value": 4866.1237220247,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700511200000,
+            "value": 4936.4126700765,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700514800000,
+            "value": 5053.2929609868,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700518400000,
+            "value": 5254.63391677,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700522000000,
+            "value": 5466.2580416607,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700525600000,
+            "value": 5674.9343023846,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700529200000,
+            "value": 5869.2489930474,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700532800000,
+            "value": 6047.1343797745,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700536400000,
+            "value": 6258.5031725223,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700540000000,
+            "value": 6425.8898696077,
+            "options": { "color": "#FF9800" }
+          },
+          {
+            "title": "Signal",
+            "time": 1700543600000,
+            "value": 6542.0200030775,
+            "options": { "color": "#FF9800" }
+          }
+        ],
+        "options": { "color": "#FF9800", "overlay": false },
+        "title": "Signal",
+        "_plotKey": "Signal",
+        "_callsiteId": "#1"
+      },
+      "__labels__": {
+        "title": "__labels__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "label" } }],
+        "options": { "style": "label", "overlay": false }
+      },
+      "__lines__": {
+        "title": "__lines__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_line" } }],
+        "options": { "style": "drawing_line", "overlay": false }
+      },
+      "__boxes__": {
+        "title": "__boxes__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_box" } }],
+        "options": { "style": "drawing_box", "overlay": false }
+      },
+      "__linefills__": {
+        "title": "__linefills__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "linefill" } }],
+        "options": { "style": "linefill", "overlay": false }
+      },
+      "__polylines__": {
+        "title": "__polylines__",
+        "data": [
+          { "time": 1700000000000, "value": [], "options": { "style": "drawing_polyline" } }
+        ],
+        "options": { "style": "drawing_polyline", "overlay": false }
+      },
+      "__tables__": {
+        "title": "__tables__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "table" } }],
+        "options": { "style": "table", "overlay": true }
+      }
+    },
+    "strategy": null,
+    "alerts": [],
+    "warnings": []
+  }
+}

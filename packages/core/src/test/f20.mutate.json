@@ -1,0 +1,84 @@
+{
+  "cwd": "packages/core",
+  "test": "pnpm exec vitest run src/market/live src/chart/overlay src/portfolio/history",
+  "mutations": [
+    [
+      "replay-keeps-older-than-answer",
+      "src/market/live/replay.ts",
+      "    if (bar.openTime < first) continue;\n",
+      ""
+    ],
+    [
+      "replay-live-always-wins",
+      "src/market/live/replay.ts",
+      "} else if (bar.volume >= held.volume) {",
+      "} else {"
+    ],
+    [
+      "replay-tie-to-answer",
+      "src/market/live/replay.ts",
+      "} else if (bar.volume >= held.volume) {",
+      "} else if (bar.volume > held.volume) {"
+    ],
+    [
+      "replay-same-time-inserted",
+      "src/market/live/replay.ts",
+      "if (held === undefined || held.openTime !== bar.openTime) {",
+      "if (held === undefined || held.openTime >= bar.openTime) {"
+    ],
+    [
+      "replay-answer-not-copied",
+      "src/market/live/replay.ts",
+      "const out = fetched.map((candle) => ({ ...candle }));",
+      "const out = [...fetched];"
+    ],
+    [
+      "replay-inserted-not-copied",
+      "src/market/live/replay.ts",
+      "out.splice(at, 0, { ...bar });",
+      "out.splice(at, 0, bar);"
+    ],
+    [
+      "replay-replaced-not-copied",
+      "src/market/live/replay.ts",
+      "out[at] = { ...bar };",
+      "out[at] = bar;"
+    ],
+    [
+      "align-positive-only",
+      "src/chart/overlay/align.ts",
+      "return Number.isFinite(value) ? value : null;",
+      "return Number.isFinite(value) && value > 0 ? value : null;"
+    ],
+    [
+      "align-non-negative-only",
+      "src/chart/overlay/align.ts",
+      "return Number.isFinite(value) ? value : null;",
+      "return Number.isFinite(value) && value >= 0 ? value : null;"
+    ],
+    [
+      "align-not-finite-kept",
+      "src/chart/overlay/align.ts",
+      "return Number.isFinite(value) ? value : null;",
+      "return value;"
+    ],
+    [
+      "intraday-unknown-rate-as-one",
+      "src/portfolio/history/index.ts",
+      "const rate = bar === undefined ? undefined : rateToReporting(asset, slot);",
+      "const rate = bar === undefined ? undefined : (rateToReporting(asset, slot) ?? 1);"
+    ],
+    [
+      "intraday-rate-at-the-candle",
+      "src/portfolio/history/index.ts",
+      "const rate = bar === undefined ? undefined : rateToReporting(asset, slot);",
+      "const rate = bar === undefined ? undefined : rateToReporting(asset, bar.openTime);"
+    ],
+    [
+      "intraday-rate-ignored",
+      "src/portfolio/history/index.ts",
+      "          price: bar.close * rate,",
+      "          price: bar.close,"
+    ]
+  ]
+}

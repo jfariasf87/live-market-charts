@@ -1,0 +1,1167 @@
+{
+  "script": "chaikin-money-flow",
+  "pinets": "0.13.1",
+  "bars": { "count": 152, "spacingMs": 3600000, "walk": "syntheticBars" },
+  "declarationType": "indicator",
+  "inputsMeta": [
+    {
+      "id": "in_0",
+      "name": "Length",
+      "type": "int",
+      "defval": 20,
+      "varId": "length",
+      "title": "Length",
+      "display": "all",
+      "minval": 1
+    }
+  ],
+  "steps": [
+    { "label": "history", "bars": 150, "nowMs": 1700540000000, "error": null, "alerts": [] },
+    { "label": "tick 1", "bars": 151, "nowMs": 1700540060000, "error": null, "alerts": [] },
+    { "label": "tick 2", "bars": 151, "nowMs": 1700540120000, "error": null, "alerts": [] },
+    { "label": "tick 2 again", "bars": 151, "nowMs": 1700540120001, "error": null, "alerts": [] },
+    { "label": "tick 3", "bars": 151, "nowMs": 1700540180000, "error": null, "alerts": [] },
+    { "label": "close", "bars": 151, "nowMs": 1700543600000, "error": null, "alerts": [] },
+    { "label": "next bar", "bars": 152, "nowMs": 1700547200000, "error": null, "alerts": [] }
+  ],
+  "final": {
+    "pineVersion": 6,
+    "length": 152,
+    "indicator": {
+      "title": "Chaikin Money Flow",
+      "shorttitle": "",
+      "overlay": false,
+      "format": "inherit",
+      "precision": 10,
+      "scale": "points",
+      "max_bars_back": 0,
+      "timeframe": "",
+      "timeframe_gaps": true,
+      "explicit_plot_zorder": false,
+      "max_lines_count": 50,
+      "max_labels_count": 50,
+      "max_boxes_count": 50,
+      "calc_bars_count": 0,
+      "max_polylines_count": 50,
+      "dynamic_requests": false,
+      "behind_chart": true
+    },
+    "plots": {
+      "CMF": {
+        "data": [
+          {
+            "title": "CMF",
+            "time": 1700000000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700003600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700007200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700010800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700014400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700018000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700021600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700025200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700028800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700032400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700036000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700039600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700043200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700046800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700050400000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700054000000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700057600000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700061200000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700064800000,
+            "value": { "$num": "NaN" },
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700068400000,
+            "value": 0.10887084778958611,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700072000000,
+            "value": 0.09945068471152377,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700075600000,
+            "value": 0.1369618911219163,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700079200000,
+            "value": 0.035930372158550536,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700082800000,
+            "value": 0.025390514157761338,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700086400000,
+            "value": 0.009282701838043517,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700090000000,
+            "value": -0.052002349464836,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700093600000,
+            "value": 0.021827459800420303,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700097200000,
+            "value": 0.042983932747056634,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700100800000,
+            "value": 0.04456100603846088,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700104400000,
+            "value": -0.0289776139932287,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700108000000,
+            "value": -0.024940688244793844,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700111600000,
+            "value": -0.06455732037307847,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700115200000,
+            "value": -0.08580379981227182,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700118800000,
+            "value": -0.10493079765259022,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700122400000,
+            "value": -0.127306673223284,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700126000000,
+            "value": -0.12937547229438745,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700129600000,
+            "value": -0.05342845532290545,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700133200000,
+            "value": -0.10979721057312813,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700136800000,
+            "value": -0.12428230981175857,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700140400000,
+            "value": -0.117433976349369,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700144000000,
+            "value": -0.16993060934311535,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700147600000,
+            "value": -0.22518551183991056,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700151200000,
+            "value": -0.16605093572866306,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700154800000,
+            "value": -0.09285573288780165,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700158400000,
+            "value": -0.08868284328932838,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700162000000,
+            "value": -0.001712042301211387,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700165600000,
+            "value": -0.03433281025940398,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700169200000,
+            "value": 0.000359789288125974,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700172800000,
+            "value": 0.006059201878764802,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700176400000,
+            "value": 0.03899168129139092,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700180000000,
+            "value": 0.003697171549665765,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700183600000,
+            "value": -0.02009771282571083,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700187200000,
+            "value": 0.0027249041237164904,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700190800000,
+            "value": 0.057829294852863755,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700194400000,
+            "value": 0.11147583392818472,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700198000000,
+            "value": 0.12021533213987572,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700201600000,
+            "value": 0.09254438545269203,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700205200000,
+            "value": 0.14965614819021772,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700208800000,
+            "value": 0.19054518022932998,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700212400000,
+            "value": 0.18946670180253067,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700216000000,
+            "value": 0.26360724744566094,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700219600000,
+            "value": 0.24920093288165587,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700223200000,
+            "value": 0.2307280761026664,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700226800000,
+            "value": 0.18102197960388156,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700230400000,
+            "value": 0.11198397218735483,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700234000000,
+            "value": 0.07151031120319042,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700237600000,
+            "value": 0.12565324631716887,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700241200000,
+            "value": 0.10849353947623697,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700244800000,
+            "value": 0.11051310317870064,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700248400000,
+            "value": 0.09631980102068383,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700252000000,
+            "value": 0.12239239150610734,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700255600000,
+            "value": 0.25917044366667463,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700259200000,
+            "value": 0.20457219185305545,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700262800000,
+            "value": 0.1919849351985396,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700266400000,
+            "value": 0.06523990913650056,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700270000000,
+            "value": 0.028540135335871415,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700273600000,
+            "value": 0.03219161441229457,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700277200000,
+            "value": 0.04678599670116762,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700280800000,
+            "value": 0.011260991415044488,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700284400000,
+            "value": -0.05744873879615704,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700288000000,
+            "value": -0.10592337016277222,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700291600000,
+            "value": -0.040447691465843746,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700295200000,
+            "value": -0.0371783232829736,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700298800000,
+            "value": -0.03861016555669701,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700302400000,
+            "value": -0.03903836070784968,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700306000000,
+            "value": -0.03808708050931464,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700309600000,
+            "value": -0.08623425457220192,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700313200000,
+            "value": -0.08023013859226444,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700316800000,
+            "value": -0.07579063853427268,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700320400000,
+            "value": -0.0920192983665956,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700324000000,
+            "value": -0.12415328072866418,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700327600000,
+            "value": -0.11926430419882116,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700331200000,
+            "value": -0.10438469847006171,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700334800000,
+            "value": -0.06274573126482699,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700338400000,
+            "value": -0.01722448197968905,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700342000000,
+            "value": 0.011047186926666912,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700345600000,
+            "value": -0.024336350273164685,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700349200000,
+            "value": -0.0765671863329663,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700352800000,
+            "value": -0.08617194970575578,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700356400000,
+            "value": 0.014323252916750136,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700360000000,
+            "value": 0.024648496003981314,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700363600000,
+            "value": -0.018417864493189683,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700367200000,
+            "value": 0.001738485693510739,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700370800000,
+            "value": -0.021665414132160526,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700374400000,
+            "value": 0.02342904391728437,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700378000000,
+            "value": 0.03730333102718729,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700381600000,
+            "value": 0.016820521008605926,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700385200000,
+            "value": -0.02114680022208666,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700388800000,
+            "value": -0.046793206754516384,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700392400000,
+            "value": -0.03549061054926087,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700396000000,
+            "value": -0.03294708496414097,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700399600000,
+            "value": -0.08289799021935863,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700403200000,
+            "value": -0.12175865129782866,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700406800000,
+            "value": -0.18086907857083748,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700410400000,
+            "value": -0.2022126028387522,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700414000000,
+            "value": -0.1969227227499458,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700417600000,
+            "value": -0.16410150129429998,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700421200000,
+            "value": -0.09385343755366843,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700424800000,
+            "value": -0.04561796983256628,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700428400000,
+            "value": -0.08705803756338502,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700432000000,
+            "value": -0.0753387612443753,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700435600000,
+            "value": -0.07844637230268652,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700439200000,
+            "value": -0.1035561168624751,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700442800000,
+            "value": -0.06479890250245794,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700446400000,
+            "value": -0.0503280382356313,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700450000000,
+            "value": -0.06251461332138367,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700453600000,
+            "value": -0.08674147757487036,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700457200000,
+            "value": -0.04707274083985497,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700460800000,
+            "value": -0.04721210889152869,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700464400000,
+            "value": -0.0211799376696975,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700468000000,
+            "value": 0.02967445704356397,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700471600000,
+            "value": 0.05701027836373304,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700475200000,
+            "value": 0.1015152104907918,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700478800000,
+            "value": 0.09870641220742087,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700482400000,
+            "value": 0.07553577753661288,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700486000000,
+            "value": 0.09817376894044032,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700489600000,
+            "value": 0.0887594774898372,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700493200000,
+            "value": -0.049124691204252544,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700496800000,
+            "value": -0.031759161370258436,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700500400000,
+            "value": -0.029400497433319014,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700504000000,
+            "value": -0.0025534700787065187,
+            "options": { "color": "#F23645CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700507600000,
+            "value": 0.019600516490183344,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700511200000,
+            "value": 0.03700734514269527,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700514800000,
+            "value": 0.055610422468202775,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700518400000,
+            "value": 0.07488163276433307,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700522000000,
+            "value": 0.027541355626612335,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700525600000,
+            "value": 0.058643616798734415,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700529200000,
+            "value": 0.0974106853483819,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700532800000,
+            "value": 0.13375318755894958,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700536400000,
+            "value": 0.12847337261388425,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700540000000,
+            "value": 0.06328082494313718,
+            "options": { "color": "#089981CC" }
+          },
+          {
+            "title": "CMF",
+            "time": 1700543600000,
+            "value": 0.009959344370260328,
+            "options": { "color": "#089981CC" }
+          }
+        ],
+        "options": { "style": "style_columns", "color": "#F23645CC", "overlay": false },
+        "title": "CMF",
+        "_plotKey": "CMF",
+        "_callsiteId": "#0"
+      },
+      "Zero": {
+        "data": [
+          { "title": "Zero", "time": 1700000000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700003600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700007200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700010800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700014400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700018000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700021600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700025200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700028800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700032400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700036000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700039600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700043200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700046800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700050400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700054000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700057600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700061200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700064800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700068400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700072000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700075600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700079200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700082800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700086400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700090000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700093600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700097200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700100800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700104400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700108000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700111600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700115200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700118800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700122400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700126000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700129600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700133200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700136800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700140400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700144000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700147600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700151200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700154800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700158400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700162000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700165600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700169200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700172800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700176400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700180000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700183600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700187200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700190800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700194400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700198000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700201600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700205200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700208800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700212400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700216000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700219600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700223200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700226800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700230400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700234000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700237600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700241200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700244800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700248400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700252000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700255600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700259200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700262800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700266400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700270000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700273600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700277200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700280800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700284400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700288000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700291600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700295200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700298800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700302400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700306000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700309600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700313200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700316800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700320400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700324000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700327600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700331200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700334800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700338400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700342000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700345600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700349200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700352800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700356400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700360000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700363600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700367200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700370800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700374400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700378000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700381600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700385200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700388800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700392400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700396000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700399600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700403200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700406800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700410400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700414000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700417600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700421200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700424800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700428400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700432000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700435600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700439200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700442800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700446400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700450000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700453600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700457200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700460800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700464400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700468000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700471600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700475200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700478800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700482400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700486000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700489600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700493200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700496800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700500400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700504000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700507600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700511200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700514800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700518400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700522000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700525600000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700529200000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700532800000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700536400000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700540000000, "value": 0, "options": { "color": "#787B86" } },
+          { "title": "Zero", "time": 1700543600000, "value": 0, "options": { "color": "#787B86" } }
+        ],
+        "options": { "color": "#787B86", "style": "hline", "overlay": false },
+        "title": "Zero",
+        "_plotKey": "Zero",
+        "_callsiteId": "#1"
+      },
+      "__labels__": {
+        "title": "__labels__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "label" } }],
+        "options": { "style": "label", "overlay": false }
+      },
+      "__lines__": {
+        "title": "__lines__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_line" } }],
+        "options": { "style": "drawing_line", "overlay": false }
+      },
+      "__boxes__": {
+        "title": "__boxes__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "drawing_box" } }],
+        "options": { "style": "drawing_box", "overlay": false }
+      },
+      "__linefills__": {
+        "title": "__linefills__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "linefill" } }],
+        "options": { "style": "linefill", "overlay": false }
+      },
+      "__polylines__": {
+        "title": "__polylines__",
+        "data": [
+          { "time": 1700000000000, "value": [], "options": { "style": "drawing_polyline" } }
+        ],
+        "options": { "style": "drawing_polyline", "overlay": false }
+      },
+      "__tables__": {
+        "title": "__tables__",
+        "data": [{ "time": 1700000000000, "value": [], "options": { "style": "table" } }],
+        "options": { "style": "table", "overlay": true }
+      }
+    },
+    "strategy": null,
+    "alerts": [],
+    "warnings": []
+  }
+}

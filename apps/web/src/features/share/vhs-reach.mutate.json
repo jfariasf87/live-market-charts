@@ -1,0 +1,78 @@
+{
+  "cwd": "apps/web",
+  "filters": [
+    "src/styles/themes.test.ts",
+    "src/features/share/share.test.tsx",
+    "src/features/pine-editor/editorTheme.test.ts",
+    "src/features/pine-runtime/rules.test.ts",
+    "src/features/layout/layout.test.tsx"
+  ],
+  "mutations": [
+    [
+      "control: a comment reworded changes nothing",
+      "src/features/share/palette.ts",
+      "// The tape's (the VHS tokens in `apps/web/src/styles/app.css`).",
+      "// The tape's colours (the VHS tokens in `apps/web/src/styles/app.css`)."
+    ],
+    [
+      "a shared image in VHS has Dark's background",
+      "src/features/share/palette.ts",
+      "    background: 'rgb(12, 10, 6)',",
+      "    background: 'rgb(18, 22, 25)',"
+    ],
+    [
+      "a shared image in VHS has Dark's ink",
+      "src/features/share/palette.ts",
+      "    text: 'rgb(241, 236, 212)',",
+      "    text: 'rgb(235, 235, 240)',"
+    ],
+    [
+      "scripts read Dark's chart in VHS",
+      "src/features/pine-runtime/rules.ts",
+      "      return CHART_THEME_VHS;",
+      "      return CHART_THEME_DARK;"
+    ],
+    [
+      "scripts read Dark's background in VHS",
+      "src/features/pine-runtime/rules.ts",
+      "background: 0x16130bff };",
+      "background: 0x131722ff };"
+    ],
+    [
+      "the VHS editor is a light one",
+      "src/features/pine-editor/editorTheme.ts",
+      "const dark = theme !== 'light';",
+      "const dark = theme === 'dark';"
+    ],
+    [
+      "the VHS editor's syntax is Dark's",
+      "src/features/pine-editor/editorTheme.ts",
+      "  vhs: VHS_ROLES,",
+      "  vhs: DARK_ROLES,"
+    ],
+    [
+      "the VHS editor is built as Dark's",
+      "src/features/pine-editor/editorTheme.ts",
+      "  vhs: buildEditorTheme('vhs'),",
+      "  vhs: buildEditorTheme('dark'),"
+    ],
+    [
+      "a market compared in VHS takes DegenView's colours",
+      "src/app/theme.ts",
+      "return theme === 'vhs' ? TAPE_COMPARE : null;",
+      "return null;"
+    ],
+    [
+      "a market compared in Dark takes the tape's colours",
+      "src/app/theme.ts",
+      "return theme === 'vhs' ? TAPE_COMPARE : null;",
+      "return TAPE_COMPARE;"
+    ],
+    [
+      "the compare popover leaves the theme's colours out",
+      "src/features/layout/ComparePopover.tsx",
+      "      ...(palette === null ? {} : { palette }),\n",
+      ""
+    ]
+  ]
+}

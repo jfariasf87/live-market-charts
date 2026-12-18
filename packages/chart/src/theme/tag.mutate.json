@@ -1,0 +1,64 @@
+{
+  "cwd": "packages/chart",
+  "filters": [
+    "src/theme/theme.test.ts",
+    "src/series/series.test.ts",
+    "src/crosshair/crosshair.test.ts"
+  ],
+  "mutations": [
+    [
+      "control: a comment reworded changes nothing",
+      "src/theme/index.ts",
+      "/** How far apart two luminances read (WCAG 2's contrast ratio): 1 to 21. */",
+      "/** How far apart two luminances look (WCAG 2's contrast ratio): 1 to 21. */"
+    ],
+    [
+      "the ink is taken where white reads better",
+      "src/theme/index.ts",
+      "return contrast(behind, luminance(ink)) > contrast(behind, 1) ? own : WHITE;",
+      "return contrast(behind, luminance(ink)) < contrast(behind, 1) ? own : WHITE;"
+    ],
+    [
+      "the ink is always taken",
+      "src/theme/index.ts",
+      "return contrast(behind, luminance(ink)) > contrast(behind, 1) ? own : WHITE;",
+      "return own;"
+    ],
+    [
+      "a fill it cannot read is not printed white",
+      "src/theme/index.ts",
+      "if (own === undefined || ink === null || back === null) return WHITE;",
+      "if (own === undefined || ink === null) return back === null ? own : WHITE;"
+    ],
+    [
+      "an ink it cannot read is used",
+      "src/theme/index.ts",
+      "if (own === undefined || ink === null || back === null) return WHITE;",
+      "if (own === undefined || back === null) return WHITE;"
+    ],
+    [
+      "luminance weighs green as blue",
+      "src/theme/index.ts",
+      "return 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue);",
+      "return 0.2126 * linear(red) + 0.0722 * linear(green) + 0.7152 * linear(blue);"
+    ],
+    [
+      "the last price's tag stays white",
+      "src/series/paint.ts",
+      "ctx.fillStyle = tagInk(theme.palette, color);",
+      "ctx.fillStyle = '#ffffff';"
+    ],
+    [
+      "the crosshair's price tag ignores the theme",
+      "src/crosshair/index.ts",
+      "  ctx.fillStyle = frame.theme.palette.crosshairTag ?? TAG_FILL;\n  ctx.fillRect(left, y - half, width, height);",
+      "  ctx.fillStyle = TAG_FILL;\n  ctx.fillRect(left, y - half, width, height);"
+    ],
+    [
+      "the crosshair's time tag ignores the theme",
+      "src/crosshair/index.ts",
+      "  ctx.fillStyle = frame.theme.palette.crosshairTag ?? TAG_FILL;\n  ctx.fillRect(left, top, right - left, bottom - top);",
+      "  ctx.fillStyle = TAG_FILL;\n  ctx.fillRect(left, top, right - left, bottom - top);"
+    ]
+  ]
+}
