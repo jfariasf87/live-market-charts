@@ -1,16 +1,18 @@
 // The signed-in frame: the navigation, the banners and the page. On a desktop the navigation is a
 // sidebar of rows; on a tablet a rail of icons with their names under them; on a phone a bar of
 // tabs along the bottom with More for the rest and the account. The theme picker is at the bottom
-// of each: the sidebar's, the rail's and the More sheet's. Nothing needs hover, and every target is
+// of each: the sidebar's, the rail's and the More sheet's. A desktop's sidebar folds to the rail, and
+// back, with the button at its top. Nothing needs hover, and every target is
 // 44 px on a touch screen. The live socket runs while the frame is open, and the theme
 // follows the `theme` setting; in VHS the tape's layers lie over the frame.
 
 import { API_ROUTES } from '@md/protocol/rest';
 import { SETTINGS_DEFAULTS } from '@md/protocol/settings';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Ellipsis, LogOut, RefreshCw } from 'lucide-react';
+import { Ellipsis, LogOut, PanelLeftClose, PanelLeftOpen, RefreshCw } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { loginPath, signedOut } from '../auth/session.ts';
 import { describeError, useMessages } from '../i18n/index.ts';
@@ -102,13 +104,15 @@ function SidebarRow({ entry }: { readonly entry: FeatureNav }) {
   );
 }
 
-/** A place of the tablet's rail and the phone's bar: the icon over its name. */
+/** A place of the rail and the phone's bar: the icon over its name, sharing the room unless `fixed`. */
 function StackedLink({
   entry,
   compact,
+  fixed = false,
 }: {
   readonly entry: FeatureNav;
   readonly compact: boolean;
+  readonly fixed?: boolean;
 }) {
   const m = useMessages();
   const Icon = entry.icon;
@@ -117,7 +121,8 @@ function StackedLink({
       to={entry.to}
       className={({ isActive }) =>
         cx(
-          'flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[10px] leading-3',
+          'flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[10px] leading-3',
+          fixed ? 'flex-none' : 'flex-1',
           compact ? 'py-1' : 'py-2',
           isActive || entry.apart === true ? 'text-text' : 'text-text-secondary',
           !compact && isActive && 'bg-selected',
@@ -161,7 +166,34 @@ function SignOut({ layout }: { readonly layout: 'row' | 'stacked' }) {
   );
 }
 
-/** The desktop's sidebar. */
+/** Folds the desktop's sidebar to the rail, and back; it keeps the focus as the one gives way. */
+function MenuButton({ hidden }: { readonly hidden: boolean }) {
+  const m = useMessages();
+  const setMenuHidden = useAppStore((state) => state.setMenuHidden);
+  const label = hidden ? m.nav.showMenu : m.nav.hideMenu;
+  const Icon = hidden ? PanelLeftOpen : PanelLeftClose;
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={(event) => {
+        const frame = event.currentTarget.closest('[data-frame]');
+        flushSync(() => setMenuHidden(!hidden));
+        frame?.querySelector<HTMLElement>('[data-menu-button]')?.focus();
+      }}
+      data-menu-button=""
+      className={cx(
+        'flex shrink-0 items-center justify-center rounded-md text-text-secondary hover:bg-hover hover:text-text',
+        hidden ? 'min-h-11' : 'size-7 coarse:size-11',
+      )}
+    >
+      <Icon size={hidden ? 20 : 16} aria-hidden className="mirror-inline" />
+    </button>
+  );
+}
+
+/** The desktop's sidebar. One that holds an app's own panel stays: the rail has no place for it. */
 function Sidebar({
   entries,
   session,
@@ -176,10 +208,13 @@ function Sidebar({
       aria-label={m.nav.mainLabel}
       className="flex w-56 shrink-0 flex-col gap-4 overflow-y-auto border-e border-separator bg-background p-3"
     >
-      <p className="flex items-center gap-2 px-2.5">
-        <span className="app-name text-body font-semibold">{m.common.appName}</span>
-        {NameTag === undefined ? null : <NameTag />}
-      </p>
+      <div className="flex items-center gap-2 ps-2.5">
+        <p className="flex min-w-0 flex-1 items-center gap-2">
+          <span className="app-name text-body font-semibold">{m.common.appName}</span>
+          {NameTag === undefined ? null : <NameTag />}
+        </p>
+        {Panel === undefined ? <MenuButton hidden={false} /> : null}
+      </div>
       <div className="flex flex-1 flex-col gap-0.5">
         {entries.map((entry) => (
           <SidebarRow key={entry.to} entry={entry} />
@@ -199,13 +234,15 @@ function Sidebar({
   );
 }
 
-/** The tablet's rail. */
+/** The tablet's rail, and a desktop's while its sidebar is hidden (`folded`). */
 function Rail({
   entries,
   session,
+  folded,
 }: {
   readonly entries: readonly FeatureNav[];
   readonly session: boolean;
+  readonly folded: boolean;
 }) {
   const m = useMessages();
   return (
@@ -213,9 +250,10 @@ function Rail({
       aria-label={m.nav.mainLabel}
       className="flex w-18 shrink-0 flex-col gap-1 overflow-y-auto border-e border-separator bg-background p-1.5"
     >
+      {folded ? <MenuButton hidden /> : null}
       <div className="flex flex-1 flex-col gap-1">
         {entries.map((entry) => (
-          <StackedLink key={entry.to} entry={entry} compact={false} />
+          <StackedLink key={entry.to} entry={entry} compact={false} fixed={folded} />
         ))}
       </div>
       {session ? <SignOut layout="stacked" /> : null}
@@ -305,15 +343,19 @@ function FrameBody({
 }) {
   const layout = useLayout();
   const entries = navEntries(features);
-  const Notice = useExtensions().frameNotice;
+  const { frameNotice: Notice, sidebarPanel } = useExtensions();
+  const menuHidden = useAppStore((state) => state.menuHidden);
+  const folded = layout === 'desktop' && menuHidden && sidebarPanel === undefined;
   useAppSettings();
   return (
-    <div className="flex h-full flex-col bg-background">
+    <div data-frame="" className="flex h-full flex-col bg-background">
       {Notice === undefined ? null : <Notice />}
       <Banners />
       <div className="flex min-h-0 flex-1">
-        {layout === 'desktop' ? <Sidebar entries={entries} session={session} /> : null}
-        {layout === 'tablet' ? <Rail entries={entries} session={session} /> : null}
+        {layout === 'desktop' && !folded ? <Sidebar entries={entries} session={session} /> : null}
+        {layout === 'tablet' || folded ? (
+          <Rail entries={entries} session={session} folded={folded} />
+        ) : null}
         <main className="min-w-0 flex-1 overflow-auto bg-surface">
           <Outlet />
         </main>

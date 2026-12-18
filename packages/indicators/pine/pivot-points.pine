@@ -1,5 +1,5 @@
 //@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Pivot Points: support and resistance levels for each day, week, month, quarter or year, worked
 // out from the period before's high (H), low (L) and close (C) and drawn across the period.
 // Methods, the floor traders' levels as published:

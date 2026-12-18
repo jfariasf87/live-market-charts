@@ -232,8 +232,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const th: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: 'ยกเลิก',
     ok: 'ตกลง',
     dismiss: 'ปิด',
@@ -259,6 +259,8 @@ export const th: Messages = {
 
   nav: {
     mainLabel: 'หลัก',
+    hideMenu: 'ซ่อนเมนู',
+    showMenu: 'แสดงเมนู',
     chart: 'กราฟ',
     watchlist: 'รายการเฝ้าดู',
     alerts: 'การแจ้งเตือน',
@@ -325,7 +327,7 @@ export const th: Messages = {
   about: {
     tagline:
       'แดชบอร์ดตลาดที่โฮสต์เองและทำงานบนเบราว์เซอร์ สำหรับกราฟ ภาพวาด Pine Script การแจ้งเตือน เทรดจำลอง และติดตามพอร์ต',
-    licensedPrefix: 'market_dashboard เป็นซอฟต์แวร์เสรี เผยแพร่ภายใต้ ',
+    licensedPrefix: 'Live Market Charts เป็นซอฟต์แวร์เสรี เผยแพร่ภายใต้ ',
     gplOnlyName: 'สัญญาอนุญาตสาธารณะทั่วไปของกนู รุ่น 3.0 เท่านั้น',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: 'ซอร์สโค้ด',
@@ -347,10 +349,10 @@ export const th: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'market_dashboard สร้างขึ้นด้วยความรู้จาก DegenView ซึ่งเป็นโปรเจกต์ GPL-3.0-only อิสระ ตรรกะที่พอร์ตมาจาก DegenView มีหมายเหตุ “Ported from DegenView” ระบุไฟล์ต้นฉบับ อินดิเคเตอร์ที่มากับแอปเป็นโค้ด Pine ของโปรเจกต์นี้เอง โดย 20 ตัวและสคริปต์ตัวอย่างใช้ชื่อ การตั้งค่า และค่าเริ่มต้นเดียวกับสคริปต์ของ DegenView ที่มาแทนที่ และคำอธิบายของ EMA, RSI, Bollinger Bands และ Supertrend มาจาก DegenView',
+      'Live Market Charts สร้างขึ้นด้วยความรู้จาก DegenView ซึ่งเป็นโปรเจกต์ GPL-3.0-only อิสระ ตรรกะที่พอร์ตมาจาก DegenView มีหมายเหตุ “Ported from DegenView” ระบุไฟล์ต้นฉบับ อินดิเคเตอร์ที่มากับแอปเป็นโค้ด Pine ของโปรเจกต์นี้เอง โดย 20 ตัวและสคริปต์ตัวอย่างใช้ชื่อ การตั้งค่า และค่าเริ่มต้นเดียวกับสคริปต์ของ DegenView ที่มาแทนที่ และคำอธิบายของ EMA, RSI, Bollinger Bands และ Supertrend มาจาก DegenView',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'สัญญาอนุญาตสาธารณะทั่วไปของกนู รุ่น 3.0',
-    nonAffiliation: 'market_dashboard ไม่มีส่วนเกี่ยวข้องกับ TradingView, LuxAlgo หรือ DegenView',
+    nonAffiliation: 'Live Market Charts ไม่มีส่วนเกี่ยวข้องกับ TradingView, LuxAlgo หรือ DegenView',
   },
 
   settings: {

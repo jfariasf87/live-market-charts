@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/rsi.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Relative Strength Index: Wilder's momentum oscillator from 0 to 100, with overbought and
 // oversold reference levels.
 indicator("RSI", overlay = false)

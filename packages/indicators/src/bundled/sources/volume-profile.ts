@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/volume-profile.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Volume Profile: how much volume traded at each price over a range of bars, as rows beside the
 // candles with buying and selling apart; the point of control (the busiest row) and the value
 // area, the rows around it holding the chosen share of the range's volume. The range is the bars

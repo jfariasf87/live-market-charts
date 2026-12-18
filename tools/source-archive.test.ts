@@ -1,14 +1,14 @@
 // Tests for the deterministic ustar source archive writer (`tools/source-archive.ts`):
 // nested paths, exact 512-byte files, empty files, paths over 100 characters (ustar `prefix`),
 // unchanged binary bytes, determinism across runs, sorting, skipped missing files, the execute
-// bit of scripts, and error handling when git is unavailable.
+// bit of scripts, a download with no git history, and what it says when git is missing.
 
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, win32 } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { PRIVATE_FILES } from './private-files.ts';
 import {
   ARCHIVE_ROOT,
@@ -96,7 +96,7 @@ describe('source-archive tar writer', () => {
   const binaryWithCrlf = Buffer.from([0x00, 0x0d, 0x0a, 0xff, 0x7f, 0x42, 0x0d, 0x0a]);
 
   const files = new Map<string, Uint8Array>([
-    ['README.md', Buffer.from('# market_dashboard\r\n', 'utf8')],
+    ['README.md', Buffer.from('# Live Market Charts\r\n', 'utf8')],
     ['apps/web/src/empty.txt', Buffer.alloc(0)],
     ['apps/web/src/exact-512.bin', exact512],
     ['apps/web/src/nested/binary.dat', binaryWithCrlf],
@@ -171,7 +171,7 @@ describe('source-archive tar writer', () => {
     try {
       const git = (...args: string[]) => execFileSync('git', ['-C', repo, ...args], QUIET);
       git('init', '--quiet');
-      writeFileSync(join(repo, 'README.md'), '# market_dashboard\n');
+      writeFileSync(join(repo, 'README.md'), '# Live Market Charts\n');
       writeFileSync(join(repo, 'start.sh'), '#!/bin/sh\n');
       writeFileSync(join(repo, 'tool.sh'), '#!/bin/sh\n', { mode: 0o755 });
       git('add', 'README.md');
@@ -206,7 +206,7 @@ describe('source-archive tar writer', () => {
       execFileSync('git', ['-C', repo, 'init', '--quiet'], QUIET);
       mkdirSync(join(repo, 'notes'));
       mkdirSync(join(repo, 'tools'));
-      writeFileSync(join(repo, 'README.md'), '# market_dashboard\n');
+      writeFileSync(join(repo, 'README.md'), '# Live Market Charts\n');
       writeFileSync(join(repo, 'a.yaml'), 'a: 1\n# private:start\nb: 2\n# private:end\n');
       writeFileSync(join(repo, 'notes', 'plan.txt'), 'mine');
       writeFileSync(
@@ -219,7 +219,7 @@ describe('source-archive tar writer', () => {
       const archive = writeSourceArchive(repo, join(out, 'source.tgz'));
       const entries = readTar(gunzipSync(archive));
       expect(entries.map((entry) => [entry.fullName, entry.content.toString('utf8')])).toEqual([
-        [`${ARCHIVE_ROOT}/README.md`, '# market_dashboard\n'],
+        [`${ARCHIVE_ROOT}/README.md`, '# Live Market Charts\n'],
         [`${ARCHIVE_ROOT}/a.yaml`, 'a: 1\n'],
       ]);
     } finally {
@@ -239,20 +239,45 @@ describe('source-archive tar writer', () => {
     }
   });
 
-  it('reports a clear error when run outside a git checkout', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'md-no-git-'));
+  it('lists a download that is no git checkout by its own .gitignore, wherever it lies', () => {
+    const outer = mkdtempSync(join(tmpdir(), 'md-archive-outer-'));
+    const dir = join(outer, 'download');
     try {
-      let caught: unknown;
-      try {
-        listGitFiles(dir);
-      } catch (error) {
-        caught = error;
-      }
-      expect(caught).toBeInstanceOf(SourceArchiveError);
-      expect((caught as SourceArchiveError).kind).toBe('git_unavailable');
-      expect((caught as SourceArchiveError).message).toMatch(/git checkout/i);
+      mkdirSync(join(dir, 'dist'), { recursive: true });
+      writeFileSync(join(dir, '.gitignore'), 'dist/\n.env\n');
+      writeFileSync(join(dir, '.env'), 'SECRET=1\n');
+      writeFileSync(join(dir, 'dist', 'out.js'), 'built');
+      writeFileSync(join(dir, 'a.ts'), 'export {};\n');
+      expect(listGitFiles(dir).sort()).toEqual(['.gitignore', 'a.ts']);
+      const names = () =>
+        readTar(gunzipSync(writeSourceArchive(dir, join(dir, 'dist', 'source.tgz')))).map(
+          (entry) => entry.fullName,
+        );
+      expect(names()).toEqual([`${ARCHIVE_ROOT}/.gitignore`, `${ARCHIVE_ROOT}/a.ts`]);
+      // Unpacked inside somebody's repository, which ignores it.
+      execFileSync('git', ['-C', outer, 'init', '--quiet'], QUIET);
+      writeFileSync(join(outer, '.gitignore'), 'download/\n');
+      expect(names()).toEqual([`${ARCHIVE_ROOT}/.gitignore`, `${ARCHIVE_ROOT}/a.ts`]);
+      expect(readdirSync(dir).sort()).toEqual(['.env', '.gitignore', 'a.ts', 'dist']);
     } finally {
+      rmSync(outer, { recursive: true, force: true, maxRetries: 5 });
+    }
+  });
+
+  it('says what to do when git is missing', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'md-archive-no-git-'));
+    vi.stubEnv('PATH', dir);
+    let caught: unknown;
+    try {
+      listGitFiles(dir);
+    } catch (error) {
+      caught = error;
+    } finally {
+      vi.unstubAllEnvs();
       rmSync(dir, { recursive: true, force: true });
     }
+    expect(caught).toBeInstanceOf(SourceArchiveError);
+    expect((caught as SourceArchiveError).kind).toBe('git_unavailable');
+    expect((caught as SourceArchiveError).message).toContain('https://git-scm.com');
   });
 });

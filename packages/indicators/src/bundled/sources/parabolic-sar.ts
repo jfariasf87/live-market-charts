@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/parabolic-sar.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Parabolic SAR: Wilder's accelerating trailing stop drawn as dots below an uptrend and above a
 // downtrend, flipping sides when price crosses the stop.
 indicator("Parabolic SAR", overlay = true)

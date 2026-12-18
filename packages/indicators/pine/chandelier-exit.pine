@@ -1,5 +1,5 @@
 //@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Chandelier Exit: a trailing stop hung a multiple of the ATR below the highest high of a window
 // while long, or above the lowest low while short, flipping side when a close crosses the stop.
 // Method: Chuck LeBeau's chandelier exit (late 1990s; usual 22 bars and 3 times the ATR), as

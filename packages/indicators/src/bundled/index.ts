@@ -104,7 +104,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'A moving average that weights recent closes more. Defaults to 20 periods; any length from 1.',
     aliases: ['exponential moving average', 'moving average', 'ma'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'bollinger',
@@ -115,7 +115,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'A 20-period average with bands two standard deviations above and below. The bands widen when price is volatile and narrow when it is quiet. Bollinger Bands® is a registered trademark of John Bollinger.',
     aliases: ['bbands', 'bb', 'bollinger bands'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'supertrend',
@@ -126,7 +126,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Computes a Supertrend with an ATR length of 10 and a multiplier of 3, trailing below price in an uptrend and above price in a downtrend with markers where its direction flips.',
     aliases: ['trend flips', 'trend flip', 'reversal'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'ichimoku-cloud',
@@ -137,7 +137,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Computes Hosoda’s conversion and base lines from high-low midpoints and projects leading spans A and B forward by displacement minus one bars, filling the cloud between them by direction.',
     aliases: ['ichimoku kinko hyo', 'kumo', 'tenkan', 'kijun'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'parabolic-sar',
@@ -148,7 +148,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Plots a trailing stop as dots below an uptrend and above a downtrend, stepping faster with each new extreme up to the maximum acceleration factor and flipping sides when price crosses it.',
     aliases: ['psar', 'stop and reverse', 'sar'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'donchian-channels',
@@ -159,7 +159,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Tracks the highest high and lowest low across the lookback window with a shaded channel between them and a central midpoint line to highlight range bounds and breakouts.',
     aliases: ['donchian', 'turtle', 'price channel'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'keltner-channels',
@@ -170,7 +170,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Draws an exponential moving average of the chosen source flanked by upper and lower bands at a multiple of Wilder’s Average True Range, with the channel filled between the bands.',
     aliases: ['keltner', 'kc', 'atr bands'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'vwap',
@@ -182,7 +182,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Accumulates the volume-weighted average price from its anchor, with upper and lower bands a multiple of the volume-weighted standard deviation away. The anchor restarts it each session (the UTC day), week, month, quarter or year, or starts it once at a date you pick on the chart (an anchored VWAP). Bars with zero volume leave the running totals unchanged.',
     aliases: ['volume weighted average price', 'anchored vwap', 'avwap'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'moving-average',
@@ -210,7 +210,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
       'golden cross',
       'ma cross',
     ],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'pivot-points',
@@ -228,7 +228,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
       'fibonacci pivots',
       'support resistance',
     ],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'moving-average-ribbon',
@@ -239,7 +239,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Plots six moving averages of the selected type starting at the first length and increasing by equal steps, making trend expansion, alignment and compression easy to read.',
     aliases: ['ma ribbon', 'ema ribbon', 'guppy'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'williams-fractals',
@@ -250,7 +250,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Marks an up fractal above a bar whose high is strictly above the chosen number of highs on both sides, and a down fractal below a bar whose low is strictly below the surrounding lows, placed back on the fractal bar once confirmed.',
     aliases: ['fractal', 'swing high', 'swing low', 'pivot'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'linear-regression-bands',
@@ -261,7 +261,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Fits a least-squares line across the last N source values and places upper and lower bands a multiple of the residual standard deviation from it, shaded between the bands.',
     aliases: ['linreg', 'regression channel', 'least squares'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'big-trades',
@@ -272,7 +272,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       "Reads the shorter candles inside each bar (one-minute ones on a 5-minute chart, four-hour ones on a daily chart) and marks those that traded the most value, in about 5 bars in 100 by default: gray for buying, brown for selling, the area growing with the value, the largest with it written beside them. Up to 5 inner candles a bar, each is a disc of its own; longer bars add theirs up into one buying and one selling disc. What counts as big is judged on each chart's own timeframe. It is estimated from candles, not the exchange's single trades, and needs volume.",
     aliases: ['whale', 'large trades', 'volume spikes', 'bubbles'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'liquidity-heatmap',
@@ -283,7 +283,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Estimates the order book from the candles: orders left beyond each bar and, more, beyond each swing, fading with time and taken when price trades through them. Rows run from dark red for a little to white for the largest walls. It is a model, not the exchange’s book. It needs volume.',
     aliases: ['order book', 'heatmap', 'liquidity', 'walls', 'depth'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'volume-profile',
@@ -303,7 +303,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
       'poc',
       'value area',
     ],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'chandelier-exit',
@@ -314,7 +314,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Chuck LeBeau’s exit: while long, a stop a multiple of the Average True Range below the highest high of the window; while short, above the lowest low. A close beyond the stop turns it to the other side, with a marker and an alert.',
     aliases: ['chandelier', 'atr trailing stop', 'trailing stop', 'lebeau'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'williams-alligator',
@@ -325,7 +325,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Bill Williams’ Alligator: the 13, 8 and 5-bar smoothed averages of (high + low) / 2, shifted 8, 5 and 3 bars into the future. Tangled lines are a sleeping market; lines fanned out in order are a trend.',
     aliases: ['alligator', 'bill williams', 'jaw', 'teeth', 'lips', 'smma'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'market-structure',
@@ -346,7 +346,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
       'higher high',
       'dow theory',
     ],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'rsi',
@@ -357,7 +357,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       "Wilder's momentum oscillator, from 0 to 100, with the 70 and 30 levels drawn. Above 70 is conventionally overbought and below 30 oversold.",
     aliases: ['relative strength index', 'rsi 14'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'macd',
@@ -368,7 +368,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       "Appel's Moving Average Convergence Divergence: plots the spread between fast and slow EMAs, an EMA signal line over that spread, and a shaded histogram of their difference around zero.",
     aliases: ['moving average convergence divergence'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'stochastic',
@@ -379,7 +379,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       "Lane's Stochastic Oscillator scales where the close sits inside the recent high-low range from 0 to 100, smooths it into %K and %D, and shades the band between overbought and oversold levels.",
     aliases: ['stoch', 'stochastic oscillator', '%k', '%d'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'stochastic-rsi',
@@ -390,7 +390,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       "Chande and Kroll's StochRSI measures where Wilder's RSI sits within its own trailing high-low range, smoothed into %K and %D with 80, 50 and 20 reference levels.",
     aliases: ['stoch rsi', 'stochrsi'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'cci',
@@ -401,7 +401,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       "Lambert's Commodity Channel Index compares the source to its simple moving average scaled by 0.015 times the mean absolute deviation, with shaded reference levels at +100, 0 and -100.",
     aliases: ['commodity channel index'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'williams-r',
@@ -412,7 +412,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       "Larry Williams' %R oscillator expresses how far the close sits beneath the period's highest high as a percentage of the high-low range, with reference levels at -20, -50 and -80.",
     aliases: ['williams percent r', 'wpr', '%r'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'adx-dmi',
@@ -423,7 +423,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Computes Wilder-smoothed +DI and -DI directional lines and the smoothed ADX trend-strength line alongside a configurable trend threshold.',
     aliases: ['adx', 'dmi', 'directional movement index', 'average directional index'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'aroon',
@@ -434,7 +434,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Tracks how many bars have passed since the highest high and lowest low within the lookback window, scaled from 0 to 100 with reference lines at 70 and 30.',
     aliases: ['aroon up', 'aroon down', 'aroon oscillator'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'atr',
@@ -445,7 +445,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Smooths each bar’s true range with Wilder’s moving average to measure volatility, with a toggle to normalize the reading as a percentage of the closing price.',
     aliases: ['average true range', 'true range'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'obv',
@@ -456,7 +456,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Maintains a cumulative volume total that adds volume on higher closes, subtracts it on lower closes, and plots an exponential moving average as a signal line.',
     aliases: ['on balance volume'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'money-flow-index',
@@ -467,7 +467,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Sums positive and negative typical-price money flow over the lookback period to produce a 0 to 100 oscillator with overbought, midline and oversold levels.',
     aliases: ['mfi', 'volume rsi'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'chaikin-money-flow',
@@ -478,7 +478,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Sums close-location-weighted volume and divides by total volume over the chosen length, fluctuating around a zero line to show net buying or selling pressure.',
     aliases: ['cmf', 'chaikin'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'awesome-oscillator',
@@ -489,7 +489,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       "Bill Williams' Awesome Oscillator subtracts a slow SMA of hl2 from a fast SMA of hl2 and draws columns around zero coloured by whether each bar sits above the previous bar.",
     aliases: ['ao', 'bill williams'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'volatility-squeeze',
@@ -500,7 +500,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Orange dots mark a squeeze, Bollinger Bands inside Keltner Channels (20 bars, 2 deviations, 1.5 ATRs), or BandWidth at its six-month low; grey ones mark it released. The histogram is the close’s distance from the 20-bar average, brighter while it grows, to show which way the move goes. Bollinger Bands® is a registered trademark of John Bollinger.',
     aliases: ['squeeze', 'keltner squeeze', 'volatility contraction', 'coil'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'accumulation-distribution',
@@ -511,7 +511,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Marc Chaikin’s Accumulation/Distribution Line adds each bar’s volume times its money flow multiplier, from +1 for a close at the high to -1 for a close at the low. A rising line while price stalls hints at accumulation. It needs volume.',
     aliases: ['a/d', 'ad line', 'accumulation distribution line', 'adl', 'money flow', 'chaikin'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'chaikin-oscillator',
@@ -522,7 +522,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Marc Chaikin’s oscillator measures the momentum of the Accumulation/Distribution Line: its fast 3-bar EMA less its slow 10-bar EMA, around zero. It needs volume.',
     aliases: ['chaikin', 'chaikin a/d oscillator', 'cho'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'rate-of-change',
@@ -533,7 +533,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'The percentage change of the source over the last 10 bars, around zero; or, as Momentum, the same change in price.',
     aliases: ['roc', 'momentum', 'mom', 'price change'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'true-strength-index',
@@ -544,7 +544,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'William Blau’s TSI: the price change smoothed by a 25-bar and then a 13-bar EMA, over the absolute change smoothed the same way, times 100, with a 13-bar EMA as its signal. Crosses of the signal and of zero are its usual readings.',
     aliases: ['tsi', 'blau'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'relative-volume',
@@ -555,7 +555,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Columns of each bar’s volume over the average of the 20 bars before it, or, at the time of day, today’s volume so far over the average traded by the same time on the days before (UTC). Bars from 2 times the usual are coloured by their direction. It needs volume.',
     aliases: ['rvol', 'relative volume at time', 'volume ratio', 'unusual volume'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'divergence',
@@ -572,7 +572,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
       'bullish divergence',
       'bearish divergence',
     ],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
   makeIndicator({
     id: 'relative-strength',
@@ -583,7 +583,7 @@ export const BUNDLED_INDICATORS: readonly BundledIndicator[] = [
     description:
       'Divides the close by the benchmark’s close on the same bar (BTCUSDT unless another is chosen) and sets the ratio to 100 at the first bar both have, with a 50-bar average. Rising, this market does better than the benchmark; falling, worse.',
     aliases: ['comparative relative strength', 'price relative', 'ratio', 'rs line', 'versus'],
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
   }),
 ];
 

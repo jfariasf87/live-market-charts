@@ -290,7 +290,7 @@ export function createPushService(options: PushServiceOptions): PushService {
       }
 
       const payload: PushNotificationPayload = {
-        title: 'Market Dashboard',
+        title: 'Live Market Charts',
         body: 'Test notification',
         tag: `test-${deviceId}`,
         data: { url: '/alerts' },

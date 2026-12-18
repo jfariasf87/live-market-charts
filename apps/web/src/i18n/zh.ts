@@ -232,8 +232,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const zh: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: '取消',
     ok: '确定',
     dismiss: '忽略',
@@ -259,6 +259,8 @@ export const zh: Messages = {
 
   nav: {
     mainLabel: '主导航',
+    hideMenu: '隐藏菜单',
+    showMenu: '显示菜单',
     chart: '图表',
     watchlist: '自选列表',
     alerts: '提醒',
@@ -326,7 +328,7 @@ export const zh: Messages = {
   about: {
     tagline:
       '可自行托管的浏览器行情面板，提供图表、绘图、Pine Script、提醒、模拟交易和投资组合跟踪。',
-    licensedPrefix: 'market_dashboard 是自由软件，采用以下许可证：',
+    licensedPrefix: 'Live Market Charts 是自由软件，采用以下许可证：',
     gplOnlyName: 'GNU 通用公共许可证（仅限第 3 版）',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: '源代码',
@@ -348,10 +350,10 @@ export const zh: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'market_dashboard 借鉴了独立的 GPL-3.0-only 项目 DegenView。移植的逻辑带有「Ported from DegenView」标注和源文件名。内置指标是本项目原创的 Pine 脚本，其中 20 个指标及演示脚本沿用了所替代的 DegenView 脚本的名称、设置和默认值。EMA、RSI、布林带和超级趋势的说明来自 DegenView。',
+      'Live Market Charts 借鉴了独立的 GPL-3.0-only 项目 DegenView。移植的逻辑带有「Ported from DegenView」标注和源文件名。内置指标是本项目原创的 Pine 脚本，其中 20 个指标及演示脚本沿用了所替代的 DegenView 脚本的名称、设置和默认值。EMA、RSI、布林带和超级趋势的说明来自 DegenView。',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'GNU 通用公共许可证第 3 版',
-    nonAffiliation: 'market_dashboard 与 TradingView、LuxAlgo 或 DegenView 无关联。',
+    nonAffiliation: 'Live Market Charts 与 TradingView、LuxAlgo 或 DegenView 无关联。',
   },
 
   settings: {

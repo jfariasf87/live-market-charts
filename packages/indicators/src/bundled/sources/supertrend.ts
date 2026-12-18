@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/supertrend.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Supertrend: a trailing volatility band built from Wilder's ATR. The line sits below price in an
 // uptrend and above price in a downtrend, flipping side when the close crosses the active band.
 indicator("Supertrend", overlay = true)

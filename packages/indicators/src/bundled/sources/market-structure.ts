@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/market-structure.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Market Structure: the swing highs and lows, each labelled against the one before (HH higher high,
 // LH lower high, HL higher low, LL lower low); a dashed line where a close breaks the last swing,
 // labelled BOS (a break of structure, the trend going on) or CHoCH (a change of character, against

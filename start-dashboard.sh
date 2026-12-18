@@ -1,5 +1,5 @@
 #!/bin/sh
-# Starts Market Dashboard on Linux or macOS: installs what is missing, builds the web app, runs the
+# Starts Live Market Charts on Linux or macOS: installs what is missing, builds the web app, runs the
 # server and opens it in the browser. Press Ctrl+C to stop it. start-dashboard.bat does the same on
 # Windows: change the two together.
 #
@@ -19,7 +19,7 @@ say() {
 fail() {
   if [ $# -gt 0 ]; then say "$*" >&2; fi
   say '' >&2
-  say 'Something above failed, so Market Dashboard was not started.' >&2
+  say 'Something above failed, so Live Market Charts was not started.' >&2
   exit 1
 }
 
@@ -41,7 +41,7 @@ export MD_DATA_DIR MD_PORT MD_LOG_LEVEL
 command -v node >/dev/null 2>&1 || fail 'Node.js 24 is not installed: https://nodejs.org'
 node -e 'const [major, minor] = process.versions.node.split(".").map(Number);
 process.exit(major > 24 || (major === 24 && minor >= 11) ? 0 : 1);' ||
-  fail "Market Dashboard needs Node.js 24.11 or later, and this is $(node --version):" \
+  fail "Live Market Charts needs Node.js 24.11 or later, and this is $(node --version):" \
     'https://nodejs.org'
 command -v corepack >/dev/null 2>&1 ||
   fail 'corepack is missing; newer Node.js releases leave it out. Install it with:' \
@@ -64,7 +64,7 @@ trap - EXIT INT TERM
 
 url="http://127.0.0.1:$MD_PORT"
 say ''
-say "Market Dashboard: $url   (data: $MD_DATA_DIR)"
+say "Live Market Charts: $url   (data: $MD_DATA_DIR)"
 say 'Press Ctrl+C to stop it.'
 say ''
 

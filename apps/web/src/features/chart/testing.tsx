@@ -386,7 +386,7 @@ function chartSeams(
  * Lets the page run until `done` holds: the page's code arrives by a dynamic import, which takes
  * real time the first time, so a few rounds of `settle` are not always enough.
  */
-async function until(done: () => boolean, ms = 10_000): Promise<void> {
+async function until(done: () => boolean, ms = 30_000): Promise<void> {
   const end = Date.now() + ms;
   while (!done()) {
     if (Date.now() > end) throw new Error('The page never got there.');

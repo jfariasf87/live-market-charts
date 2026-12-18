@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/accumulation-distribution.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Accumulation/Distribution Line: a running total of each bar's volume weighted by where it closed
 // in its range, rising while closes sit near the highs and falling while they sit near the lows.
 // Method: Marc Chaikin's line (first called the Cumulative Money Flow Line), as StockCharts

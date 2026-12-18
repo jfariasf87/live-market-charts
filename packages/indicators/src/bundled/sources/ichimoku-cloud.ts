@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/ichimoku-cloud.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Ichimoku Cloud: Hosoda's conversion and base midpoints with leading spans A and B projected
 // forward to form a shaded trend cloud.
 indicator("Ichimoku Cloud", overlay = true)

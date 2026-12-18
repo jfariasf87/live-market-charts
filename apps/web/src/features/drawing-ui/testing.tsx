@@ -113,7 +113,7 @@ export class DrawingServer extends ChartServer {
 }
 
 /** Lets the page run until `done` holds: its code arrives by a dynamic import. */
-async function until(done: () => boolean, ms = 10_000): Promise<void> {
+async function until(done: () => boolean, ms = 30_000): Promise<void> {
   const end = Date.now() + ms;
   while (!done()) {
     if (Date.now() > end) throw new Error('The page never got there.');

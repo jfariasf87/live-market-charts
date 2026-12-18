@@ -2,7 +2,7 @@
 
 A self-hosted market dashboard that runs in your browser: live charts, drawings, Pine Script,
 alerts, paper trading and portfolio tracking. You run it on your own computer or server, it keeps
-your data there, and one password protects it. The app calls itself **Market Dashboard**.
+your data there, and one password protects it.
 
 ![Three charts in one layout, with Bollinger Bands, RSI, MACD and Supertrend, a compared market, and a watchlist](.github/images/charts.png)
 
@@ -29,9 +29,6 @@ _The prices in this picture are made-up sample data._
   light.
 
 ## Run it on your platform
-
-There are two ways to run it. Both open at <http://127.0.0.1:8080>, and the first time you open it
-you choose your password:
 
 | Way              | You need                       | Best for                                  |
 | ---------------- | ------------------------------ | ----------------------------------------- |
@@ -145,7 +142,7 @@ devices, free for personal use:
 
    **With the start script:** install Tailscale on that computer too, run
    `tailscale serve --bg 8080`, and set `MD_TRUST_PROXY=true` before you start the app.
-3. On your phone, open `https://market-dashboard.<your tailnet>.ts.net` (with the start script, your
+3. On your phone, open `https://live-market-charts.<your tailnet>.ts.net` (with the start script, your
    computer's own name in Tailscale) and sign in.
 4. Install it. On an iPhone or iPad, in Safari: Share → Add to Home Screen. On Android, in Chrome:
    the menu → Install app.

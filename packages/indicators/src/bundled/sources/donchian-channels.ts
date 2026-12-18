@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/donchian-channels.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Donchian Channels: highest high and lowest low over a rolling window, with their midpoint and a
 // shaded channel between the outer bands.
 indicator("Donchian Channels", overlay = true)

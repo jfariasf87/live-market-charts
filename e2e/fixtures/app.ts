@@ -1,4 +1,4 @@
-// Playwright test fixtures for market_dashboard (Q-01).
+// Playwright test fixtures for Live Market Charts (Q-01).
 // Every test gets its own server instance in fixture mode (`MD_MARKET_FIXTURE=1`,
 // `MD_TEST_HOOKS=1`) backed by a fresh temporary data directory, a local webhook receiver, and
 // a helper to sign in through `/login`.

@@ -39,7 +39,7 @@ RUN if [ ! -e .git ]; then git init -q; fi \
 
 FROM node:24-slim AS runtime
 
-LABEL org.opencontainers.image.title="market_dashboard" \
+LABEL org.opencontainers.image.title="Live Market Charts" \
       org.opencontainers.image.description="Self-hosted, browser-native market dashboard for charts, drawings, Pine Script, alerts, paper trading and portfolio tracking." \
       org.opencontainers.image.licenses="GPL-3.0-only"
 

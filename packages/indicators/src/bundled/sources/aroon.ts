@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/aroon.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Chande's Aroon oscillator: measures how recently the highest high and lowest low occurred over
 // the lookback window, scaled from 0 to 100 with 70 and 30 reference levels.
 indicator("Aroon", overlay = false)

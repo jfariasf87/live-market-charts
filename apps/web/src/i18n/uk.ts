@@ -243,8 +243,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const uk: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: 'Скасувати',
     ok: 'Гаразд',
     dismiss: 'Приховати',
@@ -270,6 +270,8 @@ export const uk: Messages = {
 
   nav: {
     mainLabel: 'Головне меню',
+    hideMenu: 'Приховати меню',
+    showMenu: 'Показати меню',
     chart: 'Графік',
     watchlist: 'Список спостереження',
     alerts: 'Сповіщення',
@@ -360,7 +362,7 @@ export const uk: Messages = {
   about: {
     tagline:
       'Панель ринків, яку ви розміщуєте самі й відкриваєте в браузері: графіки, малюнки, Pine Script, сповіщення, симуляція торгівлі та облік портфеля.',
-    licensedPrefix: 'market_dashboard — вільне програмне забезпечення за ліцензією ',
+    licensedPrefix: 'Live Market Charts — вільне програмне забезпечення за ліцензією ',
     gplOnlyName: 'GNU General Public License v3.0 only',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: 'Вихідний код',
@@ -383,10 +385,10 @@ export const uk: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'market_dashboard створено на основі знань про DegenView — незалежний проєкт під GPL-3.0-only. Логіка, перенесена з DegenView, має примітку «Ported from DegenView» з назвою вихідного файлу. Вбудовані індикатори — власний код Pine цього проєкту: 20 із них і демонстраційні скрипти зберігають назви, налаштування та типові значення скриптів DegenView, які вони замінили, а описи EMA, RSI, Bollinger Bands і Supertrend узято з DegenView.',
+      'Live Market Charts створено на основі знань про DegenView — незалежний проєкт під GPL-3.0-only. Логіка, перенесена з DegenView, має примітку «Ported from DegenView» з назвою вихідного файлу. Вбудовані індикатори — власний код Pine цього проєкту: 20 із них і демонстраційні скрипти зберігають назви, налаштування та типові значення скриптів DegenView, які вони замінили, а описи EMA, RSI, Bollinger Bands і Supertrend узято з DegenView.',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'GNU General Public License v3.0',
-    nonAffiliation: 'market_dashboard не пов’язаний із TradingView, LuxAlgo чи DegenView.',
+    nonAffiliation: 'Live Market Charts не пов’язаний із TradingView, LuxAlgo чи DegenView.',
   },
 
   settings: {

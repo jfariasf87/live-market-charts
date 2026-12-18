@@ -21,7 +21,7 @@ export default defineConfig({
       injectRegister: false,
       includeManifestIcons: false,
       manifest: {
-        name: 'Market Dashboard',
+        name: 'Live Market Charts',
         short_name: 'Markets',
         description: 'Self-hosted market charts, drawings, Pine Script and alerts.',
         start_url: '/chart',

@@ -41,13 +41,13 @@ describe('service worker push and click handlers', () => {
     });
 
     expect(parsePushPayload('plain text alert')).toEqual({
-      title: 'Market Dashboard',
+      title: 'Live Market Charts',
       body: 'plain text alert',
       url: '/alerts',
     });
 
     expect(parsePushPayload(null)).toEqual({
-      title: 'Market Dashboard',
+      title: 'Live Market Charts',
       body: 'Alert triggered',
       url: '/alerts',
     });

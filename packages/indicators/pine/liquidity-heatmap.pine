@@ -1,5 +1,5 @@
 //@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Liquidity Heatmap: where resting orders likely wait, as rows of dots behind the candles, dark
 // red where a little waits, through orange and amber, to white where the most does.
 // Scripts cannot read the exchange's order book, so this estimates it from the candles:

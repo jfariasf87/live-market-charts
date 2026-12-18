@@ -100,13 +100,12 @@ function localizedDescription(entry: CatalogEntry, m: Messages): string {
   return entry.description;
 }
 
-/** The author the catalog gives this project's own indicators: its code name. */
-const PROJECT_AUTHOR = 'market_dashboard';
+/** The author the catalog gives this project's own indicators. */
+const PROJECT_AUTHOR = 'Live Market Charts';
 
 /**
  * Who wrote `entry`, as the picker says it: "you" for the person's own scripts, and the app's name
- * for the project's own (Chartrooms online, Market Dashboard in the personal app), never its code
- * name. An indicator credited to anyone else keeps their name.
+ * for the project's own, which the online site calls by its own name. An indicator credited to anyone else keeps their name.
  */
 function localizedAuthor(entry: CatalogEntry, m: Messages): string {
   if (entry.origin === 'script') return m.indicators.meta.authorYou;

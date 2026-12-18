@@ -1,11 +1,11 @@
 # Notices
 
-market_dashboard, Copyright © 2026 jfariasf87, is licensed under the GNU General Public License v3.0
+Live Market Charts, Copyright © 2026 jfariasf87, is licensed under the GNU General Public License v3.0
 only (`GPL-3.0-only`); see [LICENSE](LICENSE).
 
 ## DegenView
 
-market_dashboard was built with knowledge of DegenView, an independent GPL-3.0-only project,
+Live Market Charts was built with knowledge of DegenView, an independent GPL-3.0-only project,
 <https://github.com/degenview/degenview>, Copyright the DegenView authors (its repository names no
 other copyright holder). Logic was ported from DegenView into TypeScript, and changed for this app,
 from 2026-11-21 on, reading DegenView as of 2026-11-20, commit
@@ -25,7 +25,7 @@ DegenView contributed to them:
 - EMA, RSI, Bollinger Bands and Supertrend take DegenView's defaults, and their catalog
   descriptions are DegenView's words (`src/model/indicators/catalog.rs`).
 
-market_dashboard is not affiliated with DegenView or with TradingView.
+Live Market Charts is not affiliated with DegenView or with TradingView.
 
 ## Trademarks
 
@@ -42,7 +42,7 @@ ours, built from the fork <https://github.com/jfariasf87/PineTS> at the tag
 source under the same license. The changes, with their dates and what each is for, are that
 tag's commits after `v0.14.0`. Section 13 of the
 GPL-3.0 and of the AGPL-3.0 allows combining it with this GPL-3.0-only program; the AGPL's terms,
-including its network clause, apply to the PineTS part of the combined work. market_dashboard is not
+including its network clause, apply to the PineTS part of the combined work. Live Market Charts is not
 affiliated with LuxAlgo.
 
 ## Fonts
@@ -52,7 +52,7 @@ affiliated with LuxAlgo.
 
 ## Distribution
 
-Running market_dashboard for yourself is not distribution. Anyone who distributes the image or the
+Running Live Market Charts for yourself is not distribution. Anyone who distributes the image or the
 code must provide the complete corresponding source, which this repository holds whole. Because
 PineTS is AGPL-3.0-only, anyone who lets others use the app over a network must offer them that
 source too; the app's About page offers it.

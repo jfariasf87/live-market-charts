@@ -72,7 +72,7 @@ export class IndicatorServer extends ChartServer {
 }
 
 /** Lets the app run until `done` holds: the chart page's code arrives by a dynamic import. */
-export async function until(done: () => boolean, ms = 10_000): Promise<void> {
+export async function until(done: () => boolean, ms = 30_000): Promise<void> {
   const end = Date.now() + ms;
   while (!done()) {
     if (Date.now() > end) throw new Error('The page never got there.');

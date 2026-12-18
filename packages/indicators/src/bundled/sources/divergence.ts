@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/divergence.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Divergence: where price and an oscillator disagree between two swings. Regular bullish: price
 // makes a lower low and the oscillator a higher low; regular bearish: a higher high against a lower
 // high. Hidden bullish: a higher low against a lower low; hidden bearish: a lower high against a

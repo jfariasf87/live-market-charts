@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/linear-regression-bands.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Linear Regression Bands: least-squares line over the trailing window with bands placed at a
 // multiple of the root-mean-square residual above and below it.
 indicator("Linear Regression Bands", overlay = true)

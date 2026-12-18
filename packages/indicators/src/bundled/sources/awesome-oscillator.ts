@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/awesome-oscillator.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Awesome Oscillator: difference between a fast and a slow simple moving average of the bar
 // midpoint, coloured by whether each bar rises above the prior one.
 indicator("Awesome Oscillator", overlay = false)

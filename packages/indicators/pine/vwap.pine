@@ -1,5 +1,5 @@
 //@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // VWAP: volume-weighted average price from an anchor, with upper and lower bands at a multiple of
 // the volume-weighted standard deviation. The anchor restarts it each session (the UTC day), week
 // (from Monday, UTC), month, quarter or year, or starts it once at a date picked on the chart: the

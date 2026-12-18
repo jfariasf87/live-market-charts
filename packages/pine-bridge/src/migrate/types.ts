@@ -3,7 +3,7 @@ export type OriginalRef =
   | { readonly kind: 'bundled'; readonly id: string }
   | { readonly kind: 'demo'; readonly name: string };
 
-/** A DegenView script market_dashboard shipped, as the migration table holds it. */
+/** A DegenView script Live Market Charts shipped, as the migration table holds it. */
 export interface DegenViewScript {
   readonly original: OriginalRef;
   /** `[DegenView's id, ours in the original]` for each output that had a style row. */

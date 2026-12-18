@@ -14,7 +14,8 @@ export default defineConfig({
     passWithNoTests: true,
     // Page tests render the whole app, and the indicator tests run the real Pine engine: alone
     // each takes a second or two, but in the full check, beside every other project's tests,
-    // they need more than Vitest's 5 s default.
-    testTimeout: 20_000,
+    // they need more than Vitest's 5 s default, and the first of a file more still: a page's code is
+    // compiled when it is first asked for.
+    testTimeout: 60_000,
   },
 });

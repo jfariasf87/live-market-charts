@@ -231,8 +231,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const it: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: 'Annulla',
     ok: 'OK',
     dismiss: 'Ignora',
@@ -258,6 +258,8 @@ export const it: Messages = {
 
   nav: {
     mainLabel: 'Principale',
+    hideMenu: 'Nascondi il menu',
+    showMenu: 'Mostra il menu',
     chart: 'Grafico',
     watchlist: 'Lista di osservazione',
     alerts: 'Avvisi',
@@ -329,7 +331,7 @@ export const it: Messages = {
   about: {
     tagline:
       'Dashboard di mercato da ospitare sul tuo server e usare nel browser, con grafici, disegni, Pine Script, avvisi, trading simulato e monitoraggio del portafoglio.',
-    licensedPrefix: 'market_dashboard è un software libero distribuito con la ',
+    licensedPrefix: 'Live Market Charts è un software libero distribuito con la ',
     gplOnlyName: 'Licenza pubblica generale GNU, solo versione 3.0',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: 'Codice sorgente',
@@ -352,10 +354,10 @@ export const it: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'market_dashboard è stato sviluppato a partire dalle conoscenze di DegenView, un progetto indipendente con licenza GPL-3.0-only. La logica adattata da DegenView reca la nota «Ported from DegenView» con il nome del file sorgente. Gli indicatori inclusi sono script Pine originali del progetto. Venti di questi e gli script dimostrativi mantengono nomi, impostazioni e valori predefiniti degli script DegenView che sostituiscono. Le descrizioni di EMA, RSI, bande di Bollinger e Supertrend provengono da DegenView.',
+      'Live Market Charts è stato sviluppato a partire dalle conoscenze di DegenView, un progetto indipendente con licenza GPL-3.0-only. La logica adattata da DegenView reca la nota «Ported from DegenView» con il nome del file sorgente. Gli indicatori inclusi sono script Pine originali del progetto. Venti di questi e gli script dimostrativi mantengono nomi, impostazioni e valori predefiniti degli script DegenView che sostituiscono. Le descrizioni di EMA, RSI, bande di Bollinger e Supertrend provengono da DegenView.',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'Licenza pubblica generale GNU v3.0',
-    nonAffiliation: 'market_dashboard non è affiliato a TradingView, LuxAlgo o DegenView.',
+    nonAffiliation: 'Live Market Charts non è affiliato a TradingView, LuxAlgo o DegenView.',
   },
 
   settings: {

@@ -232,8 +232,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const hi: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: 'रद्द करें',
     ok: 'ठीक है',
     dismiss: 'बंद करें',
@@ -259,6 +259,8 @@ export const hi: Messages = {
 
   nav: {
     mainLabel: 'मुख्य',
+    hideMenu: 'मेन्यू छिपाएँ',
+    showMenu: 'मेन्यू दिखाएँ',
     chart: 'चार्ट',
     watchlist: 'वॉचलिस्ट',
     alerts: 'अलर्ट',
@@ -325,7 +327,7 @@ export const hi: Messages = {
   about: {
     tagline:
       'अपने सर्वर पर होस्ट किया जाने वाला ब्राउज़र-आधारित मार्केट डैशबोर्ड। चार्ट, ड्रॉइंग, Pine Script, अलर्ट, पेपर ट्रेडिंग और पोर्टफ़ोलियो ट्रैकिंग के लिए।',
-    licensedPrefix: 'market_dashboard मुफ़्त सॉफ़्टवेयर है और इसका लाइसेंस है ',
+    licensedPrefix: 'Live Market Charts मुफ़्त सॉफ़्टवेयर है और इसका लाइसेंस है ',
     gplOnlyName: 'GNU जनरल पब्लिक लाइसेंस, केवल वर्शन 3.0',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: 'सोर्स कोड',
@@ -348,10 +350,10 @@ export const hi: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'market_dashboard बनाते समय स्वतंत्र GPL-3.0-only प्रोजेक्ट DegenView से जानकारी ली गई। DegenView से पोर्ट किए गए लॉजिक पर “Ported from DegenView” नोट और मूल फ़ाइल का नाम है। बिल्ट-इन इंडिकेटर इस प्रोजेक्ट की अपनी Pine स्क्रिप्ट हैं। इनमें से 20 इंडिकेटर और डेमो स्क्रिप्ट उन DegenView स्क्रिप्ट के नाम, सेटिंग्स और डिफ़ॉल्ट वैल्यू रखते हैं जिनकी जगह ये आए हैं। EMA, RSI, Bollinger Bands और Supertrend के विवरण DegenView से हैं।',
+      'Live Market Charts बनाते समय स्वतंत्र GPL-3.0-only प्रोजेक्ट DegenView से जानकारी ली गई। DegenView से पोर्ट किए गए लॉजिक पर “Ported from DegenView” नोट और मूल फ़ाइल का नाम है। बिल्ट-इन इंडिकेटर इस प्रोजेक्ट की अपनी Pine स्क्रिप्ट हैं। इनमें से 20 इंडिकेटर और डेमो स्क्रिप्ट उन DegenView स्क्रिप्ट के नाम, सेटिंग्स और डिफ़ॉल्ट वैल्यू रखते हैं जिनकी जगह ये आए हैं। EMA, RSI, Bollinger Bands और Supertrend के विवरण DegenView से हैं।',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'GNU जनरल पब्लिक लाइसेंस वर्शन 3.0',
-    nonAffiliation: 'market_dashboard का TradingView, LuxAlgo या DegenView से कोई संबंध नहीं है।',
+    nonAffiliation: 'Live Market Charts का TradingView, LuxAlgo या DegenView से कोई संबंध नहीं है।',
   },
 
   settings: {

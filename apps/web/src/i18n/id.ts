@@ -232,8 +232,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const id: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: 'Batal',
     ok: 'Oke',
     dismiss: 'Tutup',
@@ -259,6 +259,8 @@ export const id: Messages = {
 
   nav: {
     mainLabel: 'Utama',
+    hideMenu: 'Sembunyikan menu',
+    showMenu: 'Tampilkan menu',
     chart: 'Grafik',
     watchlist: 'Daftar pantauan',
     alerts: 'Peringatan',
@@ -328,7 +330,7 @@ export const id: Messages = {
   about: {
     tagline:
       'Dasbor pasar yang di-host sendiri dan berjalan di browser untuk grafik, gambar, Pine Script, peringatan, simulasi trading, dan pelacakan portofolio.',
-    licensedPrefix: 'market_dashboard adalah perangkat lunak bebas yang dilisensikan di bawah ',
+    licensedPrefix: 'Live Market Charts adalah perangkat lunak bebas yang dilisensikan di bawah ',
     gplOnlyName: 'Lisensi Publik Umum GNU v3.0 saja',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: 'Kode sumber',
@@ -351,11 +353,11 @@ export const id: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'market_dashboard dibangun dengan pengetahuan dari DegenView, proyek GPL-3.0-only yang independen. Logika yang di-port dari DegenView membawa catatan “Ported from DegenView” yang menyebut file sumbernya. Indikator bawaan adalah Pine milik proyek ini sendiri: 20 di antaranya dan skrip demo mempertahankan nama, pengaturan, dan nilai bawaan skrip DegenView yang mereka gantikan, dan deskripsi EMA, RSI, Bollinger Bands, dan Supertrend berasal dari DegenView.',
+      'Live Market Charts dibangun dengan pengetahuan dari DegenView, proyek GPL-3.0-only yang independen. Logika yang di-port dari DegenView membawa catatan “Ported from DegenView” yang menyebut file sumbernya. Indikator bawaan adalah Pine milik proyek ini sendiri: 20 di antaranya dan skrip demo mempertahankan nama, pengaturan, dan nilai bawaan skrip DegenView yang mereka gantikan, dan deskripsi EMA, RSI, Bollinger Bands, dan Supertrend berasal dari DegenView.',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'Lisensi Publik Umum GNU v3.0',
     nonAffiliation:
-      'market_dashboard tidak berafiliasi dengan TradingView, LuxAlgo, maupun DegenView.',
+      'Live Market Charts tidak berafiliasi dengan TradingView, LuxAlgo, maupun DegenView.',
   },
 
   settings: {

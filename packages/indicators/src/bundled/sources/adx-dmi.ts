@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/adx-dmi.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Wilder's Directional Movement Index (+DI, -DI) and Average Directional Index (ADX) with a trend
 // strength threshold line.
 indicator("ADX / DMI", overlay = false)

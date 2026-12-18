@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/true-strength-index.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // True Strength Index: momentum smoothed twice, from -100 to +100, with a signal line.
 // Method: William Blau's TSI (Technical Analysis of Stocks & Commodities, 1991), as StockCharts
 // documents it: 100 x the double-smoothed price change over the double-smoothed absolute price

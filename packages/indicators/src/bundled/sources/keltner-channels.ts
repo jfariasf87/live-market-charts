@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/keltner-channels.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Keltner Channels: an exponential moving average flanked by bands spaced by a multiple of
 // Wilder's Average True Range.
 indicator("Keltner Channels", overlay = true)

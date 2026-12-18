@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/relative-strength.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Relative Strength: this market against a benchmark, as the ratio of their closes set to 100 at
 // the first bar both have, with its moving average. Rising, this market is doing better than the
 // benchmark; falling, worse, whichever way both move.

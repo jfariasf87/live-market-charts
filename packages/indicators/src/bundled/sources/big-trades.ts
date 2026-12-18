@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/big-trades.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Big Trades: the intrabars (the shorter candles inside each bar) that traded far more value than
 // usual, as discs at the price they traded around. A disc's area grows with the value, so one
 // twice as large covers twice the ground, and the largest carry their value beside them ($16.4M).

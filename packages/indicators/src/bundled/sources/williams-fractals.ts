@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/williams-fractals.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Williams Fractals: marks local swing highs and lows whose extreme strictly exceeds the bars on
 // both sides, offset back onto the fractal bar once confirmed.
 indicator("Williams Fractals", overlay = true)

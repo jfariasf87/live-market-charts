@@ -232,8 +232,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const en = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: 'Cancel',
     ok: 'OK',
     dismiss: 'Dismiss',
@@ -259,6 +259,8 @@ export const en = {
 
   nav: {
     mainLabel: 'Main',
+    hideMenu: 'Hide the menu',
+    showMenu: 'Show the menu',
     chart: 'Chart',
     watchlist: 'Watchlist',
     alerts: 'Alerts',
@@ -328,7 +330,7 @@ export const en = {
   about: {
     tagline:
       'A self-hosted, browser-native market dashboard for charts, drawings, Pine Script, alerts, paper trading and portfolio tracking.',
-    licensedPrefix: 'market_dashboard is free software licensed under the ',
+    licensedPrefix: 'Live Market Charts is free software licensed under the ',
     gplOnlyName: 'GNU General Public License v3.0 only',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: 'Source',
@@ -351,10 +353,10 @@ export const en = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'market_dashboard was built with knowledge of DegenView, an independent GPL-3.0-only project. Logic ported from DegenView carries a “Ported from DegenView” note naming the source file. The bundled indicators are this project’s own Pine: 20 of them and the demo scripts keep the names, settings and defaults of DegenView’s scripts they replaced, and the descriptions of EMA, RSI, Bollinger Bands and Supertrend are DegenView’s.',
+      'Live Market Charts was built with knowledge of DegenView, an independent GPL-3.0-only project. Logic ported from DegenView carries a “Ported from DegenView” note naming the source file. The bundled indicators are this project’s own Pine: 20 of them and the demo scripts keep the names, settings and defaults of DegenView’s scripts they replaced, and the descriptions of EMA, RSI, Bollinger Bands and Supertrend are DegenView’s.',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'GNU General Public License v3.0',
-    nonAffiliation: 'market_dashboard is not affiliated with TradingView, LuxAlgo or DegenView.',
+    nonAffiliation: 'Live Market Charts is not affiliated with TradingView, LuxAlgo or DegenView.',
   },
 
   settings: {

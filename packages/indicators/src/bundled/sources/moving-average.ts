@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/moving-average.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Moving Average: one moving average of the chosen kind and length, and a second one for its
 // crosses, marked where the first crosses above or below it.
 // Methods: SMA, EMA, WMA and Wilder's RMA (J. Welles Wilder Jr., New Concepts in Technical Trading

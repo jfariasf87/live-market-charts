@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/obv.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Granville's On-Balance Volume: cumulative volume signed by close-to-close direction, paired with
 // an exponential moving average signal line.
 indicator("OBV", overlay = false)

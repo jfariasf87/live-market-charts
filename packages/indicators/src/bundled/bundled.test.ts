@@ -84,7 +84,7 @@ const DEGEN_VIEW_SHA256: Readonly<Record<(typeof DEGEN_VIEW_IDS)[number], string
 
 /** The second line of every original bundled script, after `//@version=6`. */
 const ORIGINAL_HEADER =
-  '// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.';
+  '// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.';
 
 function simpleCandle(index: number, close: number, high: number, low: number): Candle {
   return {

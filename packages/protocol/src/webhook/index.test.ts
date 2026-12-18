@@ -32,7 +32,7 @@ const fields = {
   method: 'POST',
   headers: [
     { name: 'Authorization', value: 'Bearer {{secret}}' },
-    { name: 'X-Source', value: 'market-dashboard' },
+    { name: 'X-Source', value: 'live-market-charts' },
   ],
   bodyTemplate: '{"content":"{{message}}","ticker":"{{ticker}}","price":{{close}}}',
   isJson: true,

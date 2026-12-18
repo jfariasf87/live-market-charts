@@ -2,7 +2,7 @@
 import { zoneClock, zonedTimestamp } from '@md/core/format';
 
 /** The application name written in the exported image's footer. */
-export const APP_NAME = 'Market Dashboard';
+export const APP_NAME = 'Live Market Charts';
 
 /** Fallback name when a layout name contains only characters stripped for file-system safety. */
 const FALLBACK_NAME = 'Layout';

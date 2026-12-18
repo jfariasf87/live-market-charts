@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/relative-volume.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Relative Volume: volume as a multiple of what is usual, as columns coloured by the bar's direction
 // where it reaches the High level. Against the average: the bar's volume over the average of the
 // bars before it. At the time of day: the volume traded so far today (UTC) over the average traded

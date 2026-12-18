@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { SESSION_KEY } from '../auth/session.ts';
 import type { Feature } from './feature.ts';
 import { SETTINGS_KEY } from './settings.ts';
+import { rememberedMenuHidden, useAppStore } from './store.ts';
 import {
   button,
   byLabel,
@@ -286,7 +287,7 @@ describe('the frame', () => {
       'Settings',
     ]);
     expect(byText('Watchlist', nav).closest('a')?.getAttribute('aria-current')).toBe('page');
-    expect(hasText('Market Dashboard')).toBe(true);
+    expect(hasText('Live Market Charts')).toBe(true);
     expect(hasText('More'), 'no tab bar').toBe(false);
   });
 
@@ -296,7 +297,52 @@ describe('the frame', () => {
     await settle();
     const nav = document.querySelector('nav[aria-label="Main"]');
     expect(nav?.querySelectorAll('a')).toHaveLength(5);
-    expect(hasText('Market Dashboard'), 'no sidebar heading').toBe(false);
+    expect(hasText('Live Market Charts'), 'no sidebar heading').toBe(false);
+  });
+
+  it('on a desktop: the sidebar folds to the rail and back, keeps the focus, and is remembered', async () => {
+    renderApp({ server: signedInServer(), path: '/chart', features: FEATURES });
+    await settle();
+    const nav = () => document.querySelector('nav[aria-label="Main"]');
+    try {
+      await click(button('Hide the menu'));
+      expect(hasText('Live Market Charts'), 'the rail').toBe(false);
+      expect(nav()?.querySelectorAll('a'), 'every page still there').toHaveLength(5);
+      expect(hasText('Sign out')).toBe(true);
+      expect(document.activeElement).toBe(button('Show the menu'));
+      expect(rememberedMenuHidden(localStorage)).toBe(true);
+      await click(button('Show the menu'));
+      expect(hasText('Live Market Charts')).toBe(true);
+      expect(document.activeElement).toBe(button('Hide the menu'));
+      expect(rememberedMenuHidden(localStorage)).toBe(false);
+    } finally {
+      useAppStore.getState().setMenuHidden(false);
+    }
+  });
+
+  it('hides no sidebar that holds an app’s own panel, and a tablet’s rail has no such button', async () => {
+    useAppStore.getState().setMenuHidden(true);
+    try {
+      const labels = () =>
+        [...document.querySelectorAll('button')].map((each) => each.getAttribute('aria-label'));
+      const app = renderApp({
+        server: signedInServer(),
+        path: '/chart',
+        features: FEATURES,
+        extensions: { sidebarPanel: () => <p>Rooms here</p> },
+      });
+      await settle();
+      expect(hasText('Rooms here')).toBe(true);
+      expect(labels()).not.toContain('Hide the menu');
+      expect(labels()).not.toContain('Show the menu');
+      app.unmount();
+      viewport(800);
+      renderApp({ server: signedInServer(), path: '/chart', features: FEATURES });
+      await settle();
+      expect(labels()).not.toContain('Show the menu');
+    } finally {
+      useAppStore.getState().setMenuHidden(false);
+    }
   });
 
   it('on a phone: four tabs, and More with the rest and signing out', async () => {

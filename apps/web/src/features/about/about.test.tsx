@@ -40,14 +40,14 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('AboutPage', () => {
-  it('shows the sections in order: market_dashboard, Source, Third-party software, and non-affiliation', () => {
+  it('shows the sections in order: Live Market Charts, Source, Third-party software, and non-affiliation', () => {
     render(<AboutPage />);
 
-    const title = byText('market_dashboard');
+    const title = byText('Live Market Charts');
     const sourceHeading = byText('Source');
     const thirdPartyHeading = byText('Third-party software');
     const disclaimer = byText(
-      'market_dashboard is not affiliated with TradingView, LuxAlgo or DegenView.',
+      'Live Market Charts is not affiliated with TradingView, LuxAlgo or DegenView.',
     );
 
     expect(title.tagName).toBe('H1');

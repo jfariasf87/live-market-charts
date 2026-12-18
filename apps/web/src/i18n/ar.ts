@@ -240,8 +240,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const ar: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: 'إلغاء',
     ok: 'موافق',
     dismiss: 'تجاهل',
@@ -267,6 +267,8 @@ export const ar: Messages = {
 
   nav: {
     mainLabel: 'الرئيسية',
+    hideMenu: 'إخفاء القائمة',
+    showMenu: 'إظهار القائمة',
     chart: 'الرسم البياني',
     watchlist: 'قائمة المراقبة',
     alerts: 'التنبيهات',
@@ -335,7 +337,7 @@ export const ar: Messages = {
   about: {
     tagline:
       'لوحة أسواق تستضيفها بنفسك وتعمل في المتصفح، للرسوم البيانية والرسوم وPine Script والتنبيهات والتداول التجريبي ومتابعة المحفظة.',
-    licensedPrefix: 'market_dashboard برنامج حر مرخّص بموجب ',
+    licensedPrefix: 'Live Market Charts برنامج حر مرخّص بموجب ',
     gplOnlyName: 'رخصة جنو العمومية العامة، الإصدار الثالث فقط',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: 'الشيفرة المصدرية',
@@ -358,10 +360,10 @@ export const ar: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'استند تطوير market_dashboard إلى المعرفة المستفادة من DegenView، وهو مشروع مستقل مرخّص بموجب GPL-3.0-only. تحمل الأجزاء المنقولة منه ملاحظة «Ported from DegenView» تحدد الملف الأصلي. المؤشرات المدمجة مكتوبة بلغة Pine لهذا المشروع. يحتفظ 20 مؤشرًا والسكربتات التوضيحية بأسماء وإعدادات وقيم افتراضية من سكربتات DegenView التي حلّت محلها، وأوصاف EMA وRSI ونطاقات بولينجر وSupertrend مأخوذة من DegenView.',
+      'استند تطوير Live Market Charts إلى المعرفة المستفادة من DegenView، وهو مشروع مستقل مرخّص بموجب GPL-3.0-only. تحمل الأجزاء المنقولة منه ملاحظة «Ported from DegenView» تحدد الملف الأصلي. المؤشرات المدمجة مكتوبة بلغة Pine لهذا المشروع. يحتفظ 20 مؤشرًا والسكربتات التوضيحية بأسماء وإعدادات وقيم افتراضية من سكربتات DegenView التي حلّت محلها، وأوصاف EMA وRSI ونطاقات بولينجر وSupertrend مأخوذة من DegenView.',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'رخصة جنو العمومية العامة، الإصدار الثالث',
-    nonAffiliation: 'market_dashboard غير تابع لـ TradingView أو LuxAlgo أو DegenView.',
+    nonAffiliation: 'Live Market Charts غير تابع لـ TradingView أو LuxAlgo أو DegenView.',
   },
 
   settings: {

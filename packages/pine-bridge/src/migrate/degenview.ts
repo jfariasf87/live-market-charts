@@ -1,4 +1,4 @@
-// DegenView's Pine scripts that market_dashboard shipped before PT-06 (the 20 bundled indicators and
+// DegenView's Pine scripts that Live Market Charts shipped before PT-06 (the 20 bundled indicators and
 // the 9 demos), by the SHA-256 of their source, each with the original that replaced it and the ids
 // of its styled outputs: DegenView's, then ours in the original, matched by kind and title. Made
 // from both engines' style rows before pine.wasm was removed (F-01); it holds no DegenView code.

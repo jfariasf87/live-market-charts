@@ -1,4 +1,4 @@
-// Original demo Pine scripts bundled with market_dashboard (GPL-3.0-only).
+// Original demo Pine scripts bundled with Live Market Charts (GPL-3.0-only).
 // Seeded once into the user's script library on first run. Each demo keeps its public interface
 // (name, kind, title, overlay, inputs and output titles) and runs on PineTS.
 import type { ScriptType } from '@md/protocol/pine';
@@ -19,7 +19,7 @@ export const DEMO_SCRIPTS: readonly DemoScript[] = [
     kind: 'indicator',
     source: lines([
       '//@version=6',
-      '// Demo script for market_dashboard (GPL-3.0-only).',
+      '// Demo script for Live Market Charts (GPL-3.0-only).',
       '// Bollinger Squeeze: plots Bollinger Bands around a simple moving average and shades bars',
       '// whose relative band width reaches a new low over the squeeze lookback window.',
       'indicator("Bollinger Squeeze", overlay = true)',
@@ -49,7 +49,7 @@ export const DEMO_SCRIPTS: readonly DemoScript[] = [
     kind: 'strategy',
     source: lines([
       '//@version=6',
-      '// Demo script for market_dashboard (GPL-3.0-only).',
+      '// Demo script for Live Market Charts (GPL-3.0-only).',
       '// EMA Cross Strategy: enters long on a fast/slow EMA bullish cross, closes on a bearish',
       '// cross, and manages each trade with an ATR-based stop-loss and take-profit bracket.',
       'strategy("EMA Cross Strategy", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 10)',
@@ -97,7 +97,7 @@ export const DEMO_SCRIPTS: readonly DemoScript[] = [
     kind: 'indicator',
     source: lines([
       '//@version=6',
-      '// Demo script for market_dashboard (GPL-3.0-only).',
+      '// Demo script for Live Market Charts (GPL-3.0-only).',
       '// EMA Cross: plots fast and slow exponential moving averages, marks bullish and bearish',
       '// crossovers on the chart, and exposes alert conditions for both directions.',
       'indicator("EMA Cross", overlay = true)',
@@ -125,7 +125,7 @@ export const DEMO_SCRIPTS: readonly DemoScript[] = [
     kind: 'indicator',
     source: lines([
       '//@version=6',
-      '// Demo script for market_dashboard (GPL-3.0-only).',
+      '// Demo script for Live Market Charts (GPL-3.0-only).',
       '// Higher Timeframe Trend: reads a higher-timeframe EMA of the chart symbol without lookahead',
       '// via request.security and shades the background according to price position relative to it.',
       'indicator("Higher Timeframe Trend", overlay = true)',
@@ -146,7 +146,7 @@ export const DEMO_SCRIPTS: readonly DemoScript[] = [
     kind: 'indicator',
     source: lines([
       '//@version=6',
-      '// Demo script for market_dashboard (GPL-3.0-only).',
+      '// Demo script for Live Market Charts (GPL-3.0-only).',
       '// MACD Histogram: plots the MACD line, signal line, zero level, and a four-colour histogram',
       '// distinguishing rising and fading momentum above and below zero.',
       'indicator("MACD Histogram", overlay = false)',
@@ -175,7 +175,7 @@ export const DEMO_SCRIPTS: readonly DemoScript[] = [
     kind: 'indicator',
     source: lines([
       '//@version=6',
-      '// Demo script for market_dashboard (GPL-3.0-only).',
+      '// Demo script for Live Market Charts (GPL-3.0-only).',
       '// Pivot Levels: draws horizontal lines and price labels from confirmed swing highs and lows,',
       '// storing them in arrays and deleting the oldest once more than `keep` levels exist per side.',
       'indicator("Pivot Levels", overlay = true)',
@@ -230,7 +230,7 @@ export const DEMO_SCRIPTS: readonly DemoScript[] = [
     kind: 'indicator',
     source: lines([
       '//@version=6',
-      '// Demo script for market_dashboard (GPL-3.0-only).',
+      '// Demo script for Live Market Charts (GPL-3.0-only).',
       '// RSI Zones: plots Wilder RSI with overbought, midline, and oversold reference levels, and',
       '// highlights bars whenever RSI moves outside the neutral zone between them.',
       'indicator("RSI Zones", overlay = false)',
@@ -255,7 +255,7 @@ export const DEMO_SCRIPTS: readonly DemoScript[] = [
     kind: 'indicator',
     source: lines([
       '//@version=6',
-      '// Demo script for market_dashboard (GPL-3.0-only).',
+      '// Demo script for Live Market Charts (GPL-3.0-only).',
       '// Stats Table: creates a top-right summary table once and populates four market metrics on',
       '// the last bar: ATR, recent high-low range, volume vs average, and close vs trend EMA.',
       'indicator("Stats Table", overlay = true)',
@@ -299,7 +299,7 @@ export const DEMO_SCRIPTS: readonly DemoScript[] = [
     kind: 'indicator',
     source: lines([
       '//@version=6',
-      '// Demo script for market_dashboard (GPL-3.0-only).',
+      '// Demo script for Live Market Charts (GPL-3.0-only).',
       '// Volume Spike Alert: plots volume columns against a moving-average threshold, highlights',
       '// spike bars above the threshold, and emits an alert naming the symbol and volume multiple.',
       'indicator("Volume Spike Alert", overlay = false)',

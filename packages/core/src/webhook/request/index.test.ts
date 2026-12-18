@@ -152,7 +152,7 @@ describe('buildRequest', () => {
     const endpoint = {
       url: 'https://bot.example.com/hooks/tv',
       method: 'PUT' as const,
-      headers: [{ name: 'X-Source', value: 'market-dashboard' }],
+      headers: [{ name: 'X-Source', value: 'live-market-charts' }],
       bodyTemplate: '{"content":"{{message}}","ticker":"{{ticker}}","price":{{close}}}',
       isJson: true,
     };

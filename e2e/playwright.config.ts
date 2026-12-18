@@ -1,4 +1,4 @@
-// Playwright configuration for market_dashboard end-to-end flows, visual regression, and
+// Playwright configuration for Live Market Charts end-to-end flows, visual regression, and
 // performance budgets (Q-01, Q-02, Q-03, K-09).
 import { mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';

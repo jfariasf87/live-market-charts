@@ -1,5 +1,5 @@
 //@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Chaikin Oscillator: the momentum of the Accumulation/Distribution Line, as the difference of its
 // fast and slow exponential averages around zero.
 // Method: Marc Chaikin's oscillator, as StockCharts documents it: the 3-bar EMA of the

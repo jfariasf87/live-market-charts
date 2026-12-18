@@ -118,7 +118,7 @@ export function eventToWebhookValues(event: AlertEvent, nowMs: EpochMs): Webhook
 export function testWebhookValues(nowMs: EpochMs): WebhookMessageValues {
   const timestamp = formatMessageTimestamp(nowMs);
   return {
-    message: 'Market Dashboard webhook test',
+    message: 'Live Market Charts webhook test',
     ticker: 'BTCUSDT',
     exchange: 'Binance',
     open: 100_000,

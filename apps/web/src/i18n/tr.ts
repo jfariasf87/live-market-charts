@@ -236,8 +236,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const tr: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: 'İptal',
     ok: 'Tamam',
     dismiss: 'Kapat',
@@ -263,6 +263,8 @@ export const tr: Messages = {
 
   nav: {
     mainLabel: 'Ana menü',
+    hideMenu: 'Menüyü gizle',
+    showMenu: 'Menüyü göster',
     chart: 'Grafik',
     watchlist: 'İzleme listesi',
     alerts: 'Uyarılar',
@@ -333,7 +335,7 @@ export const tr: Messages = {
   about: {
     tagline:
       'Kendi sunucunuzda barındırdığınız, tarayıcıda çalışan bir piyasa paneli: grafikler, çizimler, Pine Script, uyarılar, sanal işlem ve portföy takibi.',
-    licensedPrefix: 'market_dashboard özgür bir yazılımdır ve şu lisansla dağıtılır: ',
+    licensedPrefix: 'Live Market Charts özgür bir yazılımdır ve şu lisansla dağıtılır: ',
     gplOnlyName: 'GNU General Public License v3.0 only',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: 'Kaynak kodu',
@@ -356,11 +358,11 @@ export const tr: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'market_dashboard, bağımsız ve GPL-3.0-only lisanslı bir proje olan DegenView’e ilişkin bilgilerle geliştirildi. DegenView’den aktarılan mantık, kaynak dosyayı belirten bir “Ported from DegenView” notu taşır. Birlikte gelen göstergeler bu projenin kendi Pine kodudur: bunların 20’si ve demo betikleri, yerini aldıkları DegenView betiklerinin adlarını, ayarlarını ve varsayılanlarını korur; EMA, RSI, Bollinger Bands ve Supertrend açıklamaları DegenView’e aittir.',
+      'Live Market Charts, bağımsız ve GPL-3.0-only lisanslı bir proje olan DegenView’e ilişkin bilgilerle geliştirildi. DegenView’den aktarılan mantık, kaynak dosyayı belirten bir “Ported from DegenView” notu taşır. Birlikte gelen göstergeler bu projenin kendi Pine kodudur: bunların 20’si ve demo betikleri, yerini aldıkları DegenView betiklerinin adlarını, ayarlarını ve varsayılanlarını korur; EMA, RSI, Bollinger Bands ve Supertrend açıklamaları DegenView’e aittir.',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'GNU General Public License v3.0',
     nonAffiliation:
-      'market_dashboard’un TradingView, LuxAlgo veya DegenView ile bir bağlantısı yoktur.',
+      'Live Market Charts’ın TradingView, LuxAlgo veya DegenView ile bir bağlantısı yoktur.',
   },
 
   settings: {

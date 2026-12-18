@@ -18,7 +18,7 @@ import {
 
 export { FAMILIES, FAMILY_TITLES, type Family, familyTitle };
 
-/** Native chart series that are not Pine scripts (Volume only in market_dashboard). */
+/** Native chart series that are not Pine scripts (Volume only in Live Market Charts). */
 export const NATIVE_INDICATOR_IDS = ['volume'] as const;
 export type NativeIndicatorId = (typeof NATIVE_INDICATOR_IDS)[number];
 
@@ -103,7 +103,7 @@ function nativeEntry(id: NativeIndicatorId): CatalogEntry {
     aliases: ['vol'],
     overlay: false,
     origin: 'native',
-    author: 'market_dashboard',
+    author: 'Live Market Charts',
     license: 'GPL-3.0-only',
     bundled: null,
     script: null,

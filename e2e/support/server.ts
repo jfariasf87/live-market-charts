@@ -1,4 +1,4 @@
-// Starts the built market_dashboard server in fixture mode (`MD_MARKET_FIXTURE=1`,
+// Starts the built Live Market Charts server in fixture mode (`MD_MARKET_FIXTURE=1`,
 // `MD_TEST_HOOKS=1`) on an ephemeral localhost port with a fresh temporary data directory, and
 // provides typed helpers for first-run setup and the `/api/_test/*` control plane.
 import { type ChildProcess, spawn } from 'node:child_process';

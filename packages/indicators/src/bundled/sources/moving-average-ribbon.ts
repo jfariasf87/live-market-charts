@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/moving-average-ribbon.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Moving Average Ribbon: six moving averages of evenly stepped lengths (SMA, EMA, WMA or HMA) to
 // show trend direction, separation and compression.
 indicator("Moving Average Ribbon", overlay = true)

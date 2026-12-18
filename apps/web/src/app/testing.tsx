@@ -13,6 +13,7 @@ import { ApiClient } from '../api/client.ts';
 import type { CatalogLoader } from '../i18n/index.ts';
 import type { Timer } from '../ws/socket.ts';
 import { App } from './App.tsx';
+import type { AppExtensions } from './extensions.ts';
 import type { Feature } from './feature.ts';
 import { appRoutes } from './router.tsx';
 import type { Services } from './services.tsx';
@@ -318,6 +319,7 @@ export function renderApp(options: {
   readonly features?: readonly Feature[];
   readonly timers?: FakeTimers;
   readonly catalogs?: CatalogLoader;
+  readonly extensions?: AppExtensions;
 }): Rendered & {
   readonly router: ReturnType<typeof createMemoryRouter>;
   readonly services: Services;
@@ -340,6 +342,7 @@ export function renderApp(options: {
       timer: (options.timers ?? new FakeTimers()).timer,
       random: () => 0,
     },
+    ...(options.extensions === undefined ? {} : { extensions: options.extensions }),
   };
   router = createMemoryRouter(appRoutes(services, options.features ?? []), {
     initialEntries: [options.path ?? '/'],

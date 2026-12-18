@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/williams-r.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Williams %R: where the close lies below the trailing highest high as a percentage of the range,
 // from 0 down to -100.
 indicator("Williams %R", overlay = false)

@@ -232,8 +232,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const ja: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: 'キャンセル',
     ok: '確認',
     dismiss: '閉じる',
@@ -259,6 +259,8 @@ export const ja: Messages = {
 
   nav: {
     mainLabel: 'メインナビゲーション',
+    hideMenu: 'メニューを非表示',
+    showMenu: 'メニューを表示',
     chart: 'チャート',
     watchlist: 'ウォッチリスト',
     alerts: 'アラート',
@@ -329,7 +331,7 @@ export const ja: Messages = {
   about: {
     tagline:
       'ブラウザーで使えるセルフホスト型の市場ダッシュボードです。チャート、描画、Pine Script、アラート、デモ取引、ポートフォリオ管理に対応します。',
-    licensedPrefix: 'market_dashboard は、次のライセンスで公開されている自由ソフトウェアです。',
+    licensedPrefix: 'Live Market Charts は、次のライセンスで公開されている自由ソフトウェアです。',
     gplOnlyName: 'GNU 一般公衆利用許諾書 第3版のみ',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: 'ソースコード',
@@ -352,10 +354,10 @@ export const ja: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'market_dashboard は独立した GPL-3.0-only プロジェクト DegenView を参考に開発しました。移植した処理には「Ported from DegenView」と元のファイル名を記載しています。内蔵インジケーターは本プロジェクト独自の Pine スクリプトです。そのうち20本とデモスクリプトは、置き換え元の DegenView のスクリプトの名前、設定、初期値を引き継いでいます。EMA、RSI、ボリンジャーバンド、スーパートレンドの説明は DegenView に由来します。',
+      'Live Market Charts は独立した GPL-3.0-only プロジェクト DegenView を参考に開発しました。移植した処理には「Ported from DegenView」と元のファイル名を記載しています。内蔵インジケーターは本プロジェクト独自の Pine スクリプトです。そのうち20本とデモスクリプトは、置き換え元の DegenView のスクリプトの名前、設定、初期値を引き継いでいます。EMA、RSI、ボリンジャーバンド、スーパートレンドの説明は DegenView に由来します。',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'GNU 一般公衆利用許諾書 第3版',
-    nonAffiliation: 'market_dashboard は TradingView、LuxAlgo、DegenView と提携していません。',
+    nonAffiliation: 'Live Market Charts は TradingView、LuxAlgo、DegenView と提携していません。',
   },
 
   settings: {

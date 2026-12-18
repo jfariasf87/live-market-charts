@@ -232,8 +232,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const ko: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: '취소',
     ok: '확인',
     dismiss: '닫기',
@@ -259,6 +259,8 @@ export const ko: Messages = {
 
   nav: {
     mainLabel: '기본 탐색',
+    hideMenu: '메뉴 숨기기',
+    showMenu: '메뉴 표시',
     chart: '차트',
     watchlist: '관심 목록',
     alerts: '알림',
@@ -327,7 +329,7 @@ export const ko: Messages = {
   about: {
     tagline:
       '차트, 그리기, Pine Script, 알림, 모의 거래, 포트폴리오 추적을 지원하는 브라우저 기반 자체 호스팅 시장 대시보드입니다.',
-    licensedPrefix: 'market_dashboard는 다음 라이선스로 배포되는 자유 소프트웨어입니다. ',
+    licensedPrefix: 'Live Market Charts는 다음 라이선스로 배포되는 자유 소프트웨어입니다. ',
     gplOnlyName: 'GNU 일반 공중 사용 허가서 버전 3.0만 해당',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: '소스 코드',
@@ -349,11 +351,11 @@ export const ko: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'market_dashboard는 독립 GPL-3.0-only 프로젝트인 DegenView를 참고해 개발했습니다. 이식한 로직에는 원본 파일을 명시한 “Ported from DegenView” 문구가 있습니다. 기본 지표는 이 프로젝트에서 작성한 Pine 스크립트입니다. 이 중 20개와 데모 스크립트는 기존 DegenView 스크립트의 이름, 설정, 기본값을 유지합니다. EMA, RSI, 볼린저 밴드, 슈퍼트렌드 설명은 DegenView에서 가져왔습니다.',
+      'Live Market Charts는 독립 GPL-3.0-only 프로젝트인 DegenView를 참고해 개발했습니다. 이식한 로직에는 원본 파일을 명시한 “Ported from DegenView” 문구가 있습니다. 기본 지표는 이 프로젝트에서 작성한 Pine 스크립트입니다. 이 중 20개와 데모 스크립트는 기존 DegenView 스크립트의 이름, 설정, 기본값을 유지합니다. EMA, RSI, 볼린저 밴드, 슈퍼트렌드 설명은 DegenView에서 가져왔습니다.',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'GNU 일반 공중 사용 허가서 버전 3.0',
     nonAffiliation:
-      'market_dashboard는 TradingView, LuxAlgo 또는 DegenView와 제휴 관계가 없습니다.',
+      'Live Market Charts는 TradingView, LuxAlgo 또는 DegenView와 제휴 관계가 없습니다.',
   },
 
   settings: {

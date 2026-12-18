@@ -32,6 +32,7 @@ blob-report/
 # Not part of this repository. A copy of any of these kept here is never committed.
 /docs/
 /AGENTS.md
+/.github/workflows/
 /tools/agy/
 /tools/worktree.sh
 /tools/worktree.ps1

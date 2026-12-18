@@ -11,7 +11,7 @@ import { createOutboundSend, type HttpSend, PrivateAddressError } from '../outbo
 export const PUSH_TIMEOUT_MS = 10_000;
 
 /** Default RFC 8292 VAPID subject when the operator configures none. */
-export const DEFAULT_VAPID_SUBJECT = 'mailto:alerts@market-dashboard.local';
+export const DEFAULT_VAPID_SUBJECT = 'mailto:alerts@live-market-charts.local';
 
 /** How long a push service should retain an undelivered notification (24 hours). */
 export const PUSH_TTL_SECONDS = 86_400;

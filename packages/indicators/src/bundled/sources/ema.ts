@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/ema.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Exponential Moving Average: a moving average that weights recent closes more heavily.
 indicator("EMA", overlay = true)
 

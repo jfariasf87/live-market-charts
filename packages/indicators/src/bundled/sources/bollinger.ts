@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/bollinger.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Bollinger Bands: a simple moving average with bands a multiple of the population standard
 // deviation above and below. The bands widen when volatility rises and narrow when it falls.
 indicator("Bollinger Bands", overlay = true)

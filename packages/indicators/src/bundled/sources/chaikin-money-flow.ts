@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/chaikin-money-flow.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Chaikin Money Flow: ratio of summed money-flow volume to summed total volume over the lookback
 // window, oscillating between -1 and +1 around a zero line.
 indicator("Chaikin Money Flow", overlay = false)

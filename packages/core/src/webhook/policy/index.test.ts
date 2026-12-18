@@ -336,7 +336,7 @@ describe('checkEndpoint', () => {
         url: 'https://bot.example.com/hooks/tv?key={{secret}}',
         headers: [
           { name: 'Authorization', value: 'Bearer {{secret}}' },
-          { name: 'X-Source', value: 'market-dashboard' },
+          { name: 'X-Source', value: 'live-market-charts' },
         ],
       }),
     ).toEqual({ ok: true });

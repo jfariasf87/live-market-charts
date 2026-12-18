@@ -1,4 +1,4 @@
-# Market Dashboard in containers. Run every command from this folder (the repository root).
+# Live Market Charts in containers. Run every command from this folder (the repository root).
 #
 # Start it, building the image from this checkout, then open http://127.0.0.1:8080:
 #   docker compose up -d --build
@@ -16,11 +16,11 @@
 # docker/ holds the image's Dockerfile and the Caddy and Tailscale configs these services mount.
 
 # A fixed project name, so the sidecars' volumes are the same whatever this folder is called.
-name: market-dashboard
+name: live-market-charts
 
 services:
   app:
-    image: ${MD_IMAGE:-market-dashboard:local}
+    image: ${MD_IMAGE:-live-market-charts:local}
     build:
       context: .
       dockerfile: docker/Dockerfile
@@ -53,7 +53,7 @@ services:
   tailscale:
     profiles: ["tailscale"]
     image: tailscale/tailscale:stable
-    hostname: ${TS_HOSTNAME:-market-dashboard}
+    hostname: ${TS_HOSTNAME:-live-market-charts}
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true

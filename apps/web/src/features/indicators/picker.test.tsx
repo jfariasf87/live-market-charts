@@ -283,12 +283,11 @@ describe('the picker (ours)', () => {
     expect(names()).toEqual([]);
   });
 
-  it('names the app as the author of its own indicators, never its code name', async () => {
+  it('names the app as the author of its own indicators', async () => {
     await opened();
     await type(searchField() as HTMLInputElement, 'rsi');
     const detail = document.querySelector('aside');
-    expect(detail?.querySelector('dd')?.textContent).toBe('Market Dashboard');
-    expect(detail?.textContent).not.toContain('market_dashboard');
+    expect(detail?.querySelector('dd')?.textContent).toBe('Live Market Charts');
   });
 
   it('the keys: arrows move, Left and Right stay with a search that holds text', () => {

@@ -1,4 +1,4 @@
-// The About page: what market_dashboard is, its GPL-3.0-only licence, the downloadable source
+// The About page: what Live Market Charts is, its GPL-3.0-only licence, the downloadable source
 // archive of the running build (AGPL network source offer; an app may leave it out), third-party
 // software notices following NOTICE.md, and the non-affiliation note.
 import { Download } from 'lucide-react';
@@ -50,7 +50,7 @@ export function AboutPage() {
             <p className="text-text-secondary">{m.about.sourceBody}</p>
             <a
               href="/source.tgz"
-              download="market_dashboard-source.tgz"
+              download="live-market-charts-source.tgz"
               className="inline-flex h-8 items-center justify-center gap-2 rounded-md border border-card-border bg-control px-3 font-medium text-text transition-colors select-none hover:bg-card-hover coarse:min-h-11"
             >
               <Download size={14} aria-hidden />

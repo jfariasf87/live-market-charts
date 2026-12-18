@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/atr.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Wilder's Average True Range: RMA of each bar's true range, optionally expressed as a percentage
 // of the closing price.
 indicator("ATR", overlay = false)

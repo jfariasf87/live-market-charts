@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/money-flow-index.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Quong and Soudack's Money Flow Index: volume-weighted momentum oscillator from 0 to 100 built
 // from typical price money flow, with overbought, midline and oversold levels.
 indicator("Money Flow Index", overlay = false)

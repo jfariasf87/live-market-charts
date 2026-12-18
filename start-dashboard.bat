@@ -1,5 +1,5 @@
 @echo off
-rem Starts Market Dashboard on this PC: installs what is missing, builds the web app, runs the
+rem Starts Live Market Charts on this PC: installs what is missing, builds the web app, runs the
 rem server and opens it in the browser. Close the window or press Ctrl+C to stop it.
 rem start-dashboard.sh does the same on Linux and macOS: change the two together.
 rem
@@ -30,7 +30,7 @@ echo Building the web app...
 call corepack pnpm --filter @md/web build > "%TEMP%\md-web-build.log" 2>&1 || (type "%TEMP%\md-web-build.log" & goto :failed)
 
 echo.
-echo Market Dashboard: http://127.0.0.1:%MD_PORT%   (data: %MD_DATA_DIR%)
+echo Live Market Charts: http://127.0.0.1:%MD_PORT%   (data: %MD_DATA_DIR%)
 echo Close this window or press Ctrl+C to stop it.
 echo.
 rem Opens the browser once the server answers, so the first page never fails to connect.
@@ -40,10 +40,10 @@ node --disable-warning=ExperimentalWarning src\main.ts
 exit /b %errorlevel%
 
 :old_node
-for /f %%v in ('node --version') do echo Market Dashboard needs Node.js 24.11 or later, and this is %%v: https://nodejs.org
+for /f %%v in ('node --version') do echo Live Market Charts needs Node.js 24.11 or later, and this is %%v: https://nodejs.org
 
 :failed
 echo.
-echo Something above failed, so Market Dashboard was not started.
+echo Something above failed, so Live Market Charts was not started.
 pause
 exit /b 1

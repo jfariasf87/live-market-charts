@@ -1,5 +1,5 @@
 // Builds a deterministic gzipped POSIX ustar source archive (.tgz) of the working tree's
-// git-tracked and non-ignored files, under `market_dashboard/`, so the running app can serve the
+// git-tracked and non-ignored files, under `live-market-charts/`, so the running app can serve the
 // complete source of the exact build as the AGPL asks. Scripts keep their execute bit (mode 0755,
 // from git's record, or a script's own when git does not track it); every other file is 0644.
 //
@@ -7,13 +7,22 @@
 //   node tools/source-archive.ts <repository root> <output file>
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { privateEntry, publicBytes, readPrivateFiles } from './private-files.ts';
 
 /** Top-level folder every archived file sits under. */
-export const ARCHIVE_ROOT = 'market_dashboard';
+export const ARCHIVE_ROOT = 'live-market-charts';
 
 /** Fixed Unix timestamp (seconds) written into tar headers so identical trees give identical bytes. */
 export const FIXED_MTIME = 0;
@@ -44,7 +53,7 @@ export class SourceArchiveError extends Error {
 export type ReadEntry = (path: string) => Uint8Array | null | undefined;
 
 export interface CreateTarOptions {
-  /** Top-level directory prefix in the archive (default `market_dashboard`; pass `''` for none). */
+  /** Top-level directory prefix in the archive (default `live-market-charts`; pass `''` for none). */
   readonly root?: string;
   /** Fixed modification time in Unix seconds (default `0`). */
   readonly mtime?: number;
@@ -143,7 +152,7 @@ function compareCodePoint(a: string, b: string): number {
 /**
  * Builds an uncompressed POSIX ustar tar archive from `paths` using `read`.
  * Entries are normalized to POSIX names, deduplicated, sorted in code-point order, placed under
- * `options.root` (default `market_dashboard/`), and written with unchanged bytes, a fixed mtime,
+ * `options.root` (default `live-market-charts/`), and written with unchanged bytes, a fixed mtime,
  * and mode 0755 for what `options.isExecutable` names (0644 for the rest).
  */
 export function createTar(
@@ -211,23 +220,41 @@ export function createSourceArchive(
   return compressTar(createTar(paths, read, options));
 }
 
-/**
- * The NUL-separated entries `git ls-files <args>` lists in `repoRoot`.
- * Throws `SourceArchiveError('git_unavailable', ...)` when git is missing or `repoRoot` is not a
- * git checkout.
- */
-function gitListing(repoRoot: string, args: readonly string[]): string[] {
-  let stdout: Buffer;
+function git(args: readonly string[]): Buffer {
   try {
-    stdout = execFileSync('git', ['-C', repoRoot, 'ls-files', '-z', ...args], {
+    return execFileSync('git', args, {
       maxBuffer: 64 * 1024 * 1024,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
-  } catch {
+  } catch (error) {
+    const said = (error as { stderr?: Buffer | null }).stderr?.toString('utf8').trim() ?? '';
     throw new SourceArchiveError(
       'git_unavailable',
-      'Cannot create source archive: building the archive needs a git checkout with git available.',
+      'Cannot create source archive: git could not list the files here. ' +
+        (said || 'Install it from https://git-scm.com and try again.'),
     );
+  }
+}
+
+/**
+ * The NUL-separated entries `git ls-files <args>` lists in `repoRoot`. A folder that is no checkout
+ * (a release downloaded without git's history) is read through an empty repository made elsewhere
+ * for the moment, so its own `.gitignore` decides, never a repository it happens to lie in.
+ * Throws `SourceArchiveError('git_unavailable', ...)` when git is missing or fails.
+ */
+function gitListing(repoRoot: string, args: readonly string[]): string[] {
+  const listing = ['-C', repoRoot, 'ls-files', '-z', ...args];
+  let stdout: Buffer;
+  if (existsSync(join(repoRoot, '.git'))) {
+    stdout = git(listing);
+  } else {
+    const empty = mkdtempSync(join(tmpdir(), 'md-source-'));
+    try {
+      git(['init', '--quiet', empty]);
+      stdout = git(['--git-dir', join(empty, '.git'), '--work-tree', repoRoot, ...listing]);
+    } finally {
+      rmSync(empty, { recursive: true, force: true, maxRetries: 5 });
+    }
   }
   return stdout
     .toString('utf8')

@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/rate-of-change.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Rate of Change and Momentum: how far the source moved over the last N bars, as a percentage of
 // where it was (Rate of Change) or in price (Momentum), around zero.
 // Method: the textbook formulas, as StockCharts documents them: ROC = 100 x (source - source N

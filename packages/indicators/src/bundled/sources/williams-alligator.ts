@@ -1,6 +1,6 @@
 // Generated from packages/indicators/pine/williams-alligator.pine. Do not edit by hand.
 export const SOURCE = `//@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Williams Alligator: three smoothed averages of the median price shifted into the future, the
 // jaw, the teeth and the lips. Tangled lines are a sleeping market; fanned out, a trend.
 // Method: Bill Williams, Trading Chaos (1995), with MetaTrader 5's names: the jaw is the 13-bar

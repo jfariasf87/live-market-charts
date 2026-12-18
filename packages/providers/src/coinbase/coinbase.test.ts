@@ -4,7 +4,7 @@
 //
 // Skipped DegenView test:
 // - `coinbase::tests::a_product_is_found_however_it_is_separated`: DegenView filtered Coinbase
-//   products inside `search_tickers`; in market_dashboard Coinbase exposes a `listed` MarketCatalog
+//   products inside `search_tickers`; in Live Market Charts Coinbase exposes a `listed` MarketCatalog
 //   and search normalization/matching/ranking lives in C-12 / D-12.
 import { daysFromCivil, iso8601 } from '@md/core/format';
 import { foldCandles } from '@md/core/market/bucket';

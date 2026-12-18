@@ -232,8 +232,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const vi: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: 'Hủy',
     ok: 'Đồng ý',
     dismiss: 'Bỏ qua',
@@ -259,6 +259,8 @@ export const vi: Messages = {
 
   nav: {
     mainLabel: 'Chính',
+    hideMenu: 'Ẩn menu',
+    showMenu: 'Hiện menu',
     chart: 'Biểu đồ',
     watchlist: 'Danh sách theo dõi',
     alerts: 'Cảnh báo',
@@ -328,7 +330,7 @@ export const vi: Messages = {
   about: {
     tagline:
       'Bảng điều khiển thị trường tự lưu trữ, chạy ngay trên trình duyệt, dành cho biểu đồ, hình vẽ, Pine Script, cảnh báo, giao dịch mô phỏng và theo dõi danh mục.',
-    licensedPrefix: 'market_dashboard là phần mềm tự do, được cấp phép theo ',
+    licensedPrefix: 'Live Market Charts là phần mềm tự do, được cấp phép theo ',
     gplOnlyName: 'Giấy phép Công cộng GNU phiên bản 3.0 duy nhất',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: 'Mã nguồn',
@@ -351,10 +353,10 @@ export const vi: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'market_dashboard được xây dựng dựa trên kiến thức từ DegenView, một dự án GPL-3.0-only độc lập. Phần logic chuyển từ DegenView có ghi chú “Ported from DegenView” nêu tên tệp nguồn. Các chỉ báo đi kèm là mã Pine riêng của dự án này: 20 chỉ báo trong số đó và các script mẫu giữ nguyên tên, cài đặt và giá trị mặc định của các script DegenView mà chúng thay thế, và phần mô tả EMA, RSI, Bollinger Bands và Supertrend là của DegenView.',
+      'Live Market Charts được xây dựng dựa trên kiến thức từ DegenView, một dự án GPL-3.0-only độc lập. Phần logic chuyển từ DegenView có ghi chú “Ported from DegenView” nêu tên tệp nguồn. Các chỉ báo đi kèm là mã Pine riêng của dự án này: 20 chỉ báo trong số đó và các script mẫu giữ nguyên tên, cài đặt và giá trị mặc định của các script DegenView mà chúng thay thế, và phần mô tả EMA, RSI, Bollinger Bands và Supertrend là của DegenView.',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'Giấy phép Công cộng GNU phiên bản 3.0',
-    nonAffiliation: 'market_dashboard không liên kết với TradingView, LuxAlgo hay DegenView.',
+    nonAffiliation: 'Live Market Charts không liên kết với TradingView, LuxAlgo hay DegenView.',
   },
 
   settings: {

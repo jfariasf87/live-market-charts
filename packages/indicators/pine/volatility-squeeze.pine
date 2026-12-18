@@ -1,5 +1,5 @@
 //@version=6
-// Built-in indicator bundled with market_dashboard. Original work, GPL-3.0-only.
+// Built-in indicator bundled with Live Market Charts. Original work, GPL-3.0-only.
 // Volatility Squeeze: dots on the zero line, coloured while volatility is coiled (a squeeze) and
 // grey once it is released, over a histogram of momentum that shows which way the move goes.
 // Methods: the squeeze as John Carter tests it (Bollinger Bands inside Keltner Channels; his

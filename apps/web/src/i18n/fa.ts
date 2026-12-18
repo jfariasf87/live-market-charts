@@ -232,8 +232,8 @@ const backgroundModeLabels: Record<BackgroundMode, string> = {
 
 export const fa: Messages = {
   common: {
-    appName: 'Market Dashboard',
-    repoName: 'market_dashboard',
+    appName: 'Live Market Charts',
+    repoName: 'Live Market Charts',
     cancel: 'لغو',
     ok: 'تأیید',
     dismiss: 'بستن',
@@ -259,6 +259,8 @@ export const fa: Messages = {
 
   nav: {
     mainLabel: 'اصلی',
+    hideMenu: 'پنهان کردن منو',
+    showMenu: 'نمایش منو',
     chart: 'نمودار',
     watchlist: 'فهرست پیگیری',
     alerts: 'هشدارها',
@@ -327,7 +329,7 @@ export const fa: Messages = {
   about: {
     tagline:
       'داشبورد بازار تحت وب روی سرور خودتان برای نمودار، ترسیم، Pine Script، هشدار، معاملهٔ آزمایشی و پیگیری سبد سرمایه‌گذاری.',
-    licensedPrefix: 'نرم‌افزار آزاد market_dashboard با این مجوز منتشر شده است ',
+    licensedPrefix: 'نرم‌افزار آزاد Live Market Charts با این مجوز منتشر شده است ',
     gplOnlyName: 'مجوز عمومی همگانی گنو، فقط نسخهٔ 3.0',
     licensedSuffix: ' (GPL-3.0-only).',
     sourceTitle: 'کد منبع',
@@ -350,10 +352,10 @@ export const fa: Messages = {
     degenviewName: 'DegenView',
     degenviewMeta: 'GPL-3.0-only',
     degenviewBody:
-      'در ساخت market_dashboard از دانش پروژهٔ مستقل DegenView با مجوز GPL-3.0-only استفاده شده است. منطق برگرفته از آن با یادداشت «Ported from DegenView» و نام فایل منبع مشخص می‌شود. اندیکاتورهای داخلی با Pine همین پروژه نوشته شده‌اند. 20 اندیکاتور و اسکریپت‌های نمونه، نام‌ها، تنظیمات و پیش‌فرض‌های اسکریپت‌های جایگزین‌شدهٔ DegenView را حفظ کرده‌اند. شرح‌های EMA، RSI، باندهای بولینگر و Supertrend از DegenView هستند.',
+      'در ساخت Live Market Charts از دانش پروژهٔ مستقل DegenView با مجوز GPL-3.0-only استفاده شده است. منطق برگرفته از آن با یادداشت «Ported from DegenView» و نام فایل منبع مشخص می‌شود. اندیکاتورهای داخلی با Pine همین پروژه نوشته شده‌اند. 20 اندیکاتور و اسکریپت‌های نمونه، نام‌ها، تنظیمات و پیش‌فرض‌های اسکریپت‌های جایگزین‌شدهٔ DegenView را حفظ کرده‌اند. شرح‌های EMA، RSI، باندهای بولینگر و Supertrend از DegenView هستند.',
     degenviewLink: 'github.com/degenview/degenview',
     gplLink: 'مجوز عمومی همگانی گنو، نسخهٔ 3.0',
-    nonAffiliation: 'market_dashboard وابسته به TradingView، LuxAlgo یا DegenView نیست.',
+    nonAffiliation: 'Live Market Charts وابسته به TradingView، LuxAlgo یا DegenView نیست.',
   },
 
   settings: {
